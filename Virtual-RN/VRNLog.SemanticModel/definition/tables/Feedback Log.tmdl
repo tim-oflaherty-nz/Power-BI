@@ -1,0 +1,145 @@
+table 'Feedback Log'
+	lineageTag: b743232b-e21a-45e8-98f7-be21c30e558c
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 56ced469-afff-4b8a-91cf-de8e6d871bcd
+		summarizeBy: count
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start time'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: cbafd033-6210-4270-ad98-60e6cdb215b2
+		summarizeBy: none
+		sourceColumn: Start time
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Completion time'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1c7ac88e-ea0c-4eb8-8c39-2fac32989f59
+		summarizeBy: none
+		sourceColumn: Completion time
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: 0ed0bfe1-fd5d-4a36-934f-a86d40b58212
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: f336c180-2f1f-476b-b53a-95cb9c5bbbd0
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2c7878ea-e111-44b4-b2b1-ff01dd39c327
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Facility Code'
+		dataType: string
+		lineageTag: 789184a6-7c3f-4b25-b86e-35603d67bcfd
+		summarizeBy: none
+		sourceColumn: Facility Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Clinical Service Delivery Rating'
+		dataType: int64
+		formatString: 0
+		lineageTag: a6345d73-a43d-4340-8a7d-eb35ba688299
+		summarizeBy: sum
+		sourceColumn: Clinical Service Delivery Rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Clinical Service Delivery Comment'
+		dataType: string
+		lineageTag: dfba9980-2257-4d8f-ad12-ffd3d16cefee
+		summarizeBy: none
+		sourceColumn: Clinical Service Delivery Comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'System & Processes Rating'
+		dataType: int64
+		formatString: 0
+		lineageTag: 14d433d8-ba62-4456-8896-c2d60eb81f03
+		summarizeBy: sum
+		sourceColumn: System & Processes Rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'System & Processes Comment'
+		dataType: string
+		lineageTag: 70b6af2b-f224-4c68-9948-d9504832e7d4
+		summarizeBy: none
+		sourceColumn: System & Processes Comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Overall Communication Rating'
+		dataType: int64
+		formatString: 0
+		lineageTag: d00ec0a2-239f-4313-af11-88e2d3a8eb20
+		summarizeBy: sum
+		sourceColumn: Overall Communication Rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Overall Communication Comment'
+		dataType: string
+		lineageTag: 614bf580-659f-423b-9881-39680a0d4077
+		summarizeBy: none
+		sourceColumn: Overall Communication Comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Clinical Safety Rating'
+		dataType: int64
+		formatString: 0
+		lineageTag: 997cf122-c59f-41a0-8992-479ea74d6d11
+		summarizeBy: sum
+		sourceColumn: Clinical Safety Rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Clinical Safety Comment'
+		dataType: string
+		lineageTag: 6dc763e4-17c4-410e-b825-54f9a9e58b8a
+		summarizeBy: none
+		sourceColumn: Clinical Safety Comment
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Feedback Log' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Tim\OneDrive\Documents\GitHub\Power-BI\Virtual RN\Activity Log.xlsx"), null, true),
+				    FeedbackLog_Table = Source{[Item="FeedbackLog",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(FeedbackLog_Table,{{"ID", Int64.Type}, {"Start time", type datetime}, {"Completion time", type datetime}, {"Email", type text}, {"Name", type text}, {"Date", type date}, {"Facility Code", type text}, {"Clinical Service Delivery Rating", Int64.Type}, {"Clinical Service Delivery Comment", type any}, {"System & Processes Rating", Int64.Type}, {"System & Processes Comment", type any}, {"Overall Communication Rating", Int64.Type}, {"Overall Communication Comment", type any}, {"Clinical Safety Rating", Int64.Type}, {"Clinical Safety Comment", type any}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

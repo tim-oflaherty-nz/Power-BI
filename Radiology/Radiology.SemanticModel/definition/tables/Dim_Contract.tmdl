@@ -1,0 +1,84 @@
+table Dim_Contract
+	lineageTag: f23b5892-3cd3-4aa2-9057-ff1a04c86a34
+
+	column 'Contract Number'
+		dataType: string
+		lineageTag: 3794ca75-2556-4baa-8212-feb958e1e139
+		summarizeBy: none
+		sourceColumn: Contract Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Name'
+		dataType: string
+		isHidden
+		lineageTag: 83e754f3-f148-46fb-ae66-8af08549a7a4
+		summarizeBy: none
+		sourceColumn: Provider Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Active From'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3ec37fa6-5e8a-4f18-a3b6-b4e5ba18d0e0
+		summarizeBy: none
+		sourceColumn: Active From
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Active To'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 40a43cc1-df91-48de-aa28-e46307187db9
+		summarizeBy: none
+		sourceColumn: Active To
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Total Agreement Budget'
+		dataType: double
+		lineageTag: 43c3cbe3-5d0c-4cd9-9a5c-bffdbb8f6ae7
+		summarizeBy: sum
+		sourceColumn: Total Agreement Budget
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Contract Months' =
+			DATEDIFF (
+			    Dim_Contract[Active From],
+			    Dim_Contract[Active To],
+			    MONTH
+			) + 1
+		isHidden
+		lineageTag: 86ee7a5c-cbb6-4ed3-8c38-efe02fb54fb0
+
+	column 'Monthly Budget' =
+			DIVIDE (
+			    Dim_Contract[Total Agreement Budget],
+			    Dim_Contract[Contract Months]
+			)
+		isHidden
+		formatString: $#,##0
+		lineageTag: a5775176-fab6-406c-a907-511ec863eb77
+
+	partition Dim_Contract = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents("C:\Users\Tim\OneDrive\Documents\GitHub\Power-BI\Radiology\Radio_PowerBI.xlsx"), null, true),
+				  #"Navigation 1" = Source{[Item = "Dim_Contract", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"Contract Number", type text}, {"Provider Name", type text}, {"Active From", type date}, {"Active To", type date}, {"Total Agreement Budget", type number}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

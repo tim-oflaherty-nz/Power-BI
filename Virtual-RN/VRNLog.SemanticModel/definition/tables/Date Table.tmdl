@@ -1,0 +1,91 @@
+table 'Date Table'
+	lineageTag: 7ca4d367-0f7f-45a2-b283-5887e9b1c1f7
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: c28f303f-743f-4a3a-9fc4-571bf642084b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 00bae494-0239-4d4a-9462-ff3e044a010f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: 857f6ec2-ed8e-4cd7-aa7a-cee31b0fb6d5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		lineageTag: 17bdd467-5e31-413e-b779-bd9b1696c6ba
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month-Year
+		lineageTag: cf0bb712-182f-49f8-a813-5a5e68f75645
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month-Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: 7f507e81-032e-44f0-ae9a-8ebf8178b962
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		formatString: 0
+		lineageTag: 8017f595-b974-4296-9405-7e8a280a9d2d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Day]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of Week'
+		formatString: 0
+		lineageTag: 983f5731-1506-40cb-bb11-6278da2f77d4
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Day of Week]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Date Table' = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS (
+				    CALENDAR ( DATE (2022, 11, 1), DATE (2024, 06, 30) ),
+				    "Year", YEAR ( [Date] ),
+				    "Month Number", MONTH ( [Date] ),
+				    "Month Name", FORMAT ( [Date], "MMM" ),
+				    "Month-Year", FORMAT ( [Date], "MMM-YYYY" ),
+				    "Quarter", "Q" & FORMAT ( [Date], "Q" ),
+				    "Day", DAY ( [Date] ),
+				    "Day of Week", WEEKDAY ( [Date], 2 )
+				)
+
+	annotation PBI_Id = c94ad03725374c40bb9a447bad879d96
+

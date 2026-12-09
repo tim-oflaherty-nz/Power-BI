@@ -1,0 +1,49 @@
+table 'Date Grain'
+	lineageTag: c182e9b0-6b37-4439-9b74-a4b313ce17db
+
+	column 'Date Grain'
+		lineageTag: d1a59248-7f79-4aed-80ee-a3b2f543bcd1
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Date Grain Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Date Grain Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Grain Fields'
+		isHidden
+		lineageTag: e89fe188-f968-488a-b7f0-e73bdcb169fb
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Date Grain Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Grain Order'
+		isHidden
+		formatString: 0
+		lineageTag: 977fae90-5ea6-452d-ae16-0528c9dfb659
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Date Grain' = calculated
+		mode: import
+		source =
+				{
+				    ( "Financial Year", NAMEOF ( 'Dim_Date'[Financial Year] ), 0 ),
+				    ( "Quarter", NAMEOF ( 'Dim_Date'[Quarter] ), 1 ),
+				    ( "Month Year", NAMEOF ( 'Dim_Date'[Month Year] ), 2 )
+				}
+
+	annotation PBI_Id = 373d0e4a0de14a1eab7c63ff956c416e
+

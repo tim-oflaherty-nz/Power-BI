@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "27cb9639a05153020084",
+  "displayName": "Monthly Stats",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

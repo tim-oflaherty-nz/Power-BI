@@ -1,0 +1,112 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "2f9d35bdadfbb7f939cf",
+  "position": {
+    "x": 0,
+    "y": 74,
+    "z": 9000,
+    "height": 57,
+    "width": 1280,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "multiRowCard",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Total Record Count"
+                }
+              },
+              "queryRef": "Measures Used.Total Record Count",
+              "nativeQueryRef": "Total Record Count"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "First Appointment"
+                }
+              },
+              "queryRef": "Measures Used.First Appointment",
+              "nativeQueryRef": "First Appointment"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Followup Appointment"
+                }
+              },
+              "queryRef": "Measures Used.Followup Appointment",
+              "nativeQueryRef": "Followup Appointment"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Primary PUC"
+                }
+              },
+              "queryRef": "Measures Used.Primary PUC",
+              "nativeQueryRef": "Primary PUC"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Secondary PUC"
+                }
+              },
+              "queryRef": "Measures Used.Secondary PUC",
+              "nativeQueryRef": "Secondary PUC"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Measures Used"
+                  }
+                },
+                "Property": "Total Record Count"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

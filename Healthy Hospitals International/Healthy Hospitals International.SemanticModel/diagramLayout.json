@@ -1,0 +1,150 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 746.98146966480738,
+            "y": 1.4384037087842216
+          },
+          "nodeIndex": "ShiftSelector",
+          "nodeLineageTag": "af0cf2f2-febe-4c1e-ac8c-0be9243d3556",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1028.042688476836,
+            "y": 0
+          },
+          "nodeIndex": "StartTimeTable",
+          "nodeLineageTag": "2925ef23-62d1-455b-a063-9cde3f3ef471",
+          "size": {
+            "height": 189.97663883077732,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1034.2569917151377,
+            "y": 219.23718684624427
+          },
+          "nodeIndex": "EndTimeTable",
+          "nodeLineageTag": "d6cfae79-47b1-4213-b07c-4ed45ec50d70",
+          "size": {
+            "height": 182.98831941538864,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 746.96187950711681,
+            "y": 158.31895093852384
+          },
+          "nodeIndex": "Measure Selector",
+          "nodeLineageTag": "87d0149d-6e19-4a87-9e1f-3a58f0030bd1",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 580.30493528022794,
+            "y": 382.32115381483845
+          },
+          "nodeIndex": "PUC Classifications",
+          "nodeLineageTag": "22ec06f7-c218-488b-89df-7b49e0e52ad3",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 334.18475118062986,
+            "y": 0
+          },
+          "nodeIndex": "EDInformation",
+          "nodeLineageTag": "af799615-51b9-4697-aa6a-fa2c5aff9831",
+          "size": {
+            "height": 565.6864864864865,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1273.0586577966853,
+            "y": 482.71330954404851
+          },
+          "nodeIndex": "Measures Used",
+          "nodeLineageTag": "4aa497c3-b982-4f51-924f-ce15c14dd7ee",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1282.5282557658122,
+            "y": 180.16057690741923
+          },
+          "nodeIndex": "Event or Volume",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1530.7995198164867,
+            "y": 228.16057690741923
+          },
+          "nodeIndex": "Acuity Selector",
+          "nodeLineageTag": "96a96e9e-daaa-4c2f-8c59-169d448c3953",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 377.35665477202429
+          },
+          "nodeIndex": "Facility Sorter",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "84b867ef2ed92d897fea",
+  "displayName": "All Healthy Hospitals International Summary",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

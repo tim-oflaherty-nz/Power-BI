@@ -1,0 +1,30 @@
+table 'PUC Classifications'
+	lineageTag: 22ec06f7-c218-488b-89df-7b49e0e52ad3
+
+	column PUC
+		dataType: string
+		lineageTag: c9750172-24d6-4c37-b760-c1f614659475
+		summarizeBy: none
+		sourceColumn: PUC
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PUC Category'
+		dataType: string
+		lineageTag: 958e0b05-46b1-4077-921e-c5664e71f18a
+		summarizeBy: none
+		sourceColumn: PUC Category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'PUC Classifications' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WcnUxMDIwMFTSUQooysxNLKpUitWBizpiChtjVWyMXbEJVsUm2BWbYlVsil2xGVbFZtgVW2BVbIlVFAiMQEYEpybn56XAJJz93QOAEgYYEr7BQFFDS1TxWAA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [PUC = _t, #"PUC Category" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"PUC", type text}, {"PUC Category", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

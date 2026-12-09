@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Radiology"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3372886c-22aa-454c-bb49-2576019f3b37"
+  }
+}

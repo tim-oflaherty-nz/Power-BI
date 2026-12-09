@@ -1,0 +1,189 @@
+table EDInformation
+	lineageTag: af799615-51b9-4697-aa6a-fa2c5aff9831
+
+	column 'Age Range'
+		dataType: string
+		lineageTag: 6ce1b095-a295-4238-9cbe-eb24a71393e4
+		summarizeBy: none
+		sourceColumn: Age Range
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Band'
+		dataType: string
+		lineageTag: ce83ed05-1ef8-4891-9c7f-83c720dfb767
+		summarizeBy: none
+		sourceColumn: Age Band
+
+		annotation SummarizationSetBy = Automatic
+
+	column PUC
+		dataType: string
+		lineageTag: f73d4719-952a-43b7-b19a-203884e30c73
+		summarizeBy: none
+		sourceColumn: PUC
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Triage Level'
+		dataType: int64
+		formatString: 0
+		lineageTag: 54490561-2cba-49c7-a6d1-f5f034e3b912
+		summarizeBy: sum
+		sourceColumn: Triage Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hour of Triage'
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 1ae43ff2-bdf3-4ec3-a7ce-3723305b6243
+		summarizeBy: none
+		sourceColumn: Hour of Triage
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column 'Hour of Presentation'
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: ea5e71f1-c0d0-43b3-83b0-182aaf1353f2
+		summarizeBy: none
+		sourceColumn: Hour of Presentation
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column LoS>6hr
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a90b5d2-14a3-4c4e-92b0-0b0a3542c445
+		summarizeBy: sum
+		sourceColumn: LoS>6hr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Attendance Description'
+		dataType: string
+		lineageTag: 8fec7790-4041-41aa-b5ca-18e2047db201
+		summarizeBy: none
+		sourceColumn: Attendance Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Service Type Code'
+		dataType: string
+		lineageTag: 18d8ed39-2b16-4757-98bd-b44cd8526d7e
+		summarizeBy: none
+		sourceColumn: Service Type Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Accident
+		dataType: int64
+		formatString: 0
+		lineageTag: dcf72e9b-15cb-42c5-b414-1f7146a1ee47
+		summarizeBy: sum
+		sourceColumn: Accident
+
+		annotation SummarizationSetBy = Automatic
+
+	column Volume
+		dataType: int64
+		formatString: 0
+		lineageTag: 781f06b0-e8ba-4232-abbf-73a354eb4c95
+		summarizeBy: sum
+		sourceColumn: Volume
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Event Counts'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f13f0be-faa2-47a2-971c-1759909efdb8
+		summarizeBy: sum
+		sourceColumn: Event Counts
+
+		annotation SummarizationSetBy = Automatic
+
+	column Facility
+		dataType: string
+		lineageTag: f2a8bfdb-60d7-4f4a-9fc3-4024fd7773ef
+		summarizeBy: none
+		sourceColumn: Facility
+		sortByColumn: 'Facillity Ordering'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Clinical Disposition'
+		dataType: string
+		lineageTag: f609c33c-6881-438d-a520-265092ac8f9a
+		summarizeBy: none
+		sourceColumn: Clinical Disposition
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Event End Type'
+		dataType: string
+		lineageTag: 67456b00-9604-4fa3-b8c7-7a4e87f679bd
+		summarizeBy: none
+		sourceColumn: Event End Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Facillity Ordering' = RELATED('Facility Sorter'[Sort Order])
+		formatString: 0
+		lineageTag: 90a8a3ed-fda8-4a8a-b6b6-d75ce2bfa066
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Length of Stay (Hours)' = INT('EDInformation'[Length of Stay (Minutes)] / 60)
+		formatString: 0
+		lineageTag: da397c0a-fb3d-4b7d-9c02-05fb07e39fb9
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PUC Category' = RELATED('PUC Classifications'[PUC Category])
+		lineageTag: c9783b61-c72c-4638-933b-c54e4afff3aa
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Length of Stay (Minutes)' = DATEDIFF('EDInformation'[Hour of Presentation], 'EDInformation'[Hour of Triage], MINUTE)
+		formatString: 0
+		lineageTag: 5dc66889-aa30-4e3e-a3dd-48eff076e281
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region = RELATED('Facility Sorter'[Region])
+		lineageTag: 346f7148-b218-4489-b122-9d3db1a25a91
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition EDInformation = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Tim\OneDrive\Documents\GitHub\Power-BI\Healthy Hospitals International\Healthy Hospitals International.csv"),[Delimiter=",", Columns=16, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Age Range", type text}, {"Age Band", type text}, {"PUC", type text}, {"Triage Level", Int64.Type}, {"Triage Hour", type time}, {"Presentation Hour", type time}, {"Length of Stay", type time}, {"LoS>6hr", Int64.Type}, {"Attendance Description", type text}, {"Service Type Code", type text}, {"Accident", Int64.Type}, {"Volume", Int64.Type}, {"Event Counts", Int64.Type}, {"Facility", type text}, {"Clinical Disposition", type text}, {"Event End Type Description", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Triage Hour", "Hour of Triage"}, {"Presentation Hour", "Hour of Presentation"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"Length of Stay"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Removed Columns","Hawkes","Hawke's",Replacer.ReplaceText,{"Facility"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","Wellington","Wellington Hospital",Replacer.ReplaceText,{"Facility"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Replaced Value1",{{"Event End Type Description", "Event End Type"}})
+				in
+				    #"Renamed Columns1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

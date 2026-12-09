@@ -1,0 +1,25 @@
+table 'Event or Volume'
+	lineageTag: a8d8e8f8-2b54-40bb-bac0-c34405592bc0
+
+	column 'Selected Measure'
+		lineageTag: db9e7794-1dfe-478b-be45-e747a23dfb23
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Selected Measure]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Event or Volume' = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Selected Measure", STRING,
+				    {
+				        { "Event" },
+				        { "Volume" },
+				        { "All" }
+				    }
+				)
+
+	annotation PBI_Id = c56733642ffa42c29258deb91aaba029
+

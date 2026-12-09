@@ -1,0 +1,1892 @@
+table 'Measures Used'
+	lineageTag: 4aa497c3-b982-4f51-924f-ce15c14dd7ee
+
+	measure 'Total Record Count' =
+			
+			VAR SelectedTriageLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			RETURN
+			    CALCULATE (
+			        COUNTROWS ( EDInformation ),
+			        FILTER (
+			            EDInformation,
+			            [Shift Filter] = 1 &&
+			            SWITCH (
+			                TRUE(),
+			                SelectedTriageLevel = 0, EDInformation[Triage Level] = 0,
+			                SelectedTriageLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                SelectedTriageLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                SelectedTriageLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                SelectedTriageLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                SelectedTriageLevel = 5, EDInformation[Triage Level] = 5,
+			                FALSE()
+			            )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Global
+		lineageTag: 26dc1d18-17e8-4dca-8bfd-0f499ba2cae6
+
+	measure 'Shift Filter' =
+			
+			VAR SelectedShift =
+			    SELECTEDVALUE ( ShiftSelector[ShiftSelected] )
+			VAR ShiftStart =
+			    SELECTEDVALUE ( StartTimeTable[StartTime_Converted] )
+			VAR ShiftEnd =
+			    SELECTEDVALUE ( EndTimeTable[EndTime_Converted] )
+			VAR EventTime =
+			    IF (
+			        HASONEVALUE ( EDInformation[Hour of Presentation] ),
+			        VALUES ( EDInformation[Hour of Presentation] ),
+			        MAX ( EDInformation[Hour of Presentation] )
+			    )
+			VAR CurrentShift =
+			    IF (
+			        ShiftStart > ShiftEnd,
+			        IF ( EventTime >= ShiftStart || EventTime <= ShiftEnd, "Overnight", "Daytime" ),
+			        IF ( EventTime >= ShiftStart && EventTime <= ShiftEnd, "Overnight", "Daytime" )
+			    )
+			RETURN
+			    SWITCH ( TRUE (), SelectedShift = "All", 1, SelectedShift = CurrentShift, 1, 0 )
+		formatString: 0
+		displayFolder: Global
+		lineageTag: c4099b12-f207-4487-8746-d0e9968256e1
+
+	measure 'Shift Filter Flag' =
+			
+			IF ( [Shift Filter] = 1, TRUE (), FALSE () )
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: Global
+		lineageTag: 2f9abee0-2389-4e42-919d-c6fc82865552
+
+	measure 'Triage Event Counts' =
+			
+			VAR SelectedTriageLevel =
+			    SELECTEDVALUE ( EDInformation[Triage Level] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        SelectedTriageLevel = 0,
+			            SUMX (
+			                FILTER ( EDInformation, EDInformation[Triage Level] = 0 && [Shift Filter] = 1 ),
+			                EDInformation[Event Counts]
+			            ),
+			        SelectedTriageLevel = 1,
+			            SUMX (
+			                FILTER (
+			                    EDInformation,
+			                    EDInformation[Triage Level]
+			                        IN { 1, 2, 3, 4, 5 }
+			                            && [Shift Filter] = 1
+			                ),
+			                EDInformation[Event Counts]
+			            ),
+			        SelectedTriageLevel = 2,
+			            SUMX (
+			                FILTER (
+			                    EDInformation,
+			                    EDInformation[Triage Level]
+			                        IN { 2, 3, 4, 5 }
+			                            && [Shift Filter] = 1
+			                ),
+			                EDInformation[Event Counts]
+			            ),
+			        SelectedTriageLevel = 3,
+			            SUMX (
+			                FILTER (
+			                    EDInformation,
+			                    EDInformation[Triage Level]
+			                        IN { 3, 4, 5 }
+			                            && [Shift Filter] = 1
+			                ),
+			                EDInformation[Event Counts]
+			            ),
+			        SelectedTriageLevel = 4,
+			            SUMX (
+			                FILTER (
+			                    EDInformation,
+			                    EDInformation[Triage Level]
+			                        IN { 4, 5 }
+			                            && [Shift Filter] = 1
+			                ),
+			                EDInformation[Event Counts]
+			            ),
+			        SelectedTriageLevel = 5,
+			            SUMX (
+			                FILTER ( EDInformation, EDInformation[Triage Level] = 5 && [Shift Filter] = 1 ),
+			                EDInformation[Event Counts]
+			            ),
+			        SUMX (
+			            FILTER ( EDInformation, [Shift Filter] = 1 ),
+			            EDInformation[Event Counts]
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Global
+		lineageTag: 8dca3b19-e02c-44c0-9794-536677d9a427
+
+	measure 'Triage Volume Counts' =
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			RETURN
+			    SUMX (
+			        FILTER (
+			            EDInformation,
+			            [Shift Filter] = 1
+			                && SWITCH (
+			                    TRUE (),
+			                    SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                    SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                    SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                    SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                    FALSE ()
+			                )
+			        ),
+			        EDInformation[Volume]
+			    )
+		formatString: #,0
+		displayFolder: Global
+		lineageTag: 3f64d6cc-28ed-4db1-b272-de21fb357e5c
+
+	measure 'Followup Appointment' =
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			RETURN
+			    CALCULATE (
+			        COUNTROWS ( EDInformation ),
+			        FILTER (
+			            EDInformation,
+			            [Shift Filter] = 1
+			                && EDInformation[Service Type Code] = "Followup"
+			                && SWITCH (
+			                    TRUE (),
+			                    SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                    SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                    SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                    SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                    FALSE ()
+			                )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Appointment Type
+		lineageTag: 6db8e4d3-b84d-479f-8920-58cd506210d7
+
+	measure Attended = ```
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			RETURN
+			    CALCULATE (
+			        COUNTROWS ( EDInformation ),
+			        FILTER (
+			            EDInformation,
+			            [Shift Filter] = 1
+			                && EDInformation[Attendance Description] = "Attended"
+			                && SWITCH (
+			                    TRUE (),
+			                    SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                    SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                    SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                    SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                    FALSE ()
+			                )
+			        )
+			    )
+			
+			```
+		formatString: #,0
+		displayFolder: Attendance
+		lineageTag: c9f55892-5e8a-482c-baea-12a9370382e6
+
+	measure 'Did Not Wait' =
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			RETURN
+			    CALCULATE (
+			        COUNTROWS ( EDInformation ),
+			        FILTER (
+			            EDInformation,
+			            [Shift Filter] = 1
+			                && EDInformation[Attendance Description] = "Did Not Wait"
+			                && SWITCH (
+			                    TRUE (),
+			                    SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                    SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                    SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                    SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                    FALSE ()
+			                )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Attendance
+		lineageTag: bdf09776-2251-467b-8246-343c8c4f033d
+
+	measure 'Total Appointments' =
+			
+			[First Appointment] + [Followup Appointment]
+		formatString: #,0
+		displayFolder: Appointment Type
+		lineageTag: 0f027e3f-9a47-4929-a0fd-c77ea26b265f
+
+	measure 'First Appointment Percentage' =
+			
+			DIVIDE ( [First Appointment], [Total Appointments] )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Appointment Type
+		lineageTag: ba4fc90f-a362-4cc7-9d5d-efcb8b737c35
+
+	measure 'Followup Appointment Percentage' =
+			
+			DIVIDE ( [Followup Appointment], [Total Appointments] )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Appointment Type
+		lineageTag: 027a64bb-6e07-480b-85ac-a856d09726e7
+
+	measure 'Total Attendance' = [Attended] + [Did Not Wait]
+		formatString: #,0
+		displayFolder: Attendance
+		lineageTag: b65bbe9b-a833-4051-8c45-a3a4cf1eb6f6
+
+	measure 'Attended Percentage' =
+			
+			DIVIDE([Attended], [Total Attendance])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Attendance
+		lineageTag: bc2fecd3-79c9-4f58-86e5-3cf2ba96101f
+
+	measure 'Did Not Attend Percentage' =
+			
+			DIVIDE([Did Not Wait], [Total Attendance])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Attendance
+		lineageTag: 352c7661-123d-42b1-b142-8a85dce1ceff
+
+	measure 'Admit Disposition' =
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			VAR SelectedMetric =
+			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        SelectedMetric = "Volume",
+			            CALCULATE (
+			                SUM ( EDInformation[Volume] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Clinical Disposition] = "Admit"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        SelectedMetric = "Event Counts",
+			            CALCULATE (
+			                SUM ( EDInformation[Event Counts] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Clinical Disposition] = "Admit"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        BLANK ()
+			    )
+		formatString: #,0
+		displayFolder: Dispositions
+		lineageTag: 15c06b90-57df-4974-9618-fcb750dec688
+
+	measure 'Did Not Wait Disposition' =
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			VAR SelectedMetric =
+			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        SelectedMetric = "Volume",
+			            CALCULATE (
+			                SUM ( EDInformation[Volume] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Clinical Disposition] = "Did Not Wait"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        SelectedMetric = "Event Counts",
+			            CALCULATE (
+			                SUM ( EDInformation[Event Counts] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Clinical Disposition] = "Did Not Wait"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        BLANK ()
+			    )
+		formatString: #,0
+		displayFolder: Dispositions
+		lineageTag: deacca0b-62b7-4033-bc13-37ade24fe514
+
+	measure 'Died Disposition' =
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			VAR SelectedMetric =
+			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        SelectedMetric = "Volume",
+			            CALCULATE (
+			                SUM ( EDInformation[Volume] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Clinical Disposition] = "Died"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        SelectedMetric = "Event Counts",
+			            CALCULATE (
+			                SUM ( EDInformation[Event Counts] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Clinical Disposition] = "Died"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        BLANK ()
+			    )
+		formatString: #,0
+		displayFolder: Dispositions
+		lineageTag: 18632eb2-3e93-4ebe-8d2f-8a43a3821256
+
+	measure 'Discharge Disposition' =
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			VAR SelectedMetric =
+			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        SelectedMetric = "Volume",
+			            CALCULATE (
+			                SUM ( EDInformation[Volume] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Clinical Disposition] = "Discharge"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        SelectedMetric = "Event Counts",
+			            CALCULATE (
+			                SUM ( EDInformation[Event Counts] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Clinical Disposition] = "Discharge"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        BLANK ()
+			    )
+		formatString: #,0
+		displayFolder: Dispositions
+		lineageTag: b7efc1da-50f0-44d1-adfa-920843cd8ef7
+
+	measure 'First Appointment' =
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			RETURN
+			    CALCULATE (
+			        COUNTROWS ( EDInformation ),
+			        FILTER (
+			            EDInformation,
+			            [Shift Filter] = 1
+			                && EDInformation[Service Type Code] = "First"
+			                && SWITCH (
+			                    TRUE (),
+			                    SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                    SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                    SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                    SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                    FALSE ()
+			                )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Appointment Type
+		lineageTag: b6f8146f-3d57-4402-ba07-eb2d8472cea7
+
+	measure 'Not Applicable Disposition' =
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			VAR SelectedMetric =
+			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        SelectedMetric = "Volume",
+			            CALCULATE (
+			                SUM ( EDInformation[Volume] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Clinical Disposition] = "Not Applicable"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        SelectedMetric = "Event Counts",
+			            CALCULATE (
+			                SUM ( EDInformation[Event Counts] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Clinical Disposition] = "Not Applicable"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        BLANK ()
+			    )
+		formatString: #,0
+		displayFolder: Dispositions
+		lineageTag: 3f78092f-e8ea-4662-a735-52c5dbabea7e
+
+	measure 'Self-Discharge without Indemnity Disposition' =
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			VAR SelectedMetric =
+			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        SelectedMetric = "Volume",
+			            CALCULATE (
+			                SUM ( EDInformation[Volume] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Clinical Disposition] = "Self-Discharge without Indemnity"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        SelectedMetric = "Event Counts",
+			            CALCULATE (
+			                SUM ( EDInformation[Event Counts] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Clinical Disposition] = "Self-Discharge without Indemnity"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        BLANK ()
+			    )
+		formatString: #,0
+		displayFolder: Dispositions
+		lineageTag: c9e02f46-13d5-48cf-8cd5-775a52516318
+
+	measure 'Self-Discharge with Indemnity Disposition' =
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			VAR SelectedMetric =
+			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        SelectedMetric = "Volume",
+			            CALCULATE (
+			                SUM ( EDInformation[Volume] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Clinical Disposition] = "Self-Discharge with Indemnity"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        SelectedMetric = "Event Counts",
+			            CALCULATE (
+			                SUM ( EDInformation[Event Counts] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Clinical Disposition] = "Self-Discharge with Indemnity"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        BLANK ()
+			    )
+		formatString: #,0
+		displayFolder: Dispositions
+		lineageTag: ce070189-18d7-4268-9aa5-f086d87f1486
+
+	measure 'Transfer Disposition' =
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			VAR SelectedMetric =
+			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        SelectedMetric = "Volume",
+			            CALCULATE (
+			                SUM ( EDInformation[Volume] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Clinical Disposition] = "Transfer"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        SelectedMetric = "Event Counts",
+			            CALCULATE (
+			                SUM ( EDInformation[Event Counts] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Clinical Disposition] = "Transfer"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        BLANK ()
+			    )
+		formatString: #,0
+		displayFolder: Dispositions
+		lineageTag: 3b529e1e-476d-4a1f-a550-ec048e1f830a
+
+	measure 'Did Not Admit Disposition' =
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			VAR SelectedMetric =
+			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        SelectedMetric = "Volume",
+			            CALCULATE (
+			                SUM ( EDInformation[Volume] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Clinical Disposition] <> "Admit"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        SelectedMetric = "Event Counts",
+			            CALCULATE (
+			                SUM ( EDInformation[Event Counts] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Clinical Disposition] <> "Admit"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        BLANK ()
+			    )
+		formatString: #,0
+		displayFolder: Dispositions
+		lineageTag: cc388816-a8bb-4016-a983-ea8f4a6e89fc
+
+	measure 'Total Dispositions' =
+			
+			[Admit Disposition] + [Did Not Admit Disposition] + [Did Not Wait Disposition]+ [Died Disposition] + [Discharge Disposition] + [Not Applicable Disposition] + [Self-Discharge with Indemnity Disposition] + [Self-Discharge without Indemnity Disposition] + [Transfer Disposition]
+		formatString: #,0
+		displayFolder: Dispositions
+		lineageTag: bea71627-826e-41dc-a2e0-94a2a264f717
+
+	measure 'Admit Percentage' =
+			
+			DIVIDE ( [Admit Disposition], [Total Dispositions] )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Dispositions
+		lineageTag: a5e5c05e-39bb-4198-9d54-3206e7ccadc3
+
+	measure 'Did Not Admit Percentage' =
+			
+			DIVIDE([Did Not Admit Disposition], [Total Dispositions])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Dispositions
+		lineageTag: 32fc3caa-1d79-485b-8f56-413ebc505eba
+
+	measure 'Discharge Percentage' =
+			
+			DIVIDE([Discharge Disposition], [Total Dispositions])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Dispositions
+		lineageTag: 22b920f8-46b0-448b-9b77-3f9426c5e278
+
+	measure 'Not Applicable Percentage' =
+			
+			DIVIDE([Not Applicable Disposition], [Total Dispositions])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Dispositions
+		lineageTag: eb14e2e2-015c-43af-a448-3b3fcd07ed96
+
+	measure 'Transfer Percentage' =
+			
+			DIVIDE([Transfer Disposition], [Total Dispositions])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Dispositions
+		lineageTag: 754339b7-37d9-41e9-95af-09d00388bafc
+
+	measure 'Self-Discharge with Indemnity Percentage' =
+			
+			DIVIDE([Self-Discharge with Indemnity Disposition], [Total Dispositions])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Dispositions
+		lineageTag: 7b2bbcaf-2073-42d6-b814-d55624a725ed
+
+	measure 'Self-Discharge without Indemnity Disposition Percentage' =
+			
+			DIVIDE([Self-Discharge without Indemnity Disposition], [Total Dispositions])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Dispositions
+		lineageTag: 0dae8795-d0bf-4961-859f-a2fe897e4e55
+
+	measure 'Change of Funder End Event' =
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			VAR SelectedMetric =
+			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        SelectedMetric = "Volume",
+			            CALCULATE (
+			                SUM ( EDInformation[Volume] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Event End Type] = "Change of funder"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        SelectedMetric = "Event Counts",
+			            CALCULATE (
+			                SUM ( EDInformation[Event Counts] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Event End Type] = "Change of funder"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        BLANK ()
+			    )
+		formatString: #,0
+		displayFolder: End Events
+		lineageTag: c8ddd76c-fd49-49f4-ba79-4110caf55446
+
+	measure 'Discharge to another acute healthcare facility' = ```
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			VAR SelectedMetric =
+			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        SelectedMetric = "Volume",
+			            CALCULATE (
+			                SUM ( EDInformation[Volume] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Event End Type] = "Discharge from ED acute facility to another acute healthcare facility"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        SelectedMetric = "Event Counts",
+			            CALCULATE (
+			                SUM ( EDInformation[Event Counts] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Event End Type] = "Discharge from ED acute facility to another acute healthcare facility"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        BLANK ()
+			    )
+			
+			```
+		formatString: #,0
+		displayFolder: End Events
+		lineageTag: 76b824ca-30bd-45a1-9671-bce780dfe947
+
+	measure 'Died while still in ED acute facility' =
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			VAR SelectedMetric =
+			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        SelectedMetric = "Volume",
+			            CALCULATE (
+			                SUM ( EDInformation[Volume] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Event End Type] = "Died while still in Emergency department acute facility"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        SelectedMetric = "Event Counts",
+			            CALCULATE (
+			                SUM ( EDInformation[Event Counts] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Event End Type] = "Died while still in Emergency department acute facility"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        BLANK ()
+			    )
+		formatString: #,0
+		displayFolder: End Events
+		lineageTag: 83ed7fe0-4656-41a5-89a0-aa3df5a4ed17
+
+	measure 'Discharge to another healthcare facility' = ```
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			VAR SelectedMetric =
+			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        SelectedMetric = "Volume",
+			            CALCULATE (
+			                SUM ( EDInformation[Volume] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Event End Type] = "Discharge from ED acute facility to another healthcare facility"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        SelectedMetric = "Event Counts",
+			            CALCULATE (
+			                SUM ( EDInformation[Event Counts] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Event End Type] = "Discharge from ED acute facility to another healthcare facility"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        BLANK ()
+			    )
+			
+			```
+		formatString: #,0
+		displayFolder: End Events
+		lineageTag: 98155216-9f4e-42e8-b7ea-fa950dc56608
+
+	measure 'Observation Unit' = ```
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			VAR SelectedMetric =
+			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        SelectedMetric = "Volume",
+			            CALCULATE (
+			                SUM ( EDInformation[Volume] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Event End Type] = "Observation Unit"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        SelectedMetric = "Event Counts",
+			            CALCULATE (
+			                SUM ( EDInformation[Event Counts] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Event End Type] = "Observation Unit"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        BLANK ()
+			    )
+			
+			```
+		formatString: #,0
+		displayFolder: End Events
+		lineageTag: 22724421-78a3-4426-88c6-e6f4d293b6d3
+
+	measure 'Self discharge from ED with indemnity signed' = ```
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			VAR SelectedMetric =
+			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        SelectedMetric = "Volume",
+			            CALCULATE (
+			                SUM ( EDInformation[Volume] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Event End Type] = "Self discharge from an ED acute facility with indemnity signed"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        SelectedMetric = "Event Counts",
+			            CALCULATE (
+			                SUM ( EDInformation[Event Counts] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Event End Type] = "Self discharge from an ED acute facility with indemnity signed"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        BLANK ()
+			    )
+			
+			```
+		formatString: #,0
+		displayFolder: End Events
+		lineageTag: 60f2816d-c062-4c86-b702-90499ca04e2e
+
+	measure 'Self discharge from ED without indemnity signed' = ```
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			VAR SelectedMetric =
+			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        SelectedMetric = "Volume",
+			            CALCULATE (
+			                SUM ( EDInformation[Volume] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Event End Type] = "Self discharge from an ED acute facility without indemnity signed"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        SelectedMetric = "Event Counts",
+			            CALCULATE (
+			                SUM ( EDInformation[Event Counts] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Event End Type] = "Self discharge from an ED acute facility without indemnity signed"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        BLANK ()
+			    )
+			
+			```
+		formatString: #,0
+		displayFolder: End Events
+		lineageTag: 3c76f788-d533-42fc-9688-455bdb7c61d5
+
+	measure 'Discharge to other service within same facility' = ```
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			VAR SelectedMetric =
+			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        SelectedMetric = "Volume",
+			            CALCULATE (
+			                SUM ( EDInformation[Volume] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Event End Type] = "Discharge to other service within same facility"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        SelectedMetric = "Event Counts",
+			            CALCULATE (
+			                SUM ( EDInformation[Event Counts] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Event End Type] = "Discharge to other service within same facility"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        BLANK ()
+			    )
+			
+			```
+		formatString: #,0
+		displayFolder: End Events
+		lineageTag: ad60996e-4da4-4399-8539-aa455c936dd9
+
+	measure 'Total End Events' =
+			
+			[Change of Funder End Event] + [Died while still in ED acute facility] + [Discharge to another acute healthcare facility] + [Discharge to another healthcare facility] + [Discharge to other service within same facility] + [Observation Unit] + [Routine discharge from an Emergency department acute facility] + [Self discharge from ED with indemnity signed] + [Self discharge from ED without indemnity signed]
+		formatString: #,0
+		displayFolder: End Events
+		lineageTag: f5c14692-4e18-4573-8d28-628998d3120a
+
+	measure 'Change of Funder Percentage' =
+			
+			DIVIDE([Change of Funder End Event] ,[Total End Events])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: End Events
+		lineageTag: 0cf4cf2a-16a3-4e36-8e79-e854feb39cbd
+
+	measure 'Died while still in ED acute facility Percentage' =
+			
+			DIVIDE([Died while still in ED acute facility] ,[Total End Events])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: End Events
+		lineageTag: 358cd45a-4c3a-4219-bede-39c986ce6d09
+
+	measure 'Discharge to another acute healthcare facility Percentage' = DIVIDE([Discharge to another acute healthcare facility], [Total End Events])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: End Events
+		lineageTag: b9e17783-8176-43ef-b0c9-b2701fbffbf7
+
+	measure 'Discharge to another healthcare facility Percentage' = DIVIDE([Discharge to another healthcare facility],[Total End Events])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: End Events
+		lineageTag: e26b96eb-0629-40bc-a779-319de8189383
+
+	measure 'Discharge to other service within same facility Percentage' = DIVIDE([Discharge to other service within same facility], [Total End Events])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: End Events
+		lineageTag: a72260bd-f8ec-409b-a273-088476219d36
+
+	measure 'Observation Unit Percentage' = DIVIDE([Observation Unit], [Total End Events])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: End Events
+		lineageTag: 61cd7a59-5116-4951-b584-4b478711a571
+
+	measure 'Self discharge from ED with indemnity signed Percentage' = DIVIDE([Self discharge from ED with indemnity signed], [Total End Events])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: End Events
+		lineageTag: 30c26c11-911e-4499-8996-18f489af8f14
+
+	measure 'Self discharge from ED without indemnity signed Percentage' = DIVIDE([Self discharge from ED without indemnity signed], [Total End Events])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: End Events
+		lineageTag: 84655065-b342-4d22-86a5-78612e677b6a
+
+	measure 'Did Not Wait Percentage' =
+			
+			DIVIDE([Did Not Wait Disposition], [Total Dispositions])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Dispositions
+		lineageTag: 72f2f10a-0b35-41e0-b5a7-67d801e0a582
+
+	measure 'Died Percentage' =
+			
+			DIVIDE([Died Disposition], [Total Dispositions])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Dispositions
+		lineageTag: 182492a5-2d75-4772-b5ac-4d2135961210
+
+	measure 'Primary PUC' =
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			RETURN
+			    CALCULATE (
+			        COUNTROWS ( EDInformation ),
+			        FILTER (
+			            EDInformation,
+			            [Shift Filter] = 1
+			                && EDInformation[PUC Category] = "Primary"
+			                && SWITCH (
+			                    TRUE (),
+			                    SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                    SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                    SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                    SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                    FALSE ()
+			                )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: PUC Classifications
+		lineageTag: 5d37e015-5588-4781-9bb0-20495de5315e
+
+	measure 'Secondary PUC' =
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			RETURN
+			    CALCULATE (
+			        COUNTROWS ( EDInformation ),
+			        FILTER (
+			            EDInformation,
+			            [Shift Filter] = 1
+			                && EDInformation[PUC Category] = "Secondary"
+			                && SWITCH (
+			                    TRUE (),
+			                    SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                    SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                    SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                    SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                    FALSE ()
+			                )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: PUC Classifications
+		lineageTag: 0fb2becd-6685-40e7-9510-f6c46b8c076a
+
+	measure Accidents =
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			VAR SelectedMetric =
+			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        SelectedMetric = "Volume",
+			            CALCULATE (
+			                SUM ( EDInformation[Volume] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Accident] = 1
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        SelectedMetric = "Event Counts",
+			            CALCULATE (
+			                SUM ( EDInformation[Event Counts] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Accident] = 1
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        BLANK ()
+			    )
+		formatString: #,0
+		displayFolder: Global
+		lineageTag: 1a0a587b-d58d-4ae1-b922-dc02a375f888
+
+	measure 'Not Accidents' =
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			VAR SelectedMetric =
+			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        SelectedMetric = "Volume",
+			            CALCULATE (
+			                SUM ( EDInformation[Volume] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Accident] = 0
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        SelectedMetric = "Event Counts",
+			            CALCULATE (
+			                SUM ( EDInformation[Event Counts] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Accident] = 0
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        BLANK ()
+			    )
+		formatString: #,0
+		displayFolder: Global
+		lineageTag: 18c733a4-c34c-436d-9e3c-0e4754d4fe2d
+
+	measure 'Total Accident Column' = [Accidents] + [Not Accidents]
+		formatString: #,0
+		displayFolder: Global
+		lineageTag: 978c497f-5e18-45f8-a1b0-8437539a5671
+
+	measure 'Accident Percentage' =
+			
+			DIVIDE([Accidents], [Total Accident Column])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Global
+		lineageTag: e3027ec8-9798-4c29-a160-40d9d9a053c9
+
+	measure 'Non Accident Percentage' =
+			
+			DIVIDE([Not Accidents], [Total Accident Column])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Global
+		lineageTag: 8b4f33b7-e2dd-425d-a8d4-79c0560f49d8
+
+	measure 'Arrival to Triage Delay Median' = ```
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			RETURN
+			    MEDIANX (
+			        FILTER (
+			            EDInformation,
+			            [Shift Filter] = 1
+			                && SWITCH (
+			                    TRUE (),
+			                    SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                    SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                    SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                    SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                    FALSE ()
+			                )
+			        ),
+			        DATEDIFF (
+			            EDInformation[Hour of Presentation],
+			            EDInformation[Hour of Triage],
+			            MINUTE
+			        ) / 60
+			    )
+			
+			
+			```
+		formatString: 0
+		displayFolder: Global
+		lineageTag: 1d21db05-92e8-41cd-a478-30031f0baf44
+
+	measure 'LoS Breach Rate' =
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			VAR SelectedMetric =
+			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
+			VAR BreachNumerator =
+			    CALCULATE (
+			        SWITCH (
+			            TRUE (),
+			            SelectedMetric = "Volume", SUM ( EDInformation[Volume] ),
+			            SelectedMetric = "Event Counts", SUM ( EDInformation[Event Counts] ),
+			            SUM ( EDInformation[Event Counts] ) // Default fallback
+			        ),
+			        FILTER (
+			            EDInformation,
+			            [Shift Filter] = 1
+			                && EDInformation[LoS>6hr] = 1
+			                && SWITCH (
+			                    TRUE (),
+			                    SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                    SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                    SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                    SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                    FALSE ()
+			                )
+			        )
+			    )
+			VAR BreachDenominator =
+			    CALCULATE (
+			        SWITCH (
+			            TRUE (),
+			            SelectedMetric = "Volume", SUM ( EDInformation[Volume] ),
+			            SelectedMetric = "Event Counts", SUM ( EDInformation[Event Counts] ),
+			            SUM ( EDInformation[Event Counts] )
+			        ),
+			        FILTER (
+			            EDInformation,
+			            [Shift Filter] = 1
+			                && SWITCH (
+			                    TRUE (),
+			                    SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                    SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                    SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                    SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                    FALSE ()
+			                )
+			        )
+			    )
+			RETURN
+			    DIVIDE ( BreachNumerator, BreachDenominator, 0 )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Global
+		lineageTag: 7606ea5f-2310-4f44-a609-c008034526e3
+
+	measure 'Median LoS' =
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			RETURN
+			    MEDIANX (
+			        FILTER (
+			            EDInformation,
+			            [Shift Filter] = 1
+			                && SWITCH (
+			                    TRUE (),
+			                    SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                    SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                    SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                    SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                    FALSE ()
+			                )
+			        ),
+			        EDInformation[Length of Stay (Hours)]
+			    )
+		formatString: #,0
+		displayFolder: Global
+		lineageTag: 0766c6e9-395e-4f41-b2d9-6df18d7de977
+
+	measure '70th Percentile LoS' =
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			RETURN
+			    PERCENTILEX.INC (
+			        FILTER (
+			            EDInformation,
+			            [Shift Filter] = 1
+			                && SWITCH (
+			                    TRUE (),
+			                    SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                    SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                    SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                    SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                    FALSE ()
+			                )
+			        ),
+			        EDInformation[Length of Stay (Hours)],
+			        0.7
+			    )
+		formatString: 0
+		displayFolder: Global
+		lineageTag: de4c434c-d8cf-43fc-a424-3ed07af53e64
+
+	measure '80th Percentile LoS' = ```
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			RETURN
+			    PERCENTILEX.INC (
+			        FILTER (
+			            EDInformation,
+			            [Shift Filter] = 1
+			                && SWITCH (
+			                    TRUE (),
+			                    SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                    SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                    SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                    SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                    FALSE ()
+			                )
+			        ),
+			        EDInformation[Length of Stay (Hours)],
+			        0.8
+			    )
+			
+			```
+		formatString: 0
+		displayFolder: Global
+		lineageTag: 4d46ad76-0769-4698-a036-d8c03f023139
+
+	measure '90th Percentile LoS' =
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			RETURN
+			    PERCENTILEX.INC (
+			        FILTER (
+			            EDInformation,
+			            [Shift Filter] = 1
+			                && SWITCH (
+			                    TRUE (),
+			                    SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                    SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                    SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                    SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                    FALSE ()
+			                )
+			        ),
+			        EDInformation[Length of Stay (Hours)],
+			        0.9
+			    )
+		formatString: 0
+		displayFolder: Global
+		lineageTag: 193e6678-c6ff-4f3d-b5eb-2a70a977551c
+
+	measure 'Volume per Hour' =
+			
+			DIVIDE ([Total Record Count], ( 365 * 24 ))
+		formatString: #,0.00
+		displayFolder: Global
+		lineageTag: 573906e3-52fe-4f32-9c8e-9bc3643ebde5
+
+	measure 'Events per Hour' =
+			
+			DIVIDE ([Total Record Count], ( 365 * 24 ))
+		formatString: 0
+		displayFolder: Global
+		lineageTag: c17bcc12-ed6c-4134-b9cb-d22f7c13f79f
+
+	measure 'Triage 1' =
+			
+			CALCULATE (
+			    COUNTROWS ( EDInformation ),
+			    FILTER ( EDInformation, [Shift Filter] = 1 && EDInformation[Triage Level] = 1 )
+			)
+		formatString: #,0
+		displayFolder: Triage
+		lineageTag: eb5fa95f-7e79-43e4-accc-32a162430a55
+
+	measure 'Triage 2' =
+			
+			CALCULATE (
+			    COUNTROWS ( EDInformation ),
+			    FILTER ( EDInformation, [Shift Filter] = 1 && EDInformation[Triage Level] = 2 )
+			)
+		formatString: #,0
+		displayFolder: Triage
+		lineageTag: 6ffadd7d-7b80-461f-a064-f158337324c0
+
+	measure 'Triage 3' =
+			
+			CALCULATE (
+			    COUNTROWS ( EDInformation ),
+			    FILTER ( EDInformation, [Shift Filter] = 1 && EDInformation[Triage Level] = 3 )
+			)
+		formatString: #,0
+		displayFolder: Triage
+		lineageTag: 28e61311-0c74-46b9-a14a-0417e3fcc0e4
+
+	measure 'Triage 4' =
+			
+			CALCULATE (
+			    COUNTROWS ( EDInformation ),
+			    FILTER ( EDInformation, [Shift Filter] = 1 && EDInformation[Triage Level] = 4 )
+			)
+		formatString: #,0
+		displayFolder: Triage
+		lineageTag: e21cc78a-ad58-4bd6-bc8a-3e57df7a4258
+
+	measure 'Triage 5' =
+			
+			CALCULATE (
+			    COUNTROWS ( EDInformation ),
+			    FILTER ( EDInformation, [Shift Filter] = 1 && EDInformation[Triage Level] = 5 )
+			)
+		formatString: #,0
+		displayFolder: Triage
+		lineageTag: b8d344b4-0e97-4f1d-a140-5e1acff50158
+
+	measure 'Triage 0' =
+			
+			CALCULATE (
+			    COUNTROWS ( EDInformation ),
+			    FILTER ( EDInformation, [Shift Filter] = 1 && EDInformation[Triage Level] = 0 )
+			)
+		formatString: #,0
+		displayFolder: Triage
+		lineageTag: 71b09e28-af37-40e6-a648-0feedcc43497
+
+	measure 'Routine discharge from an Emergency department acute facility' = ```
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			VAR SelectedMetric =
+			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        SelectedMetric = "Volume",
+			            CALCULATE (
+			                SUM ( EDInformation[Volume] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Event End Type] = "Routine discharge from an Emergency department acute facility"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        SelectedMetric = "Event Counts",
+			            CALCULATE (
+			                SUM ( EDInformation[Event Counts] ),
+			                FILTER (
+			                    EDInformation,
+			                    [Shift Filter] = 1
+			                        && EDInformation[Event End Type] = "Routine discharge from an Emergency department acute facility"
+			                        && SWITCH (
+			                            TRUE (),
+			                            SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                            SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                            SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                            SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                            SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                            FALSE ()
+			                        )
+			                )
+			            ),
+			        BLANK ()
+			    )
+			
+			```
+		formatString: #,0
+		displayFolder: End Events
+		lineageTag: acdb63cd-0e04-48ae-b75a-a703c45112cc
+
+	measure 'Routine discharge Percentage' = DIVIDE([Routine discharge from an Emergency department acute facility], [Total End Events])
+		displayFolder: End Events
+		lineageTag: b376caa3-3184-4cad-a2eb-18145a420b38
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Triage Levels' = [Triage 0] + [Triage 1] + [Triage 2] + [Triage 3] + [Triage 4] + [Triage 5]
+		formatString: #,0
+		displayFolder: Triage
+		lineageTag: 5631d402-05c5-4dfa-b8e3-c6ac12c0aec0
+
+	measure 'Combined Triage Level Counts' =
+			
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			RETURN
+			    CALCULATE (
+			        COUNTROWS ( EDInformation ),
+			        FILTER (
+			            EDInformation,
+			            [Shift Filter] = 1 &&
+			            EDInformation[Triage Level] >= SelectedAcuityLevel
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Triage
+		lineageTag: dc6228a5-f85a-4f18-8d8a-3fef0fbce6a9
+
+	measure 'Combined Triage Percentage' = DIVIDE ([Combined Triage Level Counts], [Total Triage Levels])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Triage
+		lineageTag: 57413fea-b981-4897-9dce-9e78853c2349
+
+	partition 'Measures Used' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

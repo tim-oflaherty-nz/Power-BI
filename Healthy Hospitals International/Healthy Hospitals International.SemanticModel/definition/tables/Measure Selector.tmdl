@@ -1,0 +1,17 @@
+table 'Measure Selector'
+	lineageTag: 87d0149d-6e19-4a87-9e1f-3a58f0030bd1
+
+	column Measure
+		lineageTag: 4b678274-84d4-44d0-b000-781f465e64b0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Measure]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Measure Selector' = calculated
+		mode: import
+		source = DATATABLE ( "Measure", STRING, { { "Event Counts" }, { "Volume" } } )
+
+	annotation PBI_Id = f59d99c0ba934916b4471a9667a52419
+

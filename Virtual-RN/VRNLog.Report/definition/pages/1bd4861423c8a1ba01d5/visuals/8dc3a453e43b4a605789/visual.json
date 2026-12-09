@@ -1,0 +1,129 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "8dc3a453e43b4a605789",
+  "position": {
+    "x": 0,
+    "y": 424.57731958762884,
+    "z": 0,
+    "height": 295.91752577319585,
+    "width": 1279.6701030927834,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "This app’s purpose is to detail the reporting system that has been developed for the Virtual Registered Nurse pilot service and serves to detail the reporting facilities that have been developed."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "As part of this pilot, two solutions have been developed to capture and report on interactions between both the Virtual RNs and the HCAs at the facility. They are online forms based around Microsoft Teams that will capture data on any interaction between the virtual RN teams operating and the HCA staff at various"
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "facilities. "
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "The forms are designed to be as user friendly as possible, so the Virtual RN team can enter data with a minimum of hassle and get back to supporting the facilities."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "The associated Excel files used as Direct Imports into this app contain information relating to both the Call Log and the Feedback Log."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Disclaimer",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "As part of the preparation for moving this document into a publicly accessible area, names of staff and facilities have been changed to ensure privacy and confidentiality. Any resemblance to actual persons, living or dead, or actual facilities is purely coincidental."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Application Overview'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

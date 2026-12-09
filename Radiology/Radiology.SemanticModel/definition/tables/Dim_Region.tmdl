@@ -1,0 +1,33 @@
+table Dim_Region
+	lineageTag: 8071dcc6-8a92-4c01-a74f-db59bc627080
+
+	column 'Procedure Description'
+		dataType: string
+		lineageTag: 5008bfe5-7dad-4bc2-a844-d41eb6014639
+		summarizeBy: none
+		sourceColumn: Procedure Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Anatomical Body Site'
+		dataType: string
+		lineageTag: 386e6d46-04e7-4839-a1ef-3c9730be3f2f
+		summarizeBy: none
+		sourceColumn: Anatomical Body Site
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Region = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents("C:\Users\Tim\OneDrive\Documents\GitHub\Power-BI\Radiology\Radio_PowerBI.xlsx"), null, true),
+				  #"Navigation 1" = Source{[Item = "Dim_Region", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"Procedure Description", type text}, {"Anatomical Body Site", type text}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

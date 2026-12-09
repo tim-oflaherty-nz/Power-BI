@@ -1,0 +1,50 @@
+table Metric
+	lineageTag: 7fb73add-f420-479c-a924-89812aa11adc
+
+	column Metric
+		lineageTag: d4aca91f-2c7b-4f48-9d4e-b3dfc657d5a6
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Metric Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Metric Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Metric Fields'
+		isHidden
+		lineageTag: 4f6c21c0-6361-4d0d-8601-b1f7b4557007
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Metric Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Metric Order'
+		isHidden
+		formatString: 0
+		lineageTag: cd7f08a7-ecbe-42df-84b2-1fb893ed3e6d
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Metric = calculated
+		mode: import
+		source =
+				{
+				    ( "Actual Expenditure", NAMEOF ( '_Measures'[Actual Expenditure] ), 0 ),
+				    ( "Procedure Count", NAMEOF ( '_Measures'[Procedure Count] ), 1 ),
+				    ( "Patient Count", NAMEOF ( '_Measures'[Distinct Patient Count] ), 2 ),
+				    ( "Invoiced Total", NAMEOF ( '_Measures'[Invoiced Total] ), 3 )
+				}
+
+	annotation PBI_Id = 2cad1b7f39a84df8989a20635cf58fcf
+

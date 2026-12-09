@@ -1,0 +1,352 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "882b45f6eba962ed2eda",
+  "position": {
+    "x": 0,
+    "y": 87.771428571428572,
+    "z": 0,
+    "height": 402.28571428571428,
+    "width": 1280,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "EDInformation"
+                    }
+                  },
+                  "Property": "Facility"
+                }
+              },
+              "queryRef": "EDInformation.Facility",
+              "nativeQueryRef": "Facility"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Total Record Count"
+                }
+              },
+              "queryRef": "Measures Used.Total Record Count",
+              "nativeQueryRef": "Total Record Count"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Attended"
+                }
+              },
+              "queryRef": "Measures Used.Attended Appointment",
+              "nativeQueryRef": "Attended Appointment"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Did Not Wait"
+                }
+              },
+              "queryRef": "Measures Used.Did Not Attend Appointment",
+              "nativeQueryRef": "Did Not Attend Appointment"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "First Appointment"
+                }
+              },
+              "queryRef": "Measures Used.First Appointment",
+              "nativeQueryRef": "First Appointment"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Followup Appointment"
+                }
+              },
+              "queryRef": "Measures Used.Followup Appointment",
+              "nativeQueryRef": "Followup Appointment"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Primary PUC"
+                }
+              },
+              "queryRef": "Measures Used.Primary PUC",
+              "nativeQueryRef": "Primary PUC"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Secondary PUC"
+                }
+              },
+              "queryRef": "Measures Used.Secondary PUC",
+              "nativeQueryRef": "Secondary PUC"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Median LoS"
+                }
+              },
+              "queryRef": "Measures Used.Median LoS",
+              "nativeQueryRef": "Median LoS"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "LoS Breach Rate"
+                }
+              },
+              "queryRef": "Measures Used.LoS Breach Rate",
+              "nativeQueryRef": "LoS Breach Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "70th Percentile LoS"
+                }
+              },
+              "queryRef": "Measures Used.70th Percentile LoS",
+              "nativeQueryRef": "70th Percentile LoS"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "80th Percentile LoS"
+                }
+              },
+              "queryRef": "Measures Used.80th Percentile LoS",
+              "nativeQueryRef": "80th Percentile LoS"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "90th Percentile LoS"
+                }
+              },
+              "queryRef": "Measures Used.90th Percentile LoS",
+              "nativeQueryRef": "90th Percentile LoS"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Accidents"
+                }
+              },
+              "queryRef": "Measures Used.Accidents",
+              "nativeQueryRef": "Accidents"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Not Accidents"
+                }
+              },
+              "queryRef": "Measures Used.Not Accidents",
+              "nativeQueryRef": "Not Accidents"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Accident Percentage"
+                }
+              },
+              "queryRef": "Measures Used.Accident Percentage",
+              "nativeQueryRef": "Accident Percentage"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "EDInformation"
+                  }
+                },
+                "Property": "Facility"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "99.96000000000001D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures Used.Total Record Count"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95.16D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures Used.Attended Appointment"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "92.04D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures Used.First Appointment"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95.12001361301006D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures Used.Followup Appointment"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "110.77142857142857D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures Used.Did Not Attend Appointment"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

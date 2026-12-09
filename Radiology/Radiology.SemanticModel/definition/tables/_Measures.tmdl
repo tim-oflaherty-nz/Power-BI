@@ -1,0 +1,299 @@
+table _Measures
+	lineageTag: fafc5f31-bfb6-40f3-9838-f1aed40c8d57
+
+	measure 'Actual Expenditure' = SUM ( Fact_Procedures[Total Ex GST] )
+		formatString: $#,##0
+		displayFolder: Expenditure
+		lineageTag: 0a1485c3-6665-4a9e-82b0-b1dc260ae104
+
+	measure 'Actual Expenditure (Filing basis)' =
+			CALCULATE (
+			    [Actual Expenditure],
+			    USERELATIONSHIP ( Fact_Procedures[Filed], Dim_Date[Date] )
+			)
+		formatString: $#,##0
+		displayFolder: Expenditure
+		lineageTag: c6b3a1b3-9f3d-439f-b45e-8b0373d95b2c
+
+	measure 'Procedure Count' = COUNTROWS ( Fact_Procedures )
+		formatString: #,##0
+		displayFolder: Volumes
+		lineageTag: aff5c42b-2d13-4967-847e-32e7f093bccc
+
+	measure 'Distinct Patient Count' = DISTINCTCOUNT ( Fact_Procedures[NHI] )
+		formatString: #,##0
+		displayFolder: Volumes
+		lineageTag: 5b189da9-0458-4d86-942b-1802dd9e3f4e
+
+	measure 'Avg Turnaround Days' =
+			AVERAGEX (
+			    FILTER (
+			        Fact_Procedures,
+			        NOT ISBLANK ( Fact_Procedures[Referred On] )
+			            && NOT ISBLANK ( Fact_Procedures[Reported On] )
+			    ),
+			    DATEDIFF (
+			        Fact_Procedures[Referred On],
+			        Fact_Procedures[Reported On],
+			        DAY
+			    )
+			)
+		formatString: #,##0.0
+		displayFolder: Turnaround
+		lineageTag: a4909c99-9dec-4d70-9d71-1cdc38aedcaa
+
+	measure 'Actual Expenditure PY' =
+			CALCULATE (
+			    [Actual Expenditure],
+			    SAMEPERIODLASTYEAR ( Dim_Date[Date] )
+			)
+		formatString: $#,##0
+		displayFolder: Expenditure\Time Intelligence
+		lineageTag: b3656f4f-f49d-40b2-9f54-a922d7ce5999
+
+	measure 'Actual Expenditure YoY' = [Actual Expenditure] - [Actual Expenditure PY]
+		formatString: $#,##0
+		displayFolder: Expenditure\Time Intelligence
+		lineageTag: 06ac7682-8c1f-4568-a41a-808176c80044
+
+	measure 'Actual Expenditure YoY %' =
+			DIVIDE (
+			    [Actual Expenditure YoY],
+			    [Actual Expenditure PY]
+			)
+		formatString: 0.0%
+		displayFolder: Expenditure\Time Intelligence
+		lineageTag: ca572f80-c5f0-4164-8a7c-727122667d05
+
+	measure 'Actual Expenditure YTD' =
+			TOTALYTD (
+			    [Actual Expenditure],
+			    Dim_Date[Date]
+			)
+		formatString: $#,##0
+		displayFolder: Expenditure\Time Intelligence
+		lineageTag: d98f3c6b-5efb-4d4d-b194-3390856f264a
+
+	measure 'Actual Expenditure FYTD' =
+			TOTALYTD (
+			    [Actual Expenditure],
+			    Dim_Date[Date],
+			    "6/30"
+			)
+		formatString: $#,##0
+		displayFolder: Expenditure\Time Intelligence
+		lineageTag: d0064c6f-cb2a-4356-9d24-93868d0576da
+
+	measure 'Procedure Count PY' =
+			CALCULATE (
+			    [Procedure Count],
+			    SAMEPERIODLASTYEAR ( Dim_Date[Date] )
+			)
+		formatString: #,##0
+		displayFolder: Volumes\Time Intelligence
+		lineageTag: cad54f27-dcdf-4111-b2da-387d042326fc
+
+	measure 'Procedure Count YoY' = [Procedure Count] - [Procedure Count PY]
+		formatString: #,##0
+		displayFolder: Volumes\Time Intelligence
+		lineageTag: 506e9663-23b4-4115-af33-823531d7c74f
+
+	measure 'Procedure Count YoY %' =
+			DIVIDE (
+			    [Procedure Count YoY],
+			    [Procedure Count PY]
+			)
+		formatString: 0.0%
+		displayFolder: Volumes\Time Intelligence
+		lineageTag: 89a62c03-9521-48e5-8f5f-f0b5f78a149e
+
+	measure 'Procedure Count YTD' =
+			TOTALYTD (
+			    [Procedure Count],
+			    Dim_Date[Date]
+			)
+		formatString: #,##0
+		displayFolder: Volumes\Time Intelligence
+		lineageTag: 62340cb8-104e-42db-81ea-eecf5ab57faa
+
+	measure 'Procedure Count FYTD' =
+			TOTALYTD (
+			    [Procedure Count],
+			    Dim_Date[Date],
+			    "6/30"
+			)
+		formatString: #,##0
+		displayFolder: Volumes\Time Intelligence
+		lineageTag: 571f177c-2de3-4991-8919-0239b5932cf3
+
+	measure 'Patient Count PY' =
+			CALCULATE (
+			    [Distinct Patient Count],
+			    SAMEPERIODLASTYEAR ( Dim_Date[Date] )
+			)
+		formatString: #,##0
+		displayFolder: Volumes\Time Intelligence
+		lineageTag: 6f0f8581-1e1d-4757-9555-ca103b265fd7
+
+	measure 'Patient Count YoY %' =
+			DIVIDE (
+			    [Distinct Patient Count] - [Patient Count PY],
+			    [Patient Count PY]
+			)
+		formatString: 0.0%
+		displayFolder: Volumes\Time Intelligence
+		lineageTag: 42d02539-77f3-4dc6-ad84-5068cfe6a839
+
+	measure 'Avg Cost per Procedure' =
+			DIVIDE (
+			    [Actual Expenditure],
+			    [Procedure Count]
+			)
+		formatString: $#,##0.00
+		displayFolder: Efficiency
+		lineageTag: 1d56539b-4cf3-4917-81e1-516755fc933f
+
+	measure 'Total RVU' =
+			SUMX (
+			    Fact_Procedures,
+			    RELATED ( Dim_Pricing[RVU] )
+			)
+		formatString: #,##0.0
+		displayFolder: Efficiency
+		lineageTag: eb4cb06c-4e7c-4f26-9f0d-7c1928e31b6a
+
+	measure 'Avg RVU per Procedure' =
+			DIVIDE (
+			    [Total RVU],
+			    [Procedure Count]
+			)
+		formatString: #,##0.00
+		displayFolder: Efficiency
+		lineageTag: b0837605-649d-4eb7-9e20-52871b19558d
+
+	measure 'Procedures per Patient' =
+			DIVIDE (
+			    [Procedure Count],
+			    [Distinct Patient Count]
+			)
+		formatString: #,##0.00
+		displayFolder: Efficiency
+		lineageTag: 3da90c7d-603c-4ee4-bce4-098cb10a7348
+
+	measure 'Avg Referral-to-Procedure Days' =
+			AVERAGEX (
+			    FILTER (
+			        Fact_Procedures,
+			        NOT ISBLANK ( Fact_Procedures[Referred On] )
+			            && NOT ISBLANK ( Fact_Procedures[Procedure Date] )
+			    ),
+			    DATEDIFF (
+			        Fact_Procedures[Referred On],
+			        Fact_Procedures[Procedure Date],
+			        DAY
+			    )
+			)
+		formatString: #,##0.0
+		displayFolder: Turnaround
+		lineageTag: 2912e01a-f1ce-4153-841c-77e49946dba3
+
+	measure 'Avg Procedure-to-Report Days' =
+			AVERAGEX (
+			    FILTER (
+			        Fact_Procedures,
+			        NOT ISBLANK ( Fact_Procedures[Procedure Date] )
+			            && NOT ISBLANK ( Fact_Procedures[Reported On] )
+			    ),
+			    DATEDIFF (
+			        Fact_Procedures[Procedure Date],
+			        Fact_Procedures[Reported On],
+			        DAY
+			    )
+			)
+		formatString: #,##0.0
+		displayFolder: Turnaround
+		lineageTag: f249abb5-34d9-4733-a3ea-2b73d885ab1d
+
+	measure 'Rolling 12-Month Expenditure' =
+			CALCULATE (
+			    [Actual Expenditure],
+			    DATESINPERIOD (
+			        Dim_Date[Date],
+			        MAX ( Dim_Date[Date] ),
+			        -12,
+			        MONTH
+			    )
+			)
+		formatString: $#,##0
+		displayFolder: Expenditure
+		lineageTag: 90d50043-62a4-4d00-b874-742bd72362d2
+
+	measure 'Invoiced Total' = SUM ( Fact_Invoices[Invoice GST Excl Total] )
+		formatString: $#,##0
+		displayFolder: Expenditure
+		lineageTag: 02ed854f-5bec-477c-aec5-8dba9c218113
+
+	measure 'Invoiced Total PY' =
+			CALCULATE (
+			    [Invoiced Total],
+			    SAMEPERIODLASTYEAR ( Dim_Date[Date] )
+			)
+		formatString: $#,##0
+		displayFolder: Expenditure\Time Intelligence
+		lineageTag: 84271787-9b38-45c7-b05d-7b4bc6595cc9
+
+	measure 'Invoiced Total YoY %' =
+			DIVIDE (
+			    [Invoiced Total] - [Invoiced Total PY],
+			    [Invoiced Total PY]
+			)
+		formatString: 0.0%
+		displayFolder: Expenditure\Time Intelligence
+		lineageTag: a2e28acb-9357-4333-a4c8-3f98fc8764ca
+
+	measure 'Monthly Budget Amount' = SUM ( Fact_Budget[Monthly Budget] )
+		formatString: $#,##0
+		displayFolder: Budget
+		lineageTag: 52351e2d-84c1-45ba-b7b1-acf4cfe06864
+
+	measure 'Budget vs Actual' = [Monthly Budget Amount] - [Actual Expenditure]
+		formatString: $#,##0
+		displayFolder: Budget
+		lineageTag: 2c5ccf2e-1e12-4122-bfbf-0e0aaa3228af
+
+	measure 'Budget Utilisation %' =
+			DIVIDE (
+			    [Actual Expenditure],
+			    [Monthly Budget Amount]
+			)
+		formatString: 0.0%
+		displayFolder: Budget
+		lineageTag: 97ce61af-6368-4f00-8e28-283517c9d04b
+
+	measure 'Budget Variance %' =
+			DIVIDE (
+			    [Budget vs Actual],
+			    [Monthly Budget Amount]
+			)
+		formatString: 0.0%
+		displayFolder: Budget
+		lineageTag: 77314e12-7166-4c76-ade8-9dbe09e15170
+
+	measure 'Total Patient Count' = COUNT ( Fact_Procedures[NHI] )
+		formatString: #,0
+		displayFolder: Volumes
+		lineageTag: 7436b8df-f2ec-48f7-a8e1-ae2e7db9ab52
+
+	column _
+		isHidden
+		lineageTag: 2aba159f-7022-43e0-b172-86f66f6c536b
+		isNameInferred
+		sourceColumn: [_]
+
+	partition _Measures = calculated
+		mode: import
+		source =
+				ROW (
+				    "_", BLANK ()
+				)
+

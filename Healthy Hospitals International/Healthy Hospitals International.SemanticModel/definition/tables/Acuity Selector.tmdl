@@ -1,0 +1,23 @@
+table 'Acuity Selector'
+	lineageTag: 96a96e9e-daaa-4c2f-8c59-169d448c3953
+
+	column 'Acuity Level'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0207fcdb-bc35-4f34-900c-67ca682b0f31
+		summarizeBy: sum
+		sourceColumn: Acuity Level
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Acuity Selector' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlCK1YlWMgSTRmDSGEyagElTpdhYAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Acuity Level" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Acuity Level", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

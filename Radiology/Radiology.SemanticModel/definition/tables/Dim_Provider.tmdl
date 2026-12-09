@@ -1,0 +1,25 @@
+table Dim_Provider
+	lineageTag: bb45e57a-885a-479a-9da8-f55bcf9038be
+
+	column 'Provider Name'
+		dataType: string
+		lineageTag: f18bc00a-fbb9-4589-b570-c853c2117ddc
+		summarizeBy: none
+		sourceColumn: Provider Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Provider = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents("C:\Users\Tim\OneDrive\Documents\GitHub\Power-BI\Radiology\Radio_PowerBI.xlsx"), null, true),
+				  #"Navigation 1" = Source{[Item = "Dim_Provider", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"Provider Name", type text}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

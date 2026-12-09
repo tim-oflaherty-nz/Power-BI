@@ -1,0 +1,8 @@
+relationship 9c75f59a-7d19-273a-3f9a-91ce8b44e36b
+	fromColumn: 'Call Log'.Date
+	toColumn: 'Date Table'.Date
+
+relationship 0d22e890-9bbf-6d80-c9c1-2acab0e6b0ac
+	fromColumn: 'Feedback Log'.Date
+	toColumn: 'Date Table'.Date
+

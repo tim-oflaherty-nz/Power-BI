@@ -1,0 +1,165 @@
+table 'Call Log'
+	lineageTag: 0e0995ab-c245-4b80-b476-6589686aa2a6
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 44701460-0dda-4438-8ffd-1bb51a4b028e
+		summarizeBy: count
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: e18a7a5b-2b3d-45fc-8235-8b58d8fc94c8
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: 0e52ffb1-1f9e-457d-860a-4f50f93e5298
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b712fa76-6f6a-4154-9762-c17f1dcc9fb6
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Time called'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1e9eea16-a2db-46d1-b889-7365f87248fb
+		summarizeBy: none
+		sourceColumn: Time called
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Duration of call (rounded to the nearest 5 minutes)'
+		dataType: string
+		lineageTag: 57e67593-0402-48b8-85f8-5428164b10d1
+		summarizeBy: none
+		sourceColumn: Duration of call (rounded to the nearest 5 minutes)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Facility Name'
+		dataType: string
+		lineageTag: 48137eb3-7014-4997-b4be-a8eb34fbff95
+		summarizeBy: none
+		sourceColumn: Facility Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Call Mode'
+		dataType: string
+		lineageTag: 625891f7-9069-4795-a568-e4eecf70ea18
+		summarizeBy: none
+		sourceColumn: Call Mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reason for call'
+		dataType: string
+		lineageTag: aeb02b81-8f25-4c41-bca3-b4b8dab4c799
+		summarizeBy: none
+		sourceColumn: Reason for call
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Type of Intervention'
+		dataType: string
+		lineageTag: 833f8d91-9363-4675-9ce1-2febd616aac5
+		summarizeBy: none
+		sourceColumn: Type of Intervention
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Planned or Unplanned'
+		dataType: string
+		lineageTag: 44e4652a-4ec0-448a-bb9c-a8cc0f688182
+		summarizeBy: none
+		sourceColumn: Planned or Unplanned
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Progress Note'
+		dataType: string
+		lineageTag: b76be459-8ae4-445f-a22e-aba04a8ad004
+		summarizeBy: none
+		sourceColumn: Progress Note
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Issue Resolved'
+		dataType: string
+		lineageTag: 94064193-d36c-4331-988f-65c0d29a0d1a
+		summarizeBy: none
+		sourceColumn: Issue Resolved
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Facility RN Activated'
+		dataType: string
+		lineageTag: 579cc979-7c88-43ba-8395-47d7d66fdd05
+		summarizeBy: none
+		sourceColumn: Facility RN Activated
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Family Called'
+		dataType: string
+		lineageTag: 33311c47-91ec-4bb9-a9a0-e287610bfef5
+		summarizeBy: none
+		sourceColumn: Family Called
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GP Called'
+		dataType: string
+		lineageTag: db26a5ca-5f22-4364-871a-1e1259edcfe9
+		summarizeBy: none
+		sourceColumn: GP Called
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ambulance Called'
+		dataType: string
+		lineageTag: c9f2cb2d-5495-4a18-a5e8-6e255658c770
+		summarizeBy: none
+		sourceColumn: Ambulance Called
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transferred to Hospital'
+		dataType: string
+		lineageTag: 5329ea96-abfc-42dd-9bad-243ad6c101af
+		summarizeBy: none
+		sourceColumn: Transferred to Hospital
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Call Log' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Tim\OneDrive\Documents\GitHub\Power-BI\Virtual RN\Activity Log.xlsx"), null, true),
+				    CallLog_Table = Source{[Item="CallLog",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(CallLog_Table,{{"ID", Int64.Type}, {"Email", type text}, {"Name", type text}, {"Date", type date}, {"Time called", type datetime}, {"Duration of call (rounded to the nearest 5 minutes)", type text}, {"Facility Code", type text}, {"Call Mode", type text}, {"Reason for call", type text}, {"Type of Intervention", type text}, {"Planned or Unplanned", type text}, {"Progress Note", type text}, {"Issue Resolved", type text}, {"Facility RN Activated", type text}, {"Family Called", type text}, {"GP Called", type text}, {"Ambulance Called", type text}, {"Transferred to Hospital", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Facility Code", "Facility Name"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+

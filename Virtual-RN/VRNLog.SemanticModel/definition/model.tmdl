@@ -1,0 +1,26 @@
+model Model
+	culture: en-NZ
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-NZ
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+/// Errors in queries that were loaded on 28/02/2026 16:09:50.
+queryGroup 'Query Errors - 28/02/2026 16:09:50'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Call Log","Feedback Log","_Measures Table"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Call Log'
+ref table 'Feedback Log'
+ref table '_Measures Table'
+ref table 'Date Table'
+
+ref cultureInfo en-NZ
+

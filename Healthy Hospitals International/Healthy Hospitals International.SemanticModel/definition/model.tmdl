@@ -1,0 +1,29 @@
+model Model
+	culture: en-NZ
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-NZ
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["EDInformation","PUC Classifications","Measures Used","Acuity Selector","Facility Sorter"]
+
+annotation __TEdtr = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table EDInformation
+ref table ShiftSelector
+ref table StartTimeTable
+ref table EndTimeTable
+ref table 'Measure Selector'
+ref table 'PUC Classifications'
+ref table 'Measures Used'
+ref table 'Event or Volume'
+ref table 'Acuity Selector'
+ref table 'Facility Sorter'
+
+ref cultureInfo en-NZ
+

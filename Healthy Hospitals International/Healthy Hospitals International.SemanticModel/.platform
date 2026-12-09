@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Healthy Hospitals International"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3c695559-71b7-4ec6-b0ea-c95e23aed94f"
+  }
+}

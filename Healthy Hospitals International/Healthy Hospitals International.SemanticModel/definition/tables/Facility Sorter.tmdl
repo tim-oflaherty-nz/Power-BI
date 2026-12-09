@@ -1,0 +1,39 @@
+table 'Facility Sorter'
+	lineageTag: 18ce4e13-975e-4bae-bf72-d9f900cf33fe
+
+	column Facility
+		dataType: string
+		lineageTag: 4c043f79-ea30-4bd2-a1d7-ad4c9e2966af
+		summarizeBy: none
+		sourceColumn: Facility
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 24325113-3263-49f4-9650-3be4bd748aba
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sort Order'
+		dataType: int64
+		formatString: 0
+		lineageTag: ea54d0b8-3c2a-4182-a2fc-ddabdf6c3aec
+		summarizeBy: none
+		sourceColumn: Sort Order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Facility Sorter' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("dZC7DsIwDEV/BWXuQHkzFlEQ4rUwUXUwqaVGSpqoaQf+nshZWlRPtnSOH7pFITLtapidQCqtuq9IRGawVRJ8aFNRJoU4YMcJCxLOYAxnLMk4omZ3rMjIxzzvW+swNGuirxoZviF+sQzeEr6Cc+PzXkEoO6I3MJ9qCu/jZ84rbZsJns5JePRD9pQITcQxvvff6wMhxnfn5kN25Q8=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Facility = _t, Region = _t, #"Sort Order" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Facility", type text}, {"Region", type text}, {"Sort Order", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

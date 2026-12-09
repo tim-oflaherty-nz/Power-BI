@@ -1,0 +1,110 @@
+table Fact_Invoices
+	lineageTag: 8807ac06-a8d9-471a-b0c0-0c0bc6c5f70a
+
+	column 'Invoice Key'
+		dataType: string
+		isHidden
+		lineageTag: a972d83e-2a82-4171-90ff-9adc124bdc28
+		summarizeBy: none
+		sourceColumn: Invoice Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Provider
+		dataType: string
+		isHidden
+		lineageTag: 5ef8b626-075d-4787-b6d3-733b5b63bfab
+		summarizeBy: none
+		sourceColumn: Provider
+
+		annotation SummarizationSetBy = Automatic
+
+	column Invoice
+		dataType: string
+		lineageTag: 80973a8c-1763-4329-bf61-17c06dde4c13
+		summarizeBy: none
+		sourceColumn: Invoice
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Details'
+		dataType: string
+		lineageTag: 73610a95-3416-482c-8c3d-90f8344dafc3
+		summarizeBy: none
+		sourceColumn: Invoice Details
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Date'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 568ca9d1-7e9a-42f4-ad14-7a9138b03b63
+		summarizeBy: none
+		sourceColumn: Invoice Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Filed
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: b76251dd-354e-4402-b6c0-88812baeeb1b
+		summarizeBy: none
+		sourceColumn: Filed
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Invoice GST Excl Total'
+		dataType: double
+		isHidden
+		lineageTag: 3c6a9dc6-9f26-4c45-b363-7b47d305f1e7
+		summarizeBy: sum
+		sourceColumn: Invoice GST Excl Total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Provider Code'
+		dataType: string
+		isHidden
+		lineageTag: b1cf0e8d-3a57-466d-af0f-1421c856bdec
+		summarizeBy: none
+		sourceColumn: Provider Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Type' =
+			SWITCH (
+			    TRUE (),
+			    CONTAINSSTRING (
+			        Fact_Invoices[Invoice Details],
+			        "BPAC"
+			    ), "BPAC",
+			    CONTAINSSTRING (
+			        Fact_Invoices[Invoice Details],
+			        "POAC"
+			    ), "POAC",
+			    "Unclassified"
+			)
+		lineageTag: fa018aea-8c98-4abb-a318-b3bb909f34b3
+
+	partition Fact_Invoices = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents("C:\Users\Tim\OneDrive\Documents\GitHub\Power-BI\Radiology\Radio_PowerBI.xlsx"), null, true),
+				  #"Navigation 1" = Source{[Item = "Fact_Invoices", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"Invoice Key", type text}, {"Provider", type text}, {"Invoice", type text}, {"Invoice Details", type text}, {"Invoice Date", type date}, {"Filed", type date}, {"Invoice GST Excl Total", type number}, {"Provider Code", type text}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

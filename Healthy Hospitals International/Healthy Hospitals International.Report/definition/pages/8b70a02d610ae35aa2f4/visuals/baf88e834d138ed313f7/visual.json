@@ -1,0 +1,211 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "baf88e834d138ed313f7",
+  "position": {
+    "x": 0,
+    "y": 131,
+    "z": 10000,
+    "height": 308,
+    "width": 420,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "pieChart",
+    "query": {
+      "queryState": {
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Admit Disposition"
+                }
+              },
+              "queryRef": "Measures Used.Admit Disposition",
+              "nativeQueryRef": "Admit Disposition"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Did Not Admit Disposition"
+                }
+              },
+              "queryRef": "Measures Used.Did Not Admit Disposition",
+              "nativeQueryRef": "Did Not Admit Disposition"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Did Not Wait Disposition"
+                }
+              },
+              "queryRef": "Measures Used.Did Not Wait Disposition",
+              "nativeQueryRef": "Did Not Wait Disposition"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Died Disposition"
+                }
+              },
+              "queryRef": "Measures Used.Died Disposition",
+              "nativeQueryRef": "Died Disposition"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Discharge Disposition"
+                }
+              },
+              "queryRef": "Measures Used.Discharge Disposition",
+              "nativeQueryRef": "Discharge Disposition"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Not Applicable Disposition"
+                }
+              },
+              "queryRef": "Measures Used.Not Applicable Disposition",
+              "nativeQueryRef": "Not Applicable Disposition"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Self-Discharge with Indemnity Disposition"
+                }
+              },
+              "queryRef": "Measures Used.Self-Discharge with Indemnity Disposition",
+              "nativeQueryRef": "Self-Discharge with Indemnity Disposition"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Self-Discharge without Indemnity Disposition"
+                }
+              },
+              "queryRef": "Measures Used.Self-Discharge without Indemnity Disposition",
+              "nativeQueryRef": "Self-Discharge without Indemnity Disposition"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Transfer Disposition"
+                }
+              },
+              "queryRef": "Measures Used.Transfer Disposition",
+              "nativeQueryRef": "Transfer Disposition"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Measures Used"
+                  }
+                },
+                "Property": "Admit Disposition"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "legend": [
+        {
+          "properties": {
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'BottomCenter'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dispositions'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

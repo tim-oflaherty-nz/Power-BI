@@ -1,0 +1,201 @@
+table Fact_Procedures
+	lineageTag: fc2359bc-ac44-428f-8ce5-0ed24e5ae09a
+
+	column Filed
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: b6dc783d-fad8-45f5-9a47-dad0ce2c3e93
+		summarizeBy: none
+		sourceColumn: Filed
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Invoice Number'
+		dataType: string
+		isHidden
+		lineageTag: 45fa8db2-2058-4298-af60-df48e798fa88
+		summarizeBy: none
+		sourceColumn: Invoice Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Key'
+		dataType: string
+		isHidden
+		lineageTag: 753ca201-358e-46fe-a374-c862a69b013b
+		summarizeBy: none
+		sourceColumn: Invoice Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Name'
+		dataType: string
+		isHidden
+		lineageTag: 738317a5-dab1-4aea-a29f-c9054272418d
+		summarizeBy: none
+		sourceColumn: Provider Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Referred On'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: f7d4c300-7574-49ac-9e92-71421e0e36b1
+		summarizeBy: none
+		sourceColumn: Referred On
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Received On'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 7eec9aa2-7770-4fe4-bbbe-3764768f689d
+		summarizeBy: none
+		sourceColumn: Received On
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Procedure Date'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: afbd1689-069f-479e-80b3-0e7ae5ecc596
+		summarizeBy: none
+		sourceColumn: Procedure Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Reported On'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: a261dcf6-89a9-4d7a-acc0-2a2a2b7b8dac
+		summarizeBy: none
+		sourceColumn: Reported On
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column NHI
+		dataType: string
+		isHidden
+		lineageTag: 26ce00ce-f03c-4439-80fb-d0b1142ed314
+		summarizeBy: none
+		sourceColumn: NHI
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Ex GST'
+		dataType: double
+		isHidden
+		lineageTag: 5df13760-d23c-4603-a427-9fe46e70f5f7
+		summarizeBy: sum
+		sourceColumn: Total Ex GST
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'RANZCR X-Ray Code'
+		dataType: string
+		isHidden
+		lineageTag: f8fbc34b-5c38-410c-9f43-e29fd4592af8
+		summarizeBy: none
+		sourceColumn: RANZCR X-Ray Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Turnaround Days' =
+			IF (
+			    NOT ISBLANK ( Fact_Procedures[Referred On] )
+			        && NOT ISBLANK ( Fact_Procedures[Reported On] ),
+			    DATEDIFF (
+			        Fact_Procedures[Referred On],
+			        Fact_Procedures[Reported On],
+			        DAY
+			    )
+			)
+		formatString: #,##0
+		lineageTag: 145d9f77-26c9-433d-8764-d5e6087d0bcb
+
+	column 'Turnaround Days (Clean)' =
+			VAR d = Fact_Procedures[Turnaround Days]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( d ) && d >= 0,
+			        IF (
+			            d > 90,
+			            90,
+			            d
+			        )
+			    )
+		formatString: #,##0
+		lineageTag: a5848996-ae79-4a34-8728-af5354f2f187
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"Fact_Procedures","TableItemName":"Turnaround Days (Clean) (bins)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column 'Turnaround Days (Clean) (bins)' =
+			IF (
+			    ISBLANK ( 'Fact_Procedures'[Turnaround Days (Clean)] ),
+			    BLANK (),
+			    INT ( 'Fact_Procedures'[Turnaround Days (Clean)] / 5 ) * 5
+			)
+		formatString: #,##0
+		lineageTag: 5cdedd7f-9b07-4df5-9136-627bf33b9979
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "Fact_Procedures"
+				          }
+				        },
+				        "Property": "Turnaround Days (Clean)"
+				      }
+				    }
+				  ],
+				  "binningMetadata": {
+				    "binSize": {
+				      "value": 5.0,
+				      "unit": 0
+				    }
+				  }
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"f","Entity":"Fact_Procedures"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"f"}},"Property":"Turnaround Days (Clean)"}}],"BinItem":{"Expression":{"Floor":{"Expression":{"Column":{"Expression":{"SourceRef":{"Source":"f"}},"Property":"Turnaround Days (Clean)"}},"Size":5.0}}}}
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	partition Fact_Procedures = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents("C:\Users\Tim\OneDrive\Documents\GitHub\Power-BI\Radiology\Radio_PowerBI.xlsx"), null, true),
+				  #"Navigation 1" = Source{[Item = "Fact_Procedures", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"Filed", type date}, {"Invoice Number", type text}, {"Invoice Key", type text}, {"Provider Name", type text}, {"Referred On", type date}, {"Received On", type date}, {"Procedure Date", type date}, {"Reported On", type date}, {"NHI", type text}, {"Total Ex GST", type number}, {"RANZCR X-Ray Code", type text}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

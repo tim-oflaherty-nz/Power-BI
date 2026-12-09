@@ -1,0 +1,47 @@
+table StartTimeTable
+	lineageTag: 2925ef23-62d1-455b-a063-9cde3f3ef471
+
+	column Value
+		formatString: 0
+		lineageTag: e6c66226-21f2-4b90-94ca-afa41d86b201
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Time'
+		formatString: General Date
+		lineageTag: 11b548f8-85df-49b9-8318-236d68437703
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Start Time]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Display'
+		lineageTag: 6c0fbd66-2dda-4f82-9871-41e3f7c38809
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Start Display]
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartTime_Converted = TIMEVALUE(StartTimeTable[Start Display])
+		formatString: General Date
+		lineageTag: dd336399-dbd2-46f8-9523-d4bb3fb91957
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition StartTimeTable = calculated
+		mode: import
+		source =
+				ADDCOLUMNS (
+				    GENERATESERIES ( 0, 23, 1 ),
+				    "Start Time", TIME ( [Value], 0, 0 ),
+				    "Start Display", FORMAT ( TIME ( [Value], 0, 0 ), "HH:mm" )
+				)
+
+	annotation PBI_Id = 3b3892b8ff574a78acbb9217cb789b05
+

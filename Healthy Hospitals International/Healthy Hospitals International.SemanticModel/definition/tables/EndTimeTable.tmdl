@@ -1,0 +1,47 @@
+table EndTimeTable
+	lineageTag: d6cfae79-47b1-4213-b07c-4ed45ec50d70
+
+	column Value
+		formatString: 0
+		lineageTag: 26f00d40-15c8-4e80-8b84-78c367a0a379
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'End Time'
+		formatString: General Date
+		lineageTag: cab9d92d-d6ab-4ef6-b66e-8d9d55a163ae
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [End Time]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'End Display'
+		lineageTag: 08ba0218-5da8-41b0-8e6b-8d4ae5eefd60
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [End Display]
+
+		annotation SummarizationSetBy = Automatic
+
+	column EndTime_Converted = TIMEVALUE(EndTimeTable[End Display])
+		formatString: General Date
+		lineageTag: fc5945e1-845b-41db-81d8-5bcc41e69566
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition EndTimeTable = calculated
+		mode: import
+		source =
+				ADDCOLUMNS (
+				    GENERATESERIES ( 0, 23, 1 ),
+				    "End Time", TIME ( [Value], 0, 0 ),
+				    "End Display", FORMAT ( TIME ( [Value], 0, 0 ), "HH:mm" )
+				)
+
+	annotation PBI_Id = c9bfe1c6f4a84db8b367274cbe888cd8
+

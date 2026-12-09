@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "e9590477e7d78ae4e0b6",
+  "displayName": "Expenditure & Invoices",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

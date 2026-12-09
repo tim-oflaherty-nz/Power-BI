@@ -1,0 +1,195 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "367db245e3e84717fa1b",
+  "position": {
+    "x": 9.9622641509433958,
+    "y": 0,
+    "z": 0,
+    "height": 720,
+    "width": 1269.7358490566037,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Introduction",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "20pt",
+                      "textDecoration": "underline"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "A few years ago I built a radiology reporting framework for a Publicly funded hospital, tracking procedure volumes, provider spend, and service utilisation across ultrasound and X-ray — by body site, financial year, and patient cohorts including age, gender, location, and deprivation index."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "It started as an internal tool to give our team visibility over a complex, multi-provider radiology services agreement. I showed it as a work in progress to the Radiology Portfolio Manager and some of the clinicians associated with the team I was working in."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "It then attracted wider attention from colleagues, who could now visualise what was happening with GP referrals to community and outsourced providers — something that had not previously been possible."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Eventually I was asked to present the work to the Chair and some members of the national Radiology Clinical Reference Group. They advised it was best practice and something that needed to be replicated nationwide. I handed the work over to colleagues prior to transferring to the National Office of publicly funded hospitals."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "The Problem",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "A multi-provider radiology services agreement spanning nine providers and two procedure types had no consistent framework for monitoring expenditure, comparing provider performance, or tracking utilisation at a population level. There was no visibility over GP referral patterns to community providers, and no standardised procedure classification to enable meaningful analysis or national comparison.."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "The Approach",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "I designed and built a Power BI reporting framework integrating multi-provider invoicing data with population-level NHI records. The model tracked expenditure by provider, body site, procedure type, and financial year; monitored actual spend against contracted monthly budgets; and distinguished unique from total patient counts to enable accurate utilisation analysis. After an initial demonstration to the portfolio manager and clinical team, I was asked to present the work directly to the national Radiology Clinical Reference Group."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "The Outcome",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "The framework was endorsed by the Reference Group as best practice and recommended for replication across Health New Zealand. At the point of handover, national rollout was underway. The model covered 81,000+ unique patients and nine providers, and provided the first consistent basis for cross-provider radiology performance comparison in the network."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "This project reinforced something I now bring to every engagement: the data is rarely the problem - what matters is connecting it to the decisions that matter. When you do that clearly, and at the right level of detail, people are able to act on it."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

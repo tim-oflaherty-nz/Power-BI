@@ -1,0 +1,211 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "8ad058c4186bce77a2f1",
+  "position": {
+    "x": 430,
+    "y": 124,
+    "z": 11000,
+    "height": 322,
+    "width": 420,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "pieChart",
+    "query": {
+      "queryState": {
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Change of Funder End Event"
+                }
+              },
+              "queryRef": "Measures Used.Change of Funder End Event",
+              "nativeQueryRef": "Change of Funder End Event"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Died while still in ED acute facility"
+                }
+              },
+              "queryRef": "Measures Used.Died while still in ED acute facility",
+              "nativeQueryRef": "Died while still in ED acute facility"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Discharge to another acute healthcare facility"
+                }
+              },
+              "queryRef": "Measures Used.Discharge to another acute healthcare facility",
+              "nativeQueryRef": "Discharge to another acute healthcare facility"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Discharge to another healthcare facility"
+                }
+              },
+              "queryRef": "Measures Used.Discharge to another healthcare facility",
+              "nativeQueryRef": "Discharge to another healthcare facility"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Discharge to other service within same facility"
+                }
+              },
+              "queryRef": "Measures Used.Discharge to other service within same facility",
+              "nativeQueryRef": "Discharge to other service within same facility"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Observation Unit"
+                }
+              },
+              "queryRef": "Measures Used.Observation Unit",
+              "nativeQueryRef": "Observation Unit"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Routine discharge from an Emergency department acute facility"
+                }
+              },
+              "queryRef": "Measures Used.Routine discharge from an Emergency department acute facility",
+              "nativeQueryRef": "Routine discharge from an Emergency department acute facility"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Self discharge from ED with indemnity signed"
+                }
+              },
+              "queryRef": "Measures Used.Self discharge from ED with indemnity signed",
+              "nativeQueryRef": "Self discharge from ED with indemnity signed"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Self discharge from ED without indemnity signed"
+                }
+              },
+              "queryRef": "Measures Used.Self discharge from ED without indemnity signed",
+              "nativeQueryRef": "Self discharge from ED without indemnity signed"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Measures Used"
+                  }
+                },
+                "Property": "Change of Funder End Event"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "legend": [
+        {
+          "properties": {
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'BottomCenter'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'End Events'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

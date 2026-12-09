@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "VRNLog"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cf6b19b7-3526-4be3-a548-4b2217dae312"
+  }
+}

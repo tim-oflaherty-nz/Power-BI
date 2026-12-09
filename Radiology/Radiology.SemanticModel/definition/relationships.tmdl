@@ -1,0 +1,57 @@
+relationship AutoDetected_ad7151af-bc26-4c5a-870d-f02b213d6f52
+	fromColumn: Dim_Contract.'Provider Name'
+	toColumn: Dim_Provider.'Provider Name'
+
+relationship AutoDetected_ae381e0b-6113-4ec4-8842-b7d8f0b2d156
+	fromColumn: Fact_Procedures.'Provider Name'
+	toColumn: Dim_Provider.'Provider Name'
+
+relationship 697dbde0-73a2-2b37-34ba-5df437969e4f
+	fromColumn: Fact_Invoices.'Invoice Date'
+	toColumn: Dim_Date.Date
+
+relationship cd063aa9-4f85-691b-cb68-2fd6539c2e6e
+	fromColumn: Fact_Procedures.'Procedure Date'
+	toColumn: Dim_Date.Date
+
+relationship e399f544-4da1-a2b1-197a-4a09192e23c1
+	fromColumn: Fact_Procedures.'RANZCR X-Ray Code'
+	toColumn: Dim_Pricing.Code
+
+relationship FInvoices_ProviderCode_Contract
+	fromColumn: Fact_Invoices.'Provider Code'
+	toColumn: Dim_Contract.'Contract Number'
+
+relationship FProc_Filed_Date
+	isActive: false
+	fromColumn: Fact_Procedures.Filed
+	toColumn: Dim_Date.Date
+
+relationship FProc_ReferredOn_Date
+	isActive: false
+	fromColumn: Fact_Procedures.'Referred On'
+	toColumn: Dim_Date.Date
+
+relationship FProc_ReceivedOn_Date
+	isActive: false
+	fromColumn: Fact_Procedures.'Received On'
+	toColumn: Dim_Date.Date
+
+relationship FProc_ReportedOn_Date
+	isActive: false
+	fromColumn: Fact_Procedures.'Reported On'
+	toColumn: Dim_Date.Date
+
+relationship FInvoices_Filed_Date
+	isActive: false
+	fromColumn: Fact_Invoices.Filed
+	toColumn: Dim_Date.Date
+
+relationship FBudget_ContractNumber_Contract
+	fromColumn: Fact_Budget.'Contract Number'
+	toColumn: Dim_Contract.'Contract Number'
+
+relationship FBudget_Month_Date
+	fromColumn: Fact_Budget.Month
+	toColumn: Dim_Date.Date
+

@@ -1,0 +1,61 @@
+table Fact_Budget
+	lineageTag: 73898c68-ef6d-495f-be43-133d0b9ea730
+
+	column 'Contract Number'
+		isHidden
+		lineageTag: 7a8fcef1-e666-4796-872c-b776e1877be7
+		isNameInferred
+		sourceColumn: [Contract Number]
+
+	column 'Provider Name'
+		isHidden
+		lineageTag: 148aa3af-33ff-473e-a3b6-a1dcffc3b7ff
+		isNameInferred
+		sourceColumn: [Provider Name]
+
+	column Month
+		isHidden
+		lineageTag: 5a3a6487-c6fa-41c6-8850-bba09e794499
+		isNameInferred
+		sourceColumn: [Month]
+
+	column 'Monthly Budget'
+		isHidden
+		lineageTag: d9e1023c-0e9f-47d6-be80-fee2cc5895bd
+		isNameInferred
+		sourceColumn: [Monthly Budget]
+
+	partition Fact_Budget = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS (
+				    GENERATE (
+				        Dim_Contract,
+				        VAR startM =
+				            DATE ( YEAR ( Dim_Contract[Active From] ), MONTH ( Dim_Contract[Active From] ), 1 )
+				        VAR nMonths =
+				            DATEDIFF (
+				                startM,
+				                Dim_Contract[Active To],
+				                MONTH
+				            ) + 1
+				        RETURN
+				            ADDCOLUMNS (
+				                GENERATESERIES (
+				                    0,
+				                    nMonths - 1,
+				                    1
+				                ),
+				                "MonthDate",
+				                    EDATE (
+				                        startM,
+				                        [Value]
+				                    )
+				            )
+				    ),
+				    "Contract Number", Dim_Contract[Contract Number],
+				    "Provider Name", Dim_Contract[Provider Name],
+				    "Month", [MonthDate],
+				    "Monthly Budget", Dim_Contract[Monthly Budget]
+				)
+

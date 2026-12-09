@@ -1,0 +1,222 @@
+table '_Measures Table'
+	lineageTag: a26f8585-cedd-40c1-80ff-1623e5cee5c9
+
+	measure 'Progress Notes Not Written Count' =
+			
+			CALCULATE ( COUNTROWS ( 'Call Log' ), 'Call Log'[Progress Note] = "No" )
+		formatString: 0
+		displayFolder: General Commentary
+		lineageTag: 128c109a-1a3e-4406-9d69-8be300e5ad18
+
+	measure 'Progress Notes Written Count' =
+			
+			CALCULATE ( COUNTROWS ( 'Call Log' ), 'Call Log'[Progress Note] = "Yes" )
+		formatString: 0
+		displayFolder: General Commentary
+		lineageTag: eab1d039-6cfd-420e-93f3-3177be09e9fe
+
+	measure 'Ambulance Called Count' =
+			
+			CALCULATE ( COUNTROWS ( 'Call Log' ), 'Call Log'[Ambulance Called] = "Yes" )
+		formatString: #,0
+		displayFolder: General Commentary
+		lineageTag: 9c750699-e1cf-43c6-9afe-b3074c756cc5
+
+	measure 'Ambulance Not Called Count' =
+			
+			CALCULATE ( COUNTROWS ( 'Call Log' ), 'Call Log'[Ambulance Called] = "No" )
+		formatString: #,0
+		displayFolder: General Commentary
+		lineageTag: 7694aa73-1812-433c-b6d7-3d7f4260e850
+
+	measure 'Issue Resolved Count' =
+			
+			CALCULATE ( COUNTROWS ( 'Call Log' ), 'Call Log'[Issue Resolved] = "Yes" )
+		formatString: 0
+		displayFolder: General Commentary
+		lineageTag: 4ae9fd77-8a01-4bf3-8608-e15f65e952a4
+
+	measure 'Issue Not Resolved Count' =
+			
+			CALCULATE ( COUNTROWS ( 'Call Log' ), 'Call Log'[Issue Resolved] = "No" )
+		formatString: 0
+		displayFolder: General Commentary
+		lineageTag: a80f2dae-3e1d-43ef-914f-fc8cc95741e7
+
+	measure 'Facility RN Called Count' =
+			
+			CALCULATE (
+			    COUNTROWS ( 'Call Log' ),
+			    'Call Log'[Facility RN Activated] = "Yes"
+			)
+		formatString: #,0
+		displayFolder: General Commentary
+		lineageTag: c1fd54ab-bff5-4318-ba79-a8c72695fea2
+
+	measure 'Facility RN Not Called Count' =
+			
+			CALCULATE ( COUNTROWS ( 'Call Log' ), 'Call Log'[Facility RN Activated] = "No" )
+		formatString: #,0
+		displayFolder: General Commentary
+		lineageTag: f5d56fed-30d4-4387-bf83-872d6407c079
+
+	measure 'GP Called Count' =
+			
+			CALCULATE ( COUNTROWS ( 'Call Log' ), 'Call Log'[GP Called] = "Yes" )
+		formatString: 0
+		displayFolder: General Commentary
+		lineageTag: e844ebf1-4ef4-4816-a9bf-26d24302feae
+
+	measure 'GP Not Called Count' =
+			
+			CALCULATE ( COUNTROWS ( 'Call Log' ), 'Call Log'[GP Called] = "No" )
+		formatString: 0
+		displayFolder: General Commentary
+		lineageTag: 2feb7b76-3b61-4752-afbe-3d43345d96c9
+
+	measure 'Family Called Count' =
+			
+			CALCULATE ( COUNTROWS ( 'Call Log' ), 'Call Log'[Family Called] = "Yes" )
+		formatString: 0
+		displayFolder: General Commentary
+		lineageTag: 4f9245e9-c8d0-4813-a5d0-f244055e120e
+
+	measure 'Family Not Called Count' =
+			
+			CALCULATE ( COUNTROWS ( 'Call Log' ), 'Call Log'[Family Called] = "No" )
+		formatString: 0
+		displayFolder: General Commentary
+		lineageTag: fcb4347e-1f66-4b49-8728-ef747ec43ca0
+
+	measure 'Patient Not Transferred to Hospital Count' =
+			
+			CALCULATE (
+			    COUNTROWS ( 'Call Log' ),
+			    'Call Log'[Transferred to hospital] = "No"
+			)
+		formatString: 0
+		displayFolder: General Commentary
+		lineageTag: 1a746f77-e3bc-4dc6-a04d-326c19c5458c
+
+	measure 'Patient Transferred to Hospital Count' =
+			
+			CALCULATE (
+			    COUNTROWS ( 'Call Log' ),
+			    'Call Log'[Transferred to hospital] = "No"
+			)
+		formatString: 0
+		displayFolder: General Commentary
+		lineageTag: 04108a58-cb0d-4514-bf1b-2f9700bf0968
+
+	measure 'Assessment Count' =
+			
+			CALCULATE (
+			    COUNTROWS ( 'Call Log' ),
+			    'Call Log'[Type of Intervention] = "Assessment"
+			)
+		formatString: 0
+		displayFolder: Intervention Counts
+		lineageTag: 2a69e935-c37d-406c-9021-3a9c840a89c8
+
+	measure 'Fall Count' =
+			
+			CALCULATE (
+			    COUNTROWS ( 'Call Log' ),
+			    'Call Log'[Type of Intervention] = "Fall"
+			)
+		formatString: 0
+		displayFolder: Intervention Counts
+		lineageTag: d856e8e0-96ba-4292-9a3f-c93cceca3272
+
+	measure 'Other Medication Count' =
+			
+			CALCULATE (
+			    COUNTROWS ( 'Call Log' ),
+			    'Call Log'[Type of Intervention] = "Other Medication"
+			)
+		formatString: 0
+		displayFolder: Intervention Counts
+		lineageTag: 904ff8e8-c8f8-44cc-9520-07c288958881
+
+	measure 'Monitoring Count' =
+			
+			CALCULATE (
+			    COUNTROWS ( 'Call Log' ),
+			    'Call Log'[Type of Intervention] = "Monitoring"
+			)
+		formatString: 0
+		displayFolder: Intervention Counts
+		lineageTag: 0dcc05c3-658e-415f-99b8-99262cb2b077
+
+	measure 'Nil Concerns Count' =
+			
+			CALCULATE (
+			    COUNTROWS ( 'Call Log' ),
+			    'Call Log'[Type of Intervention] = "Nil Concerns"
+			)
+		formatString: 0
+		displayFolder: Intervention Counts
+		lineageTag: e5cb407c-08a7-4037-8003-b9d513349a8a
+
+	measure 'Pain / Analgesia / Pain Review Count' =
+			
+			CALCULATE (
+			    COUNTROWS ( 'Call Log' ),
+			    'Call Log'[Type of Intervention] = "Pain / Analgesia / Pain Review"
+			)
+		formatString: 0
+		displayFolder: Intervention Counts
+		lineageTag: bc751f08-5c35-4a99-88c6-fbb3e414e102
+
+	measure 'Resident Handover Count' =
+			
+			CALCULATE (
+			    COUNTROWS ( 'Call Log' ),
+			    'Call Log'[Type of Intervention] = "Resident Handover"
+			)
+		formatString: 0
+		displayFolder: Intervention Counts
+		lineageTag: 76b50028-7b1b-4c4c-b89e-8abd7b77bf2a
+
+	measure 'Wound Count' =
+			
+			CALCULATE (
+			    COUNTROWS ( 'Call Log' ),
+			    'Call Log'[Type of Intervention] = "Wound"
+			)
+		formatString: 0
+		displayFolder: Intervention Counts
+		lineageTag: a03ab621-074d-4aa8-a57f-7c2dc6a01b59
+
+	measure 'Planned Call Count' =
+			
+			CALCULATE (
+			    COUNTROWS ( 'Call Log' ),
+			    'Call Log'[Planned or Unplanned] = "Planned"
+			)
+		formatString: 0
+		displayFolder: General Commentary
+		lineageTag: bdbebc78-8343-4ab5-99e1-c777e482e878
+
+	measure 'Unplanned Call Count' =
+			
+			CALCULATE (
+			    COUNTROWS ( 'Call Log' ),
+			    'Call Log'[Planned or Unplanned] = "Unplanned"
+			)
+		formatString: 0
+		displayFolder: General Commentary
+		lineageTag: 1ed49535-9e57-4009-ad44-774a0e3e875f
+
+	partition '_Measures Table' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Dummy = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Dummy", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Dummy"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

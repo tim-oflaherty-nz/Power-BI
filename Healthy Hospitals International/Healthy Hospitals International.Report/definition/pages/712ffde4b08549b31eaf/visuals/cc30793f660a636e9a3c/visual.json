@@ -1,0 +1,469 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "cc30793f660a636e9a3c",
+  "position": {
+    "x": 0,
+    "y": 74.024096385542165,
+    "z": 0,
+    "height": 338.89156626506025,
+    "width": 1279.2289156626505,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "EDInformation"
+                    }
+                  },
+                  "Property": "Facility"
+                }
+              },
+              "queryRef": "EDInformation.Facility",
+              "nativeQueryRef": "Facility"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Total Record Count"
+                }
+              },
+              "queryRef": "Measures Used.Total Record Count",
+              "nativeQueryRef": "Total Record Count"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Attended"
+                }
+              },
+              "queryRef": "Measures Used.Attended Appointment",
+              "nativeQueryRef": "Attended"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Did Not Wait"
+                }
+              },
+              "queryRef": "Measures Used.Did Not Attend Appointment",
+              "nativeQueryRef": "Did Not Wait"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "First Appointment"
+                }
+              },
+              "queryRef": "Measures Used.First Appointment",
+              "nativeQueryRef": "First Appointment"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Followup Appointment"
+                }
+              },
+              "queryRef": "Measures Used.Followup Appointment",
+              "nativeQueryRef": "Followup Appointment"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Primary PUC"
+                }
+              },
+              "queryRef": "Measures Used.Primary PUC",
+              "nativeQueryRef": "Primary PUC"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Secondary PUC"
+                }
+              },
+              "queryRef": "Measures Used.Secondary PUC",
+              "nativeQueryRef": "Secondary PUC"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Volume per Hour"
+                }
+              },
+              "queryRef": "Measures Used.Volume per Hour",
+              "nativeQueryRef": "Volume per Hour"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Median LoS"
+                }
+              },
+              "queryRef": "Measures Used.Median LoS",
+              "nativeQueryRef": "Median LoS"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "LoS Breach Rate"
+                }
+              },
+              "queryRef": "Measures Used.LoS Breach Rate",
+              "nativeQueryRef": "LoS Breach Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Accidents"
+                }
+              },
+              "queryRef": "Measures Used.Accidents",
+              "nativeQueryRef": "Accidents"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Not Accidents"
+                }
+              },
+              "queryRef": "Measures Used.Not Accidents",
+              "nativeQueryRef": "Not Accidents"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Total Triage Levels"
+                }
+              },
+              "queryRef": "Measures Used.Total Triage Levels",
+              "nativeQueryRef": "Total Triage Levels"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Combined Triage Level Counts"
+                }
+              },
+              "queryRef": "Measures Used.Combined Triage Level Counts",
+              "nativeQueryRef": "Combined Triage Level Counts"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Combined Triage Percentage"
+                }
+              },
+              "queryRef": "Measures Used.Combined Triage PErcentage",
+              "nativeQueryRef": "Combined Triage Percentage"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Triage 0"
+                }
+              },
+              "queryRef": "Measures Used.Triage 0",
+              "nativeQueryRef": "Triage 0"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Triage 1"
+                }
+              },
+              "queryRef": "Measures Used.Triage 1",
+              "nativeQueryRef": "Triage 1"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Triage 2"
+                }
+              },
+              "queryRef": "Measures Used.Triage 2",
+              "nativeQueryRef": "Triage 2"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Triage 3"
+                }
+              },
+              "queryRef": "Measures Used.Triage 3",
+              "nativeQueryRef": "Triage 3"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Triage 4"
+                }
+              },
+              "queryRef": "Measures Used.Triage 4",
+              "nativeQueryRef": "Triage 4"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Triage 5"
+                }
+              },
+              "queryRef": "Measures Used.Triage 5",
+              "nativeQueryRef": "Triage 5"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "99.96000000000001D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures Used.Total Record Count"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95.16D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures Used.Attended Appointment"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "92.04D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures Used.First Appointment"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95.12001361301006D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures Used.Followup Appointment"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "110.77142857142857D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures Used.Did Not Attend Appointment"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "132.31428571428572D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures Used.Combined Triage Level Counts"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "136.29040190301978D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measures Used.Combined Triage PErcentage"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'General Breakdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

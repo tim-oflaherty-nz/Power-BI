@@ -1,0 +1,8 @@
+relationship AutoDetected_d8bff89f-cca7-4b82-a619-eb164be9130f
+	fromColumn: EDInformation.PUC
+	toColumn: 'PUC Classifications'.PUC
+
+relationship 10d6019b-c2f7-a823-1859-5f35f07e6317
+	fromColumn: EDInformation.Facility
+	toColumn: 'Facility Sorter'.Facility
+

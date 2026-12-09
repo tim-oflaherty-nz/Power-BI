@@ -1,0 +1,48 @@
+table 'Period Basis'
+	lineageTag: f3868b36-08fa-4761-be1c-63a182599dd3
+
+	column 'Period Basis'
+		lineageTag: 18519a8e-8c44-4a0d-9135-88115cfb9151
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Period Basis Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Period Basis Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Period Basis Fields'
+		isHidden
+		lineageTag: b7c1d517-4f14-4f54-89b4-002c830f2bc4
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Period Basis Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Period Basis Order'
+		isHidden
+		formatString: 0
+		lineageTag: 7ba34b21-667c-4aa6-9e99-31e08c81bd47
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Period Basis' = calculated
+		mode: import
+		source =
+				{
+				    ( "Financial Year", NAMEOF ( 'Dim_Date'[Financial Year] ), 0 ),
+				    ( "Year", NAMEOF ( 'Dim_Date'[Year] ), 1 )
+				}
+
+	annotation PBI_Id = 95197efb00464b76b0896ff6e31057f8
+

@@ -1,0 +1,25 @@
+table ShiftSelector
+	lineageTag: af0cf2f2-febe-4c1e-ac8c-0be9243d3556
+
+	column ShiftSelected
+		lineageTag: bdd8b4d5-a7ab-40e0-8a12-181368c17ced
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [ShiftSelected]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ShiftSelector = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "ShiftSelected", STRING,
+				    {
+				        { "Overnight" },
+				        { "Daytime" },
+				        { "All" }
+				    }
+				)
+
+	annotation PBI_Id = f4204dc7d3284401a3108f37435be827
+
