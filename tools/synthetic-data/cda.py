@@ -54,12 +54,18 @@ ZERO_SHARE = {
 # Items added to an annual check-up, with the chance each appears
 CHECKUP_EXTRAS = {"PBW1": 0.42, "OPT1": 0.20, "SCL1": 0.18, "TOP1": 0.08, "FIS1": 0.12, "FIL1": 0.07, "FIL2": 0.14,
                   "FIL3": 0.015, "FIL4": 0.018, "FIL5": 0.025, "FIL6": 0.025, "RAD2": 0.06, "RAD1": 0.015,
-                  "EXT1": 0.015, "PDT1": 0.016, "MSO2": 0.012, "RCT5": 0.008, "RCT1": 0.003, "RCT4": 0.003,
+                  "EXT1": 0.015, "PDT1": 0.016, "MSO2": 0.012, "RCT1": 0.003,
                   "RCT3": 0.002, "CRN5": 0.0006, "CRN3": 0.0012, "SPLT": 0.002, "VEN2": 0.0004}
 EMERGENCY_EXTRAS = {"CRN1": 0.30, "RAD1": 0.20, "EXT1": 0.17, "RAD2": 0.14, "PBW1": 0.14, "FIL2": 0.13, "FIL1": 0.11,
-                    "EMD1": 0.09, "FIL5": 0.03, "RCT5": 0.03, "FIL6": 0.027, "FIL4": 0.026, "RCT3": 0.026, "MSO2": 0.023,
+                    "EMD1": 0.09, "FIL5": 0.03, "FIL6": 0.027, "FIL4": 0.026, "RCT3": 0.026, "MSO2": 0.023,
                     "EXT3": 0.003, "MSO1": 0.04}
 HIGH_CARIES_COURSE = {"FIL1": (2, 6), "FIS1": (0, 3), "FIL2": (0, 2), "RAD1": (0, 1), "FIL5": (0, 1), "PDT1": (0, 1)}
+
+# Endodontic work is planned separately so RCT4 and RCT5 volumes sit in the
+# range the RCT scenario slicers expect (RCT4 target 800 to 2,000).
+RCT4_SHARE = 0.035   # patients with a permanent-tooth pulpotomy
+RCT5_SHARE = 0.065   # patients with molar root canal work
+RCT5_CANALS = (2, 4)  # RCT5 is claimed per canal
 
 # Relative claim volume by month, July to June (school-year and holiday pattern)
 MONTH_WEIGHTS = [36, 41, 40, 49, 48, 31, 41, 60, 64, 62, 74, 46]
@@ -123,6 +129,16 @@ def build() -> pd.DataFrame:
                 for _ in range(int(g.integers(lo, hi + 1))):
                     add(district, eqi, nhi, min(d + dt.timedelta(days=int(g.integers(7, 60))), dt.date(2024, 6, 28)),
                         code, sub="High Caries")
+
+        # endodontic treatment, in either claim type
+        for code, share in (("RCT4", RCT4_SHARE), ("RCT5", RCT5_SHARE)):
+            if g.random() < share:
+                y, m = months[int(g.choice(12, p=mw))]
+                d = random_weekday(g, y, m)
+                ctype = "SDSA" if g.random() < 0.2 else "OHSA"
+                reps = 1 if code == "RCT4" else int(g.integers(RCT5_CANALS[0], RCT5_CANALS[1] + 1))
+                for _ in range(reps):
+                    add(district, eqi, nhi, d, code, claim_type=ctype)
 
         # emergency (SDSA) visits
         for _ in range(int(g.poisson(0.17))):
