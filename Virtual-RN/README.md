@@ -1,3 +1,40 @@
+# Virtual RN pilot: overnight support for aged residential care
+
+A report on a pilot in which registered nurses supported aged residential care facilities overnight by video, chat and phone. It tracks call activity, the reasons for calls, what the nurse did, escalations, and how facility staff rated the service each morning.
+
+All data in this repository is synthetic. Staff, calls and feedback are invented, and facility names are fictional.
+
+## Pages
+
+| Page | What it shows |
+|---|---|
+| About | Background to the pilot |
+| Call Log Summary | Calls by facility, mode, reason and planned or unplanned |
+| Provider Details | Activity by nurse and facility |
+| Monthly Stats | Month by month counts for a chosen facility |
+| Interventions | What each call led to: progress notes, issues resolved, family, GP or ambulance contacted, transfers to hospital |
+| Shift Feedback - Overview | Facility ratings of clinical service, systems, communication and safety |
+
+## The model
+
+Two fact tables, one for each online form (the call log and shift feedback), a DAX date table, and a dedicated measures table holding count measures for each intervention and outcome.
+
+Every measure is also saved as a `.dax` file under [DAX](DAX).
+
+## Open it
+
+1. Install [Power BI Desktop](https://www.microsoft.com/power-bi/desktop) (January 2025 or later).
+2. Download or clone this repository.
+3. Open `VRNLog.pbip`.
+4. Go to **Transform data > Edit parameters** and set `DataFolder` to the full path of this project's `SampleData` folder, ending with a backslash.
+5. Select **Refresh**.
+
+## Sample data
+
+`SampleData/Activity_Log_Sample.xlsx` holds about 17,600 calls and 1,200 feedback forms for August 2022 to June 2024. The script that builds it is [tools/synthetic-data/virtual_rn.py](../tools/synthetic-data/virtual_rn.py).
+
+## Background
+
 The overview for Virtual RN Pilot states:
 
 Growing concern around availability of Registered Nurses (RN) within Aged Residential Care (ARC) has been exacerbated by border closures due to the ongoing Covid-19 pandemic, movement of nurses to other employers, poor ability to recruit RNs within New Zealand and the pressure nurse sick leave creates on filling a safe roster. Some facilities are now closed to new admissions, while others are unable to consider the admission of residents requiring high levels of nurse resource. This has, and will continue to create significant access barriers for palliative and hospital level care residents.

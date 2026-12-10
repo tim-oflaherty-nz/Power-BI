@@ -1,3 +1,46 @@
+# Healthy Hospitals International: Emergency Department activity
+
+A report on Emergency Department presentations across a fictional hospital group with facilities in four regions. It covers triage, length of stay, dispositions, and referrals of lower-acuity patients to partner urgent care centres.
+
+All data in this repository is synthetic. Facilities, patients and events are invented.
+
+## Pages
+
+| Page | What it shows |
+|---|---|
+| Notes and Caveats | Definitions and how the slicers work |
+| All Healthy Hospitals International Summary | Headline counts, triage mix, median length of stay, the six hour breach rate and accident share |
+| All Hospitals Full Details | Attendance, appointment type, PUC, disposition and end event breakdowns |
+| Regional Breakdown | The same measures by region |
+| Specific Partner Facility | One facility at a time |
+
+## The model
+
+One fact table of presentations, with small lookup tables for facility, region and PUC classification, and disconnected tables that drive the slicers.
+
+Things worth a look:
+
+- **User-defined shifts.** `StartTimeTable` and `EndTimeTable` let the user set when the overnight shift starts and ends. The `Shift Filter` measure classifies each presentation as overnight or daytime, including shifts that cross midnight, and every other measure respects it.
+- **Cumulative acuity selector.** Choosing triage level 3 shows levels 3, 4 and 5 together, which suits the question "how many patients at this acuity or lower could go elsewhere?"
+- **Events or volume.** A slicer switches the disposition, end event and breach measures between event counts and patient volume.
+- **Length of stay percentiles.** Median, 70th, 80th and 90th percentile length of stay, plus the share of stays over six hours.
+
+Every measure is also saved as a `.dax` file under [DAX](DAX), grouped by subject.
+
+## Open it
+
+1. Install [Power BI Desktop](https://www.microsoft.com/power-bi/desktop) (January 2025 or later).
+2. Download or clone this repository.
+3. Open `Healthy Hospitals International.pbip`.
+4. Go to **Transform data > Edit parameters** and set `DataFolder` to the full path of this project's `SampleData` folder, ending with a backslash.
+5. Select **Refresh**.
+
+## Sample data
+
+`SampleData/Healthy_Hospitals_International_Sample.csv` holds 45,000 presentations for 1 July 2024 to 30 June 2025. The script that builds it is [tools/synthetic-data/healthy_hospitals.py](../tools/synthetic-data/healthy_hospitals.py).
+
+## Report guide
+
 Healthy Hospitals International runs hospitals around the world, and partners with external 24 hour Urgent Care Centres where there is a Healthy Hospitals International 24 hour Emergency Department operating, to handle overflow patients who are triaged as Triage Levels 4 and 5.
 
 This dashboard analyses Healthy Hospitals International Emergency Department data for the period 1 July 2024 to 1 July 2025 inclusive, and the number of referrals to partner facilities, as well as discharges from the Emergency Department to other departments within a HHI Hospital
