@@ -11,13 +11,13 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "AccessibleDefault",
+      "name": "Tim_OFlaherty_Theme.json",
       "reportVersionAtImport": {
-        "visual": "2.10.0",
+        "visual": "2.15.0",
         "report": "3.4.0",
         "page": "2.3.1"
       },
-      "type": "SharedResources"
+      "type": "RegisteredResources"
     }
   },
   "objects": {
@@ -54,14 +54,20 @@
       "type": "SharedResources",
       "items": [
         {
-          "name": "AccessibleDefault",
-          "path": "BuiltInThemes/AccessibleDefault.json",
-          "type": "CustomTheme"
-        },
-        {
           "name": "CY26SU05",
           "path": "BaseThemes/CY26SU05.json",
           "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Tim_OFlaherty_Theme.json",
+          "path": "Tim_OFlaherty_Theme.json",
+          "type": "CustomTheme"
         }
       ]
     }
