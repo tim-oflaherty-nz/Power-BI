@@ -142,8 +142,8 @@ table EDInformation
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Length of Stay (Hours)' = INT('EDInformation'[Length of Stay (Minutes)] / 60)
-		formatString: 0
+	column 'Length of Stay (Hours)' = DIVIDE ( 'EDInformation'[Length of Stay (Minutes)], 60 )
+		formatString: 0.0
 		lineageTag: da397c0a-fb3d-4b7d-9c02-05fb07e39fb9
 		summarizeBy: sum
 
@@ -155,10 +155,13 @@ table EDInformation
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Length of Stay (Minutes)' = DATEDIFF('EDInformation'[Hour of Presentation], 'EDInformation'[Hour of Triage], MINUTE)
+	/// Presentation to departure, in minutes, from the source Length of Stay field.
+	column 'Length of Stay (Minutes)'
+		dataType: int64
 		formatString: 0
 		lineageTag: 5dc66889-aa30-4e3e-a3dd-48eff076e281
 		summarizeBy: sum
+		sourceColumn: Length of Stay (Minutes)
 
 		annotation SummarizationSetBy = Automatic
 
@@ -172,14 +175,13 @@ table EDInformation
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\Tim\OneDrive\Documents\GitHub\Power-BI\Healthy Hospitals International\Healthy Hospitals International.csv"),[Delimiter=",", Columns=16, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents(DataFolder & "Healthy_Hospitals_International_Sample.csv"),[Delimiter=",", Columns=16, Encoding=1252, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Age Range", type text}, {"Age Band", type text}, {"PUC", type text}, {"Triage Level", Int64.Type}, {"Triage Hour", type time}, {"Presentation Hour", type time}, {"Length of Stay", type time}, {"LoS>6hr", Int64.Type}, {"Attendance Description", type text}, {"Service Type Code", type text}, {"Accident", Int64.Type}, {"Volume", Int64.Type}, {"Event Counts", Int64.Type}, {"Facility", type text}, {"Clinical Disposition", type text}, {"Event End Type Description", type text}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Triage Hour", "Hour of Triage"}, {"Presentation Hour", "Hour of Presentation"}}),
-				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"Length of Stay"}),
-				    #"Replaced Value" = Table.ReplaceValue(#"Removed Columns","Hawkes","Hawke's",Replacer.ReplaceText,{"Facility"}),
-				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","Wellington","Wellington Hospital",Replacer.ReplaceText,{"Facility"}),
-				    #"Renamed Columns1" = Table.RenameColumns(#"Replaced Value1",{{"Event End Type Description", "Event End Type"}})
+				    #"Added LoS Minutes" = Table.AddColumn(#"Renamed Columns", "Length of Stay (Minutes)", each Duration.TotalMinutes([Length of Stay] - #time(0, 0, 0)), Int64.Type),
+				    #"Removed Columns" = Table.RemoveColumns(#"Added LoS Minutes",{"Length of Stay"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns",{{"Event End Type Description", "Event End Type"}})
 				in
 				    #"Renamed Columns1"
 

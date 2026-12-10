@@ -1,0 +1,3 @@
+Length of Stay (Hours) =
+-- Calculated column on EDInformation. Length of Stay (Minutes) comes from the source data (presentation to departure).
+DIVIDE ( 'EDInformation'[Length of Stay (Minutes)], 60 )
