@@ -1,0 +1,20 @@
+table 'Cost Neutral'
+	lineageTag: a93531d2-d3f0-4850-8e8a-09e7dee79ff9
+
+	column 'Cost neutral'
+		lineageTag: e96179a0-cc44-4e6c-9873-a96cdeb1ec26
+		isNameInferred
+		sourceColumn: [Cost neutral]
+		sortByColumn: Sort
+
+	column Sort
+		isHidden
+		lineageTag: ed9e4ada-4db1-47ee-ab68-457a5590f104
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sort]
+
+	partition 'Cost Neutral' = calculated
+		mode: import
+		source = DATATABLE ( "Cost neutral", STRING, "Sort", INTEGER, { { "No", 1 }, { "Yes", 2 } } )
+

@@ -1,0 +1,19 @@
+-- CON1 at band prices. Other codes: paid volume at schedule price; recorded cost where there is no schedule price. Excluded codes are zero.
+-- Format: $#,##0
+Proposed Cost =
+VAR Uplift = 1 + SELECTEDVALUE ( 'Price Uplift'[Price uplift], 0 ) / 100
+RETURN
+    SUMX (
+        VALUES ( PUC[PUC] ),
+        VAR Code = PUC[PUC]
+        VAR Excluded = ISFILTERED ( 'Excluded PUC' ) && Code IN VALUES ( 'Excluded PUC'[Exclude code] )
+        VAR Price = CALCULATE ( MAX ( PUC[Schedule Price] ) )
+        VAR Base =
+            IF (
+                Code = "CON1",
+                CALCULATE ( [CON1 Cost at Schedule] ),
+                IF ( ISBLANK ( Price ), [Recorded GST Excl], [Paid Volume] * Price )
+            )
+        RETURN
+            IF ( Excluded, 0, Base * Uplift )
+    )

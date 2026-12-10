@@ -1,0 +1,12 @@
+relationship 3d63df29-efe5-4621-8405-086e6a904e11
+	fromColumn: CDAData.'Date of Service'
+	toColumn: Date.Date
+
+relationship 'CDAData_EQI Code_EQI Band_EQI Code'
+	fromColumn: CDAData.'EQI Code'
+	toColumn: 'EQI Band'.'EQI Code'
+
+relationship 'CDAData_Sub Benefit Code_PUC_PUC'
+	fromColumn: CDAData.'Sub Benefit Code'
+	toColumn: PUC.PUC
+

@@ -1,0 +1,3 @@
+-- Format: #,##0
+HC Volume =
+CALCULATE ( [Total Volume], KEEPFILTERS ( CDAData[Claim Sub Type] = "High Caries" ) )

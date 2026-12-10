@@ -1,0 +1,14 @@
+table 'RCT4 Price Uplift'
+	lineageTag: 957fc7bc-f362-45a7-ba91-b4bf0a5d9891
+
+	column 'RCT4 price uplift'
+		formatString: 0"%"
+		lineageTag: b5a3f367-e8ec-46e6-b75f-3522149667f0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [RCT4 price uplift]
+
+	partition 'RCT4 Price Uplift' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 0, 50, 1 ), "RCT4 price uplift", [Value] )
+

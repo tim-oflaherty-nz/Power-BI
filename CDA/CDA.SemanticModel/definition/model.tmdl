@@ -1,0 +1,35 @@
+model Model
+	culture: en-NZ
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-NZ
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DataFolder","CDAData"]
+
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+ref table CDAData
+ref table Date
+ref table 'EQI Band'
+ref table PUC
+ref table _Measures
+ref table 'Cost Neutral'
+ref table 'FIL1 Pay'
+ref table 'FIS1 Pay'
+ref table 'FIL1 Uplift'
+ref table 'FIS1 Uplift'
+ref table 'HC Increase'
+ref table 'RCT Scenario'
+ref table 'RCT4 Target'
+ref table 'RCT4 Price Uplift'
+ref table 'RCT5 Price Uplift'
+ref table 'Price Uplift'
+ref table 'Excluded PUC'
+
+ref cultureInfo en-NZ
+

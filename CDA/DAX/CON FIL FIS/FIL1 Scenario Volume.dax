@@ -1,0 +1,3 @@
+-- Format: #,##0
+FIL1 Scenario Volume =
+[FIL1 Zero Dollar Volume] * ( 1 + SELECTEDVALUE ( 'FIL1 Uplift'[FIL1 volume uplift], 0 ) )

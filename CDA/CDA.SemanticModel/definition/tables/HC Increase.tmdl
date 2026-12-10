@@ -1,0 +1,14 @@
+table 'HC Increase'
+	lineageTag: 489f790e-5ce5-40ec-bd52-f7b40b2691a0
+
+	column 'Patient increase'
+		formatString: 0"%"
+		lineageTag: 32467428-a65f-411b-9835-21438b40e045
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Patient increase]
+
+	partition 'HC Increase' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 0, 50, 5 ), "Patient increase", [Value] )
+

@@ -1,0 +1,88 @@
+table Date
+	lineageTag: c4ffcfb8-0986-4063-9959-c290ba6157d6
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd mmmm yyyy
+		lineageTag: c2a6b9a2-53b8-41a7-8b63-c8fe91081f83
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: bf058594-20a2-4ca6-b0b0-a8b75b9fd10a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: 'Financial Month'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Year'
+		dataType: string
+		lineageTag: 24a563f6-e96e-49ab-84ac-f3eeeb9dc7c8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Year]
+		sortByColumn: 'Month Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6f32e66e-7c27-42e6-a6a6-7427012aaa1b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Month'
+		dataType: int64
+		formatString: 0
+		lineageTag: bb3e5718-89a2-4df2-8af4-d71b72bc041c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Financial Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Quarter'
+		dataType: string
+		lineageTag: e1ab54ae-6dcd-4e21-a55a-a7c739c972b9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Financial Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Year'
+		dataType: string
+		lineageTag: f5ef0415-896b-4a8e-99b6-538ffa6e9e3c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Financial Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS (
+				    CALENDAR ( DATE ( 2023, 7, 1 ), DATE ( 2024, 6, 30 ) ),
+				    "Date", [Date],
+				    "Month", FORMAT ( [Date], "mmm" ),
+				    "Month Year", FORMAT ( [Date], "mmm yyyy" ),
+				    "Month Sort", YEAR ( [Date] ) * 100 + MONTH ( [Date] ),
+				    "Financial Month", MOD ( MONTH ( [Date] ) + 5, 12 ) + 1,
+				    "Financial Quarter", "Q" & ( QUOTIENT ( MOD ( MONTH ( [Date] ) + 5, 12 ), 3 ) + 1 ),
+				    "Financial Year", "2023/24"
+				)
+

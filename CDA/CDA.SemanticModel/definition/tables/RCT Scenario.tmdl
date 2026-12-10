@@ -1,0 +1,19 @@
+table 'RCT Scenario'
+	lineageTag: 62e82595-05b6-4716-b1a4-e751b2b84e9f
+
+	column 'RCT scenario'
+		lineageTag: a0d56339-a2a7-4c2b-b4b3-bbd6d6690f93
+		isNameInferred
+		sourceColumn: [RCT scenario]
+
+	column 'Scenario No'
+		isHidden
+		lineageTag: dd6d431f-6fb7-4500-aa43-7e9126ebc184
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Scenario No]
+
+	partition 'RCT Scenario' = calculated
+		mode: import
+		source = DATATABLE ( "RCT scenario", STRING, "Scenario No", INTEGER, { { "1 Volumes unchanged", 1 }, { "2 RCT4 to target", 2 }, { "3 RCT4 up, RCT5 down", 3 } } )
+

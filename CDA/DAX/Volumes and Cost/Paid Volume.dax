@@ -1,0 +1,3 @@
+-- Format: #,##0
+Paid Volume =
+CALCULATE ( [Total Volume], KEEPFILTERS ( CDAData[GST Exc.] <> 0 ) )

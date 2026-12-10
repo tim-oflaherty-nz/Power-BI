@@ -1,0 +1,3 @@
+-- Format: $#,##0.00
+RCT National Average =
+IF ( NOT ISBLANK ( [RCT Recorded Cost] ), CALCULATE ( [RCT Average per Unit], REMOVEFILTERS ( CDAData[District], CDAData[Region] ) ) )

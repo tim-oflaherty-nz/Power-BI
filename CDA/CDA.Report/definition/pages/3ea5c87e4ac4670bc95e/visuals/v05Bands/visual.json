@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "v05Bands",
+  "position": {
+    "x": 20,
+    "y": 472,
+    "z": 500,
+    "width": 620,
+    "height": 228,
+    "tabOrder": 500
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "EQI Band"
+                    }
+                  },
+                  "Property": "Band"
+                }
+              },
+              "queryRef": "EQI Band.Band",
+              "nativeQueryRef": "Band"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "CON1 Volume"
+                }
+              },
+              "queryRef": "_Measures.CON1 Volume",
+              "nativeQueryRef": "CON1 Volume",
+              "displayName": "CON1 volume"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "CON1 Recorded Cost"
+                }
+              },
+              "queryRef": "_Measures.CON1 Recorded Cost",
+              "nativeQueryRef": "CON1 Recorded Cost",
+              "displayName": "CON1 paid"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "FIL1 Zero Dollar Volume"
+                }
+              },
+              "queryRef": "_Measures.FIL1 Zero Dollar Volume",
+              "nativeQueryRef": "FIL1 Zero Dollar Volume",
+              "displayName": "FIL1 at $0"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "FIS1 Zero Dollar Volume"
+                }
+              },
+              "queryRef": "_Measures.FIS1 Zero Dollar Volume",
+              "nativeQueryRef": "FIS1 Zero Dollar Volume",
+              "displayName": "FIS1 at $0"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'CON1 and $0 fillings and sealants by EQI band'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

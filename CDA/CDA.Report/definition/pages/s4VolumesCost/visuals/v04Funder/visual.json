@@ -1,0 +1,136 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "v04Funder",
+  "position": {
+    "x": 854,
+    "y": 72,
+    "z": 400,
+    "height": 570,
+    "width": 406,
+    "tabOrder": 400
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CDAData"
+                    }
+                  },
+                  "Property": "Funder"
+                }
+              },
+              "queryRef": "CDAData.Funder",
+              "nativeQueryRef": "Funder"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Recorded GST Excl"
+                }
+              },
+              "queryRef": "_Measures.Recorded GST Excl",
+              "nativeQueryRef": "Recorded GST Excl",
+              "displayName": "Paid (excl. GST)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Volume"
+                }
+              },
+              "queryRef": "_Measures.Total Volume",
+              "nativeQueryRef": "Total Volume",
+              "displayName": "Volume"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'By funder'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "1142bb1597489d20cbba",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CDAData"
+              }
+            },
+            "Property": "Funder"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "38b18a78dc925780761a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Recorded GST Excl"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "92f8d266c7573f197a0b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Total Volume"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

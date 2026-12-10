@@ -1,0 +1,3 @@
+-- Format: #,##0
+HC4 Adjusted Patients =
+ROUND ( [HC4 Patients] * ( 1 + SELECTEDVALUE ( 'HC Increase'[Patient increase], 10 ) / 100 ), 0 )

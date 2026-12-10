@@ -1,0 +1,4 @@
+-- CON1 volume at 2024/25 price for each EQI band
+-- Format: $#,##0
+CON1 Cost at Schedule =
+SUMX ( 'EQI Band', [CON1 Volume] * 'EQI Band'[CON1 Price] )

@@ -1,0 +1,210 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "v10Districts",
+  "position": {
+    "x": 214,
+    "y": 396,
+    "z": 1000,
+    "width": 1046,
+    "height": 312,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CDAData"
+                    }
+                  },
+                  "Property": "District"
+                }
+              },
+              "queryRef": "CDAData.District",
+              "nativeQueryRef": "District"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "CON1 Volume"
+                }
+              },
+              "queryRef": "_Measures.CON1 Volume",
+              "nativeQueryRef": "CON1 Volume",
+              "displayName": "CON1 volume"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "FIL1 Scenario Volume"
+                }
+              },
+              "queryRef": "_Measures.FIL1 Scenario Volume",
+              "nativeQueryRef": "FIL1 Scenario Volume",
+              "displayName": "FIL1 volume"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "FIS1 Scenario Volume"
+                }
+              },
+              "queryRef": "_Measures.FIS1 Scenario Volume",
+              "nativeQueryRef": "FIS1 Scenario Volume",
+              "displayName": "FIS1 volume"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "CON1 Cost at Schedule"
+                }
+              },
+              "queryRef": "_Measures.CON1 Cost at Schedule",
+              "nativeQueryRef": "CON1 Cost at Schedule",
+              "displayName": "Current CON1 cost"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "CON1 Adjusted Cost"
+                }
+              },
+              "queryRef": "_Measures.CON1 Adjusted Cost",
+              "nativeQueryRef": "CON1 Adjusted Cost",
+              "displayName": "Adjusted CON1 cost"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "FIL1 Separate Cost"
+                }
+              },
+              "queryRef": "_Measures.FIL1 Separate Cost",
+              "nativeQueryRef": "FIL1 Separate Cost",
+              "displayName": "FIL1 cost"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "FIS1 Separate Cost"
+                }
+              },
+              "queryRef": "_Measures.FIS1 Separate Cost",
+              "nativeQueryRef": "FIS1 Separate Cost",
+              "displayName": "FIS1 cost"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Scenario Total"
+                }
+              },
+              "queryRef": "_Measures.Scenario Total",
+              "nativeQueryRef": "Scenario Total",
+              "displayName": "Scenario total"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Additional Funding"
+                }
+              },
+              "queryRef": "_Measures.Additional Funding",
+              "nativeQueryRef": "Additional Funding",
+              "displayName": "Difference"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'By district'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

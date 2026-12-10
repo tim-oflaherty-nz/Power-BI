@@ -1,0 +1,12 @@
+table 'Excluded PUC'
+	lineageTag: 4819a974-a591-47d8-8c17-3147e2667341
+
+	column 'Exclude code'
+		lineageTag: cb66b268-7d6e-4d5c-b438-5cecbdaee702
+		isNameInferred
+		sourceColumn: [Exclude code]
+
+	partition 'Excluded PUC' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( PUC, "Exclude code", PUC[PUC] )
+

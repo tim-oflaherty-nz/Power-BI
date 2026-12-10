@@ -1,0 +1,3 @@
+-- Format: #,##0
+FIS1 Scenario Volume =
+[FIS1 Zero Dollar Volume] * ( 1 + SELECTEDVALUE ( 'FIS1 Uplift'[FIS1 volume uplift], 0 ) )

@@ -1,0 +1,30 @@
+table PUC
+	lineageTag: a4353f7b-5104-45a5-b44b-f9b57592d086
+
+	column PUC
+		lineageTag: 68b0c02a-b895-4f44-a59f-d99889657d54
+		isNameInferred
+		sourceColumn: [PUC]
+
+	column 'PUC Description'
+		lineageTag: 2d8d2b0e-9c91-4235-b27e-b6c1eb57ab12
+		isNameInferred
+		sourceColumn: [PUC Description]
+
+	column 'Schedule Price'
+		lineageTag: 3e55bac1-52ce-4589-8491-262d4ceb2eea
+		isNameInferred
+		sourceColumn: [Schedule Price]
+
+	partition PUC = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "PUC", STRING,
+				    "PUC Description", STRING,
+				    "Schedule Price", CURRENCY,
+				    {
+				{ "ABMT", "Adhesive bridges - Maryland type", 1210.69 },{ "APX1", "Apexification/root filling with an open apex", 176.22 },{ "CON1", "Annual consultation", BLANK() },{ "CON2", "Other scheduled consultation (eg, six-monthly)", BLANK() },{ "CON3", "Emergency consultation during normal hours", 86.23 },{ "CON4", "Emergency consultation after hours", 127.34 },{ "CON5", "Consultation with examination, bitewing radiographs and advice", 78.46 },{ "CRN1", "Preformed metal crowns", 81.31 },{ "CRN2", "Porcelain-ceramic to metal crown", 1049.35 },{ "CRN3", "All ceramic crown", 1046.65 },{ "CRN4", "Gold crown", 994.91 },{ "CRN5", "Complex reconstruction in composite resin", 207.09 },{ "DEN1", "Precision-cast metal partial dentures", BLANK() },{ "DEN2", "Precision-cast metal partial dentures - each extra tooth", 60.75 },{ "DEN3", "Acrylic partial denture", 784.29 },{ "DEN4", "Acrylic partial denture - each extra tooth", 60.82 },{ "DEN5", "Acrylic partial denture - each clasp", 31.59 },{ "DEN6", "Denture full upper or lower", 1111.72 },{ "DEN7", "Denture upper and lower", 321.22 },{ "DENT1", "Precision-cast metal partial dentures", 1804.17 },{ "DENT2", "Precision-cast metal partial denture - each extra tooth", 60.75 },{ "DENT3", "Acrylic partial dentures", 784.29 },{ "DENT4", "Acrylic partial dentures - each extra tooth", 60.82 },{ "DENT5", "Acrylic partial dentures - each clasp", 31.59 },{ "EMD1", "Emergency dressing", 33.31 },{ "EXT1", "Extraction, single permanent tooth or deciduous quadrant", 153.77 },{ "EXT3", "Extraction under general anaesthetic", 105.26 },{ "FIL1", "One surface restoration, posterior teeth", 79.13 },{ "FIL2", "Two surface restorations, posterior teeth", 103.75 },{ "FIL3", "Three surface restorations, posterior teeth", 127.69 },{ "FIL4", "Complex coronal reconstructions", 143.32 },{ "FIL5", "Simple restoration, anterior teeth", 94.04 },{ "FIL6", "Multi-surface restoration, anterior teeth", 126.46 },{ "FIS1", "Fissure sealant", 27.41 },{ "MSO1", "Minor surgical operation, first half hour", 99.97 },{ "MSO2", "Minor surgical operation, each additional quarter hour", 49.96 },{ "OPT1", "Other preventative treatment", BLANK() },{ "OTHR", "Treatment provided outside the agreement", BLANK() },{ "PBW1", "Bitewing radiograph", BLANK() },{ "PDT1", "Treatment of periodontal disease", 78.53 },{ "PST1", "Cast post and core", 280.66 },{ "PST2", "Preformed post and core", 116.52 },{ "RAD1", "Periapical radiograph", 12.38 },{ "RAD2", "Panoramic radiograph", 48.15 },{ "RAD3", "Occlusal radiograph", 32.40 },{ "RCM1", "Re-cement inlay or crown", 29.11 },{ "RCT1", "Root canal, permanent anterior teeth", 321.22 },{ "RCT2", "Pulp removal and root filling, deciduous tooth", 176.22 },{ "RCT3", "Pulpotomy, deciduous tooth", 113.02 },{ "RCT4", "Pulpotomy, permanent tooth", 113.02 },{ "RCT5", "Root canal, permanent molar teeth", 321.22 },{ "SCL1", "Removal of supragingival calculus", BLANK() },{ "SPLT", "Bite splints", 526.30 },{ "TOP1", "Topical fluoride application", BLANK() },{ "VEN1", "Porcelain veneers", 902.03 },{ "VEN2", "Labial composite veneer", 139.27 }
+				    }
+				)
+

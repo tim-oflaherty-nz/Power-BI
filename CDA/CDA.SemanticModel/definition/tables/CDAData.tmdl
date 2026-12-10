@@ -1,0 +1,110 @@
+table CDAData
+	lineageTag: cbdc599d-ab65-4ca2-a93a-3fa40b6e3f5f
+
+	column District
+		dataType: string
+		lineageTag: bec0cf66-2848-462a-901a-ab61de846477
+		summarizeBy: none
+		sourceColumn: District
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 5214c073-2b3a-4fa4-b88e-b3bc33afcfde
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'EQI Code'
+		dataType: string
+		lineageTag: 468fc7cf-c6ff-4948-bc38-985c9d96816b
+		summarizeBy: none
+		sourceColumn: EQI Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Claim Type'
+		dataType: string
+		lineageTag: f4a182e7-022b-4df5-8a48-cfa5a5564dc6
+		summarizeBy: none
+		sourceColumn: Claim Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Claim Sub Type'
+		dataType: string
+		lineageTag: 7ea0ee9b-6eea-4b9c-8412-3cee32809a45
+		summarizeBy: none
+		sourceColumn: Claim Sub Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column NHI
+		dataType: string
+		lineageTag: c98d1fdf-8352-4167-a398-d88ad377047c
+		summarizeBy: none
+		sourceColumn: NHI
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sub Benefit Code'
+		dataType: string
+		lineageTag: 59f01e1e-c45f-410d-9489-2bedaf0f5c49
+		summarizeBy: none
+		sourceColumn: Sub Benefit Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date of Service'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7ff3a60f-ef99-4f71-86eb-f9f23591fb30
+		summarizeBy: none
+		sourceColumn: Date of Service
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Volume
+		dataType: int64
+		formatString: 0
+		lineageTag: c25f0a04-142b-4620-9a1a-4201e1b17313
+		summarizeBy: sum
+		sourceColumn: Volume
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GST Exc.'
+		dataType: double
+		lineageTag: 32336a67-380b-4d11-9d0f-d71caaefb399
+		summarizeBy: sum
+		sourceColumn: GST Exc.
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Funder
+		dataType: string
+		lineageTag: 5fe2426c-58b6-4418-841e-b13b11c6c83a
+		summarizeBy: none
+		sourceColumn: Funder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CDAData = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(DataFolder & "CDA_Sample.xlsx"), null, true),
+				  #"Navigation 1" = Source{[Item = "CDAData", Kind = "Table"]}[Data],
+				  #"Kept columns" = Table.SelectColumns(#"Navigation 1", {"District", "Region", "EQI Code", "Claim Type", "Claim Sub Type", "NHI", "Sub Benefit Code", "Date of Service", "Volume", "GST Exc.", "Funder"}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Kept columns", {{"District", type text}, {"Region", type text}, {"EQI Code", type text}, {"Claim Type", type text}, {"Claim Sub Type", type text}, {"NHI", type text}, {"Sub Benefit Code", type text}, {"Date of Service", type date}, {"Volume", Int64.Type}, {"GST Exc.", type number}, {"Funder", type text}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

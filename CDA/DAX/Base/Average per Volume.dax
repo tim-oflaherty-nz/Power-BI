@@ -1,0 +1,3 @@
+-- Format: $#,##0.00
+Average per Volume =
+DIVIDE ( [Recorded GST Excl], [Total Volume] )

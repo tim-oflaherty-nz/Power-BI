@@ -1,0 +1,3 @@
+-- Format: #,##0
+HC Patients =
+CALCULATE ( [Patients], KEEPFILTERS ( CDAData[Claim Sub Type] = "High Caries" ) )

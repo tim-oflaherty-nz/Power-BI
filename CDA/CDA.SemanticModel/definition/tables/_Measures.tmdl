@@ -1,0 +1,348 @@
+table _Measures
+	lineageTag: b490c485-b295-4ec9-b63b-1010d3395f94
+
+	measure 'Claim Lines' = COUNTROWS ( CDAData )
+		formatString: #,##0
+		displayFolder: Base
+		lineageTag: ae9ef832-28d1-4de1-88a2-70196c9554aa
+
+	measure 'Total Volume' = SUM ( CDAData[Volume] )
+		formatString: #,##0
+		displayFolder: Base
+		lineageTag: c960826c-84d8-4fad-b0d6-1dbbc6172ecc
+
+	measure 'Recorded GST Excl' = SUM ( CDAData[GST Exc.] )
+		formatString: \$#,##0
+		displayFolder: Base
+		lineageTag: 6485cff8-7bd8-473f-b118-9ec3392f9012
+
+	/// Distinct NHI numbers
+	measure Patients = CALCULATE ( DISTINCTCOUNTNOBLANK ( CDAData[NHI] ), KEEPFILTERS ( CDAData[NHI] <> "" ) )
+		formatString: #,##0
+		displayFolder: Base
+		lineageTag: e7d0e35f-538f-41e0-9b86-560c9466a45f
+
+	measure 'Average per Volume' = DIVIDE ( [Recorded GST Excl], [Total Volume] )
+		formatString: \$#,##0.00
+		displayFolder: Base
+		lineageTag: 96968331-3179-44a3-917e-84b018373c52
+
+	measure 'CON1 Volume' = CALCULATE ( [Total Volume], KEEPFILTERS ( PUC[PUC] = "CON1" ) )
+		formatString: #,##0
+		displayFolder: CON FIL FIS
+		lineageTag: 994bba75-c7f8-40fe-8452-a9c46546dbd6
+
+	/// CON1 volume at 2024/25 price for each EQI band
+	measure 'CON1 Cost at Schedule' = SUMX ( 'EQI Band', [CON1 Volume] * 'EQI Band'[CON1 Price] )
+		formatString: \$#,##0
+		displayFolder: CON FIL FIS
+		lineageTag: c78766ac-fbdc-4acc-af0c-1c5faa6f3790
+
+	measure 'FIL1 Zero Dollar Volume' = CALCULATE ( [Total Volume], KEEPFILTERS ( PUC[PUC] = "FIL1" ), KEEPFILTERS ( CDAData[GST Exc.] = 0 ) )
+		formatString: #,##0
+		displayFolder: CON FIL FIS
+		lineageTag: 26cbdaba-56e0-49b4-98e7-a97aa4962f39
+
+	measure 'FIS1 Zero Dollar Volume' = CALCULATE ( [Total Volume], KEEPFILTERS ( PUC[PUC] = "FIS1" ), KEEPFILTERS ( CDAData[GST Exc.] = 0 ) )
+		formatString: #,##0
+		displayFolder: CON FIL FIS
+		lineageTag: 59a1b661-9597-4ca2-b29a-9e709a893a75
+
+	measure 'FIL1 Scenario Volume' = [FIL1 Zero Dollar Volume] * ( 1 + SELECTEDVALUE ( 'FIL1 Uplift'[FIL1 volume uplift], 0 ) )
+		formatString: #,##0
+		displayFolder: CON FIL FIS
+		lineageTag: 73b08721-d2da-4363-b652-e5aac2b48a6e
+
+	measure 'FIS1 Scenario Volume' = [FIS1 Zero Dollar Volume] * ( 1 + SELECTEDVALUE ( 'FIS1 Uplift'[FIS1 volume uplift], 0 ) )
+		formatString: #,##0
+		displayFolder: CON FIL FIS
+		lineageTag: 4fe891d9-baac-4f19-b115-12d1862ebb4a
+
+	measure 'FIL1 Separate Cost' =
+			VAR Price = LOOKUPVALUE ( PUC[Schedule Price], PUC[PUC], "FIL1" )
+			RETURN
+			    IF (
+			        ISFILTERED ( 'FIL1 Pay' ),
+			        SUMX (
+			            VALUES ( 'EQI Band'[EQI Code] ),
+			            IF ( 'EQI Band'[EQI Code] IN VALUES ( 'FIL1 Pay'[FIL EQI Code] ), [FIL1 Scenario Volume] * Price )
+			        ) + 0,
+			        0
+			    )
+		formatString: \$#,##0
+		displayFolder: CON FIL FIS
+		lineageTag: 6e2f6795-1b53-4e44-a15b-7404f6759cbd
+
+	measure 'FIS1 Separate Cost' =
+			VAR Price = LOOKUPVALUE ( PUC[Schedule Price], PUC[PUC], "FIS1" )
+			RETURN
+			    IF (
+			        ISFILTERED ( 'FIS1 Pay' ),
+			        SUMX (
+			            VALUES ( 'EQI Band'[EQI Code] ),
+			            IF ( 'EQI Band'[EQI Code] IN VALUES ( 'FIS1 Pay'[FIS EQI Code] ), [FIS1 Scenario Volume] * Price )
+			        ) + 0,
+			        0
+			    )
+		formatString: \$#,##0
+		displayFolder: CON FIL FIS
+		lineageTag: bd841577-3bb6-4a39-bb96-b6b4b7ecdb89
+
+	/// Cost neutral lowers each band's CON1 price by the national separate payments divided by national CON1 volume.
+	measure 'CON1 Adjusted Cost' =
+			VAR Neutral = SELECTEDVALUE ( 'Cost Neutral'[Cost neutral], "No" ) = "Yes"
+			RETURN
+			    SUMX (
+			        'EQI Band',
+			        VAR Volume = [CON1 Volume]
+			        VAR Price = 'EQI Band'[CON1 Price]
+			        VAR Offset =
+			            IF (
+			                Neutral,
+			                CALCULATE (
+			                    DIVIDE ( [FIL1 Separate Cost] + [FIS1 Separate Cost], [CON1 Volume] ),
+			                    REMOVEFILTERS ( CDAData[District], CDAData[Region] )
+			                ),
+			                0
+			            )
+			        RETURN
+			            Volume * ( Price - Offset )
+			    )
+		formatString: \$#,##0
+		displayFolder: CON FIL FIS
+		lineageTag: fa700ca6-6ca9-49c0-adee-1ccb0c9efe0f
+
+	measure 'CON1 Adjusted Price' = IF ( HASONEVALUE ( 'EQI Band'[EQI Code] ), DIVIDE ( [CON1 Adjusted Cost], [CON1 Volume] ) )
+		formatString: \$#,##0.00
+		displayFolder: CON FIL FIS
+		lineageTag: 24636614-3513-4ed6-ba69-fc975d9d38b4
+
+	measure 'CON1 Schedule Price' = SELECTEDVALUE ( 'EQI Band'[CON1 Price] )
+		formatString: \$#,##0.00
+		displayFolder: CON FIL FIS
+		lineageTag: 951540bc-916a-4348-a8d8-83b7a1d7dde4
+
+	measure 'Scenario Total' = [CON1 Adjusted Cost] + [FIL1 Separate Cost] + [FIS1 Separate Cost]
+		formatString: \$#,##0
+		displayFolder: CON FIL FIS
+		lineageTag: fc104deb-8b3a-4e38-ab83-3d41a4588820
+
+	measure 'Additional Funding' = ROUND ( [Scenario Total] - [CON1 Cost at Schedule], 2 )
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: CON FIL FIS
+		lineageTag: 3d21d966-2c61-4cc4-b084-c33bd91d3537
+
+	measure 'HC Volume' = CALCULATE ( [Total Volume], KEEPFILTERS ( CDAData[Claim Sub Type] = "High Caries" ) )
+		formatString: #,##0
+		displayFolder: High Caries
+		lineageTag: de5a0650-3108-4990-87d0-11e94f20c297
+
+	measure 'HC Recorded Cost' = CALCULATE ( [Recorded GST Excl], KEEPFILTERS ( CDAData[Claim Sub Type] = "High Caries" ) )
+		formatString: \$#,##0
+		displayFolder: High Caries
+		lineageTag: 9cc0d9b4-3a44-4d23-88fd-ee5da8ae01fa
+
+	measure 'HC Average per Unit' = DIVIDE ( [HC Recorded Cost], [HC Volume] )
+		formatString: \$#,##0.00
+		displayFolder: High Caries
+		lineageTag: 2a4b5d43-ca68-4160-b649-c0ebc9666340
+
+	measure 'HC National Average' = IF ( NOT ISBLANK ( [HC Volume] ), CALCULATE ( [HC Average per Unit], REMOVEFILTERS ( CDAData[District], CDAData[Region] ) ) )
+		formatString: \$#,##0.00
+		displayFolder: High Caries
+		lineageTag: 8accdec5-43ae-4bce-a421-5974b211db5b
+
+	measure 'HC4 Volume' = CALCULATE ( [HC Volume], KEEPFILTERS ( PUC[PUC] IN { "CON5", "FIL1", "FIS1", "RAD1" } ) )
+		formatString: #,##0
+		displayFolder: High Caries
+		lineageTag: 72c50e4b-2bab-4de6-86be-546b8f279157
+
+	measure 'HC4 Cost at Schedule' =
+			CALCULATE (
+			    SUMX ( VALUES ( PUC[PUC] ), [HC Volume] * CALCULATE ( MAX ( PUC[Schedule Price] ) ) ),
+			    KEEPFILTERS ( PUC[PUC] IN { "CON5", "FIL1", "FIS1", "RAD1" } )
+			)
+		formatString: \$#,##0
+		displayFolder: High Caries
+		lineageTag: a5126178-65c6-42cb-b333-fd337b31c257
+
+	measure 'HC4 Patients' = CALCULATE ( [Patients], KEEPFILTERS ( CDAData[Claim Sub Type] = "High Caries" ), KEEPFILTERS ( PUC[PUC] IN { "CON5", "FIL1", "FIS1", "RAD1" } ) )
+		formatString: #,##0
+		displayFolder: High Caries
+		lineageTag: 1705cc24-21cd-4cd5-897c-45cee5b76272
+
+	measure 'HC4 Average per Patient' = DIVIDE ( [HC4 Cost at Schedule], [HC4 Patients] )
+		formatString: \$#,##0.00
+		displayFolder: High Caries
+		lineageTag: f87e42f6-5646-43b9-a24d-8ffd63767011
+
+	measure 'HC4 Adjusted Patients' = ROUND ( [HC4 Patients] * ( 1 + SELECTEDVALUE ( 'HC Increase'[Patient increase], 10 ) / 100 ), 0 )
+		formatString: #,##0
+		displayFolder: High Caries
+		lineageTag: a6987970-1d8e-4ab3-8551-bd6fc6f804d1
+
+	measure 'HC4 Adjusted Cost' = [HC4 Adjusted Patients] * [HC4 Average per Patient]
+		formatString: \$#,##0
+		displayFolder: High Caries
+		lineageTag: 79e25898-a4a9-48b0-bb78-36769bc05f33
+
+	measure 'HC4 Additional Cost' = [HC4 Adjusted Cost] - [HC4 Cost at Schedule]
+		formatString: \$#,##0
+		displayFolder: High Caries
+		lineageTag: 81c79b6e-8af3-41dd-926b-2c81a17ae23c
+
+	measure 'RCT4 Volume' = CALCULATE ( [Total Volume], KEEPFILTERS ( PUC[PUC] = "RCT4" ) )
+		formatString: #,##0
+		displayFolder: RCT
+		lineageTag: f9e4ffb5-bd89-445f-b35d-ee7fb1397385
+
+	measure 'RCT5 Volume' = CALCULATE ( [Total Volume], KEEPFILTERS ( PUC[PUC] = "RCT5" ) )
+		formatString: #,##0
+		displayFolder: RCT
+		lineageTag: dd1c7d16-f025-4965-86be-ff42b65d43c5
+
+	/// District volumes are the target shared in proportion to current RCT4 volume, not rounded.
+	measure 'RCT4 Scenario Volume' =
+			VAR Scenario = SELECTEDVALUE ( 'RCT Scenario'[Scenario No], 3 )
+			VAR Target = SELECTEDVALUE ( 'RCT4 Target'[RCT4 volume target], 1000 )
+			VAR National = CALCULATE ( [RCT4 Volume], REMOVEFILTERS ( CDAData[District], CDAData[Region] ) )
+			RETURN
+			    IF ( Scenario = 1, [RCT4 Volume], DIVIDE ( [RCT4 Volume], National ) * Target )
+		formatString: #,##0
+		displayFolder: RCT
+		lineageTag: 8b1e50a4-5b5d-40cf-8496-2c53b1f0b682
+
+	measure 'RCT5 Scenario Volume' =
+			IF (
+			    SELECTEDVALUE ( 'RCT Scenario'[Scenario No], 3 ) = 3,
+			    [RCT5 Volume] - ( [RCT4 Scenario Volume] - [RCT4 Volume] ),
+			    [RCT5 Volume]
+			)
+		formatString: #,##0
+		displayFolder: RCT
+		lineageTag: 9dd1e816-ce38-4341-86e9-351f119d2a6d
+
+	measure 'RCT4 New Price' = ROUND ( LOOKUPVALUE ( PUC[Schedule Price], PUC[PUC], "RCT4" ) * ( 1 + SELECTEDVALUE ( 'RCT4 Price Uplift'[RCT4 price uplift], 29 ) / 100 ), 2 )
+		formatString: \$#,##0.00
+		displayFolder: RCT
+		lineageTag: 50f6dde0-eb39-46fc-be4b-1248bb7d5e18
+
+	measure 'RCT5 New Price' = ROUND ( LOOKUPVALUE ( PUC[Schedule Price], PUC[PUC], "RCT5" ) * ( 1 + SELECTEDVALUE ( 'RCT5 Price Uplift'[RCT5 price uplift], 0 ) / 100 ), 2 )
+		formatString: \$#,##0.00
+		displayFolder: RCT
+		lineageTag: b0456a0a-984b-4cc0-96ff-6dea62270a35
+
+	measure 'RCT Current Cost' =
+			[RCT4 Volume] * LOOKUPVALUE ( PUC[Schedule Price], PUC[PUC], "RCT4" )
+			    + [RCT5 Volume] * LOOKUPVALUE ( PUC[Schedule Price], PUC[PUC], "RCT5" )
+		formatString: \$#,##0
+		displayFolder: RCT
+		lineageTag: 0d72d2aa-c691-4d32-97e8-32f832db3ad9
+
+	measure 'RCT Scenario Cost' = [RCT4 Scenario Volume] * [RCT4 New Price] + [RCT5 Scenario Volume] * [RCT5 New Price]
+		formatString: \$#,##0
+		displayFolder: RCT
+		lineageTag: 123e6cc9-1ebf-4724-a28d-8a561df3e3e4
+
+	measure 'RCT Difference' = [RCT Scenario Cost] - [RCT Current Cost]
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: RCT
+		lineageTag: b7ea78da-4fd4-4ed6-8856-8cb8c6f24f78
+
+	measure 'RCT Recorded Cost' = CALCULATE ( [Recorded GST Excl], KEEPFILTERS ( PUC[PUC] IN { "RCT4", "RCT5" } ) )
+		formatString: \$#,##0
+		displayFolder: RCT
+		lineageTag: ec181659-c40a-48d8-8c5b-727851bb93e8
+
+	measure 'RCT Average per Unit' = DIVIDE ( [RCT Recorded Cost], [RCT4 Volume] + [RCT5 Volume] )
+		formatString: \$#,##0.00
+		displayFolder: RCT
+		lineageTag: de504a1c-f7ef-43e2-808d-8a6b35068d42
+
+	measure 'RCT National Average' = IF ( NOT ISBLANK ( [RCT Recorded Cost] ), CALCULATE ( [RCT Average per Unit], REMOVEFILTERS ( CDAData[District], CDAData[Region] ) ) )
+		formatString: \$#,##0.00
+		displayFolder: RCT
+		lineageTag: 1f8e26ab-9f6f-49b1-99c7-c747596bcabf
+
+	measure 'Paid Volume' = CALCULATE ( [Total Volume], KEEPFILTERS ( CDAData[GST Exc.] <> 0 ) )
+		formatString: #,##0
+		displayFolder: Volumes and Cost
+		lineageTag: 90cc5930-52be-4245-b815-64ed4c2ec2a0
+
+	/// CON1 at band prices. Other codes: paid volume at schedule price; recorded cost where there is no schedule price. Excluded codes are zero.
+	measure 'Proposed Cost' =
+			VAR Uplift = 1 + SELECTEDVALUE ( 'Price Uplift'[Price uplift], 0 ) / 100
+			RETURN
+			    SUMX (
+			        VALUES ( PUC[PUC] ),
+			        VAR Code = PUC[PUC]
+			        VAR Excluded = ISFILTERED ( 'Excluded PUC' ) && Code IN VALUES ( 'Excluded PUC'[Exclude code] )
+			        VAR Price = CALCULATE ( MAX ( PUC[Schedule Price] ) )
+			        VAR Base =
+			            IF (
+			                Code = "CON1",
+			                CALCULATE ( [CON1 Cost at Schedule] ),
+			                IF ( ISBLANK ( Price ), [Recorded GST Excl], [Paid Volume] * Price )
+			            )
+			        RETURN
+			            IF ( Excluded, 0, Base * Uplift )
+			    )
+		formatString: \$#,##0
+		displayFolder: Volumes and Cost
+		lineageTag: e157cc7c-99d6-45de-bb0b-11fb21535129
+
+	measure 'Cost Change' = [Proposed Cost] - [Recorded GST Excl]
+		formatString: \$#,##0;-\$#,##0;\$0
+		displayFolder: Volumes and Cost
+		lineageTag: 8c0a9839-f1c0-45bf-a25a-8730286150c4
+
+	measure 'Codes Excluded' = IF ( ISFILTERED ( 'Excluded PUC' ), COUNTROWS ( VALUES ( 'Excluded PUC'[Exclude code] ) ), 0 )
+		formatString: 0
+		displayFolder: Volumes and Cost
+		lineageTag: 0828f093-fe7d-417d-9981-5d9d584e63a4
+
+	measure 'Schedule Price' = SELECTEDVALUE ( PUC[Schedule Price] )
+		formatString: \$#,##0.00
+		displayFolder: Volumes and Cost
+		lineageTag: a5df5950-1dd7-44d7-ae27-e9d411a450eb
+
+	measure 'Recorded Price per Paid Unit' = DIVIDE ( [Recorded GST Excl], [Paid Volume] )
+		formatString: \$#,##0.00
+		displayFolder: Volumes and Cost
+		lineageTag: b5c67cd4-4623-4d98-9db1-439ac823d125
+
+	measure 'CON1 Recorded Cost' = CALCULATE ( [Recorded GST Excl], KEEPFILTERS ( PUC[PUC] = "CON1" ) )
+		formatString: \$#,##0
+		displayFolder: CON FIL FIS
+		lineageTag: 85072037-f5ae-4afb-9668-408dcbd04d91
+
+	measure 'HC Patients' = CALCULATE ( [Patients], KEEPFILTERS ( CDAData[Claim Sub Type] = "High Caries" ) )
+		formatString: #,##0
+		displayFolder: High Caries
+		lineageTag: 6f5125fe-76ac-4c59-a98f-4b610c1871c3
+
+	measure 'RCT Patients' = CALCULATE ( [Patients], KEEPFILTERS ( PUC[PUC] IN { "RCT4", "RCT5" } ) )
+		formatString: #,##0
+		displayFolder: RCT
+		lineageTag: e6b3cf82-7d7c-49d2-9684-e63ec5001efa
+
+	measure 'RCT Volume' = [RCT4 Volume] + [RCT5 Volume]
+		formatString: #,##0
+		displayFolder: RCT
+		lineageTag: baaab078-9b75-4a86-a2e3-6679ff43695a
+
+	measure 'Zero Dollar Volume' = CALCULATE ( [Total Volume], KEEPFILTERS ( CDAData[GST Exc.] = 0 ) )
+		formatString: #,##0
+		displayFolder: Base
+		lineageTag: 49194f00-1b07-4549-8b5c-6bdd18fde7cd
+
+	column Placeholder
+		isHidden
+		lineageTag: 2801013c-e022-4bfb-8295-f6185ebf63d0
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+	partition _Measures = calculated
+		mode: import
+		source = DATATABLE ( "Placeholder", STRING, { { BLANK() } } )
+

@@ -1,0 +1,3 @@
+-- Format: $#,##0
+RCT Scenario Cost =
+[RCT4 Scenario Volume] * [RCT4 New Price] + [RCT5 Scenario Volume] * [RCT5 New Price]

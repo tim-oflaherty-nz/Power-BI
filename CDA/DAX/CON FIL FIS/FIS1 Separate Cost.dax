@@ -1,0 +1,12 @@
+-- Format: $#,##0
+FIS1 Separate Cost =
+VAR Price = LOOKUPVALUE ( PUC[Schedule Price], PUC[PUC], "FIS1" )
+RETURN
+    IF (
+        ISFILTERED ( 'FIS1 Pay' ),
+        SUMX (
+            VALUES ( 'EQI Band'[EQI Code] ),
+            IF ( 'EQI Band'[EQI Code] IN VALUES ( 'FIS1 Pay'[FIS EQI Code] ), [FIS1 Scenario Volume] * Price )
+        ) + 0,
+        0
+    )

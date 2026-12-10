@@ -1,0 +1,32 @@
+table 'EQI Band'
+	lineageTag: c4eff955-ee4c-4264-9ddb-8f9472cfd1e4
+
+	column 'EQI Code'
+		lineageTag: 990ab4e7-0a37-45e4-9dbc-ae15f3357a5c
+		isNameInferred
+		sourceColumn: [EQI Code]
+
+	column Band
+		lineageTag: 03511a7f-be9d-4546-af59-294ec59d25a8
+		isNameInferred
+		sourceColumn: [Band]
+
+	column 'CON1 Price'
+		lineageTag: 2e424b0d-7ae1-4656-9eaf-e2c10c9c1a8d
+		isNameInferred
+		sourceColumn: [CON1 Price]
+
+	partition 'EQI Band' = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "EQI Code", STRING,
+				    "Band", STRING,
+				    "CON1 Price", CURRENCY,
+				    {
+				        { "COM1", "Band 1", 239.19 },
+				        { "COM2", "Band 2", 184.27 },
+				        { "COM3", "Band 3", 150.84 }
+				    }
+				)
+

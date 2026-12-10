@@ -1,0 +1,7 @@
+-- Format: #,##0
+RCT5 Scenario Volume =
+IF (
+    SELECTEDVALUE ( 'RCT Scenario'[Scenario No], 3 ) = 3,
+    [RCT5 Volume] - ( [RCT4 Scenario Volume] - [RCT4 Volume] ),
+    [RCT5 Volume]
+)

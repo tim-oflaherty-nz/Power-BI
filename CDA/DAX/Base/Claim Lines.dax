@@ -1,0 +1,3 @@
+-- Format: #,##0
+Claim Lines =
+COUNTROWS ( CDAData )

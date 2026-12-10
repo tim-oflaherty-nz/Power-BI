@@ -1,0 +1,7 @@
+/// Folder holding this report's sample data file. Change it to wherever you saved the repo, then refresh.
+expression DataFolder = "C:\Users\Tim\source\repos\Power-BI\CDA\SampleData\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: eb70b597-1600-4408-bf58-2f3100a05796
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation

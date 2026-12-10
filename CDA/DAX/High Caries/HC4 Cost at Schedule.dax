@@ -1,0 +1,6 @@
+-- Format: $#,##0
+HC4 Cost at Schedule =
+CALCULATE (
+    SUMX ( VALUES ( PUC[PUC] ), [HC Volume] * CALCULATE ( MAX ( PUC[Schedule Price] ) ) ),
+    KEEPFILTERS ( PUC[PUC] IN { "CON5", "FIL1", "FIS1", "RAD1" } )
+)

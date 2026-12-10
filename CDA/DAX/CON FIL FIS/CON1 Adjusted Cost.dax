@@ -1,0 +1,21 @@
+-- Cost neutral lowers each band's CON1 price by the national separate payments divided by national CON1 volume.
+-- Format: $#,##0
+CON1 Adjusted Cost =
+VAR Neutral = SELECTEDVALUE ( 'Cost Neutral'[Cost neutral], "No" ) = "Yes"
+RETURN
+    SUMX (
+        'EQI Band',
+        VAR Volume = [CON1 Volume]
+        VAR Price = 'EQI Band'[CON1 Price]
+        VAR Offset =
+            IF (
+                Neutral,
+                CALCULATE (
+                    DIVIDE ( [FIL1 Separate Cost] + [FIS1 Separate Cost], [CON1 Volume] ),
+                    REMOVEFILTERS ( CDAData[District], CDAData[Region] )
+                ),
+                0
+            )
+        RETURN
+            Volume * ( Price - Offset )
+    )

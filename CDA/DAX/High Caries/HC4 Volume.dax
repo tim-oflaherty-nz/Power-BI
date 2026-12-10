@@ -1,0 +1,3 @@
+-- Format: #,##0
+HC4 Volume =
+CALCULATE ( [HC Volume], KEEPFILTERS ( PUC[PUC] IN { "CON5", "FIL1", "FIS1", "RAD1" } ) )

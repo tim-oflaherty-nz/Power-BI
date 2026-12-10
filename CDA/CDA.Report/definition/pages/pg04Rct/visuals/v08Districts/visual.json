@@ -1,0 +1,165 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "v08Districts",
+  "position": {
+    "x": 220,
+    "y": 192,
+    "z": 800,
+    "width": 1040,
+    "height": 268,
+    "tabOrder": 800
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CDAData"
+                    }
+                  },
+                  "Property": "District"
+                }
+              },
+              "queryRef": "CDAData.District",
+              "nativeQueryRef": "District"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "RCT4 Volume"
+                }
+              },
+              "queryRef": "_Measures.RCT4 Volume",
+              "nativeQueryRef": "RCT4 Volume",
+              "displayName": "RCT4 now"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "RCT4 Scenario Volume"
+                }
+              },
+              "queryRef": "_Measures.RCT4 Scenario Volume",
+              "nativeQueryRef": "RCT4 Scenario Volume",
+              "displayName": "RCT4 scenario"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "RCT5 Volume"
+                }
+              },
+              "queryRef": "_Measures.RCT5 Volume",
+              "nativeQueryRef": "RCT5 Volume",
+              "displayName": "RCT5 now"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "RCT5 Scenario Volume"
+                }
+              },
+              "queryRef": "_Measures.RCT5 Scenario Volume",
+              "nativeQueryRef": "RCT5 Scenario Volume",
+              "displayName": "RCT5 scenario"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "RCT Current Cost"
+                }
+              },
+              "queryRef": "_Measures.RCT Current Cost",
+              "nativeQueryRef": "RCT Current Cost",
+              "displayName": "Current cost"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "RCT Scenario Cost"
+                }
+              },
+              "queryRef": "_Measures.RCT Scenario Cost",
+              "nativeQueryRef": "RCT Scenario Cost",
+              "displayName": "Scenario cost"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "RCT Difference"
+                }
+              },
+              "queryRef": "_Measures.RCT Difference",
+              "nativeQueryRef": "RCT Difference",
+              "displayName": "Difference"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'By district'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

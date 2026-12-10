@@ -1,0 +1,4 @@
+-- Distinct NHI numbers
+-- Format: #,##0
+Patients =
+CALCULATE ( DISTINCTCOUNTNOBLANK ( CDAData[NHI] ), KEEPFILTERS ( CDAData[NHI] <> "" ) )

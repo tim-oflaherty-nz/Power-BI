@@ -1,0 +1,18 @@
+table 'FIS1 Pay'
+	lineageTag: c25fbe7f-922a-48d6-b57f-2c74aed21e2e
+
+	column 'Pay FIS1 in'
+		lineageTag: 767d5d19-16be-450e-becf-6de251418aff
+		isNameInferred
+		sourceColumn: [Pay FIS1 in]
+
+	column 'FIS EQI Code'
+		isHidden
+		lineageTag: 212b2246-cb3d-4687-8a40-b8278b8cee9a
+		isNameInferred
+		sourceColumn: [FIS EQI Code]
+
+	partition 'FIS1 Pay' = calculated
+		mode: import
+		source = DATATABLE ( "Pay FIS1 in", STRING, "FIS EQI Code", STRING, { { "Band 1", "COM1" }, { "Band 2", "COM2" }, { "Band 3", "COM3" } } )
+

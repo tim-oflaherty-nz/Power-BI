@@ -1,0 +1,14 @@
+table 'Price Uplift'
+	lineageTag: 12c1d7b3-85fc-408c-8edb-c7163adc4f27
+
+	column 'Price uplift'
+		formatString: 0"%"
+		lineageTag: c0521d16-42ca-471a-b11b-b165dfff16a8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Price uplift]
+
+	partition 'Price Uplift' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 0, 20, 1 ), "Price uplift", [Value] )
+
