@@ -1,2 +1,11 @@
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+# Real source data stays local and private. Only synthetic files in */SampleData are published.
+Radiology/Radio_PowerBI.xlsx
+Virtual-RN/Activity Log.xlsx
+CDA/CDA.xlsx
+CDA/CDA/
+**/*.xlsb
+~$*
+__pycache__/
+CDA/Source/
