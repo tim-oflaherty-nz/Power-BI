@@ -27,8 +27,24 @@ Things worth a look:
 
 - **Scenario inputs as slicers.** Price uplifts, volume uplifts, the RCT4 target and the high caries increase are `GENERATESERIES` tables. The yes or no switches (cost neutral, pay FIL1 or FIS1 in each band) are small `DATATABLE`s. Measures read them with `SELECTEDVALUE` and a default, so each page works with nothing selected.
 - **Cost neutral recalculation.** When fillings and sealants are paid separately, the consultation price for each band can be lowered so the total stays the same.
-- **Scenario arithmetic at district level.** RCT scenario volumes are allocated and rounded by district, then summed, as the original workbook did, so the two give the same answer.
+- **Scenario arithmetic at district level.** The RCT4 target is shared across districts in proportion to current volume. Districts are not rounded, so they always add back to the target.
 - **Prices held as data, not typed into measures.** Schedule prices live in the PUC and EQI Band tables.
+
+## Corrections to the original workbook
+
+Before rebuilding, I checked the Excel dashboard against its source data. These problems are corrected in this version:
+
+- **Proposed cost counted unpaid work.** The workbook priced every line at schedule price, including fillings, sealants and other lines already covered by the consultation fee and recorded at $0. That added about $2.8 million to a $3.7 million difference. Here only paid volume is priced, unless a scenario pays it separately.
+- **Codes with no schedule price fell to zero.** Three codes with recorded cost but no schedule price dropped out of the proposed total. Here they keep their recorded cost.
+- **High caries prices were recorded amounts.** The prices labelled as new prices were the year's recorded amounts. Here the scenario uses schedule prices.
+- **Two scopes on one page.** The high caries scenario uses four codes and the district tables use all codes. Each visual now says which.
+- **Typed text and thresholds went stale.** Patient counts, totals and comparison lines were typed in and no longer matched the data. Here every figure is a measure, and comparison lines are national averages calculated from the data.
+- **Volume called patients.** RCT and high caries tables labelled volume as patients. Here patients are a distinct count of patients, and volume is labelled as volume.
+- **Regional averages added together.** Region totals summed district averages. Here averages are recalculated at each level.
+- **Rounding drift.** District RCT4 volumes were rounded, so at some targets they did not add to the target. Here they always do.
+- **Scenario labels swapped.** The notes described scenarios 2 and 3 the other way round to the formulas. The labels here match what each scenario does.
+
+One behaviour is kept as the workbook's formulas had it, although its notes said otherwise: a volume uplift only costs money in bands where fillings or sealants are paid separately, and the cost neutral switch absorbs that cost too.
 
 Every measure is also saved as a `.dax` file under [DAX](DAX), grouped by page.
 
