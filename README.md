@@ -40,4 +40,7 @@ python cda.py
 
 ## About me
 
-Tim O'Flaherty, New Zealand.
+I'm Tim O'Flaherty, a senior business analyst based in Hamilton, New Zealand, with more than 30 years across government, healthcare and regulated environments. I hold the Microsoft Certified: Power BI Data Analyst Associate certification.
+
+- Website: [timoflaherty.com](https://www.timoflaherty.com)
+- LinkedIn: [linkedin.com/in/timoflaherty](https://www.linkedin.com/in/timoflaherty/)

@@ -2,6 +2,8 @@
 
 A report on a pilot in which registered nurses supported aged residential care facilities overnight by video, chat and phone. It tracks call activity, the reasons for calls, what the nurse did, escalations, and how facility staff rated the service each morning.
 
+I built the original at Waikato DHB with no prior specification, working from the nurses' informal notes: a daily capture system using Teams Forms and Excel with data validation, and this Power BI report, available to staff in Teams. It was used by 17 partner organisations during the pilot.
+
 All data in this repository is synthetic. Staff, calls and feedback are invented, and facility names are fictional.
 
 ## Pages
