@@ -30,6 +30,8 @@ Things worth a look:
 - **Scenario arithmetic at district level.** The RCT4 target is shared across districts in proportion to current volume. Districts are not rounded, so they always add back to the target.
 - **Prices held as data, not typed into measures.** Schedule prices live in the PUC and EQI Band tables.
 
+Every measure is also saved as a `.dax` file under [DAX](DAX), grouped by page.
+
 ## Corrections to the original workbook
 
 Before rebuilding, I checked the Excel dashboard against its source data. These problems are corrected in this version:
@@ -45,8 +47,6 @@ Before rebuilding, I checked the Excel dashboard against its source data. These 
 - **Scenario labels swapped.** The notes described scenarios 2 and 3 the other way round to the formulas. The labels here match what each scenario does.
 
 One behaviour is kept as the workbook's formulas had it, although its notes said otherwise: a volume uplift only costs money in bands where fillings or sealants are paid separately, and the cost neutral switch absorbs that cost too.
-
-Every measure is also saved as a `.dax` file under [DAX](DAX), grouped by page.
 
 ## Open it
 
