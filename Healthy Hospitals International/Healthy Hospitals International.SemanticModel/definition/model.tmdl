@@ -8,7 +8,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["EDInformation","PUC Classifications","Measures Used","Acuity Selector","Facility Sorter"]
+annotation PBI_QueryOrder = ["DataFolder","EDInformation","PUC Classifications","Measures Used","Acuity Selector","Facility Sorter"]
 
 annotation __TEdtr = 1
 

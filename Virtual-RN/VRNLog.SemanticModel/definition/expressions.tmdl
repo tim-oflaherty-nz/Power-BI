@@ -1,0 +1,7 @@
+/// Folder holding this report's sample data file. Change it to wherever you saved the repo, then refresh.
+expression DataFolder = "C:\Users\Tim\source\repos\Power-BI\Virtual-RN\SampleData\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 29424940-efab-47f2-af78-4c367ef6739c
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation

@@ -1,0 +1,7 @@
+/// Folder holding this report's sample data file. Change it to wherever you saved the repo, then refresh.
+expression DataFolder = "C:\Users\Tim\source\repos\Power-BI\Radiology\SampleData\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: c0295c28-083e-436e-9598-c2ac91892e50
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation

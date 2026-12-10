@@ -8,7 +8,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["Dim_Provider","Dim_Contract","Dim_Region","Dim_Pricing","Dim_Date","Fact_Invoices","Fact_Procedures"]
+annotation PBI_QueryOrder = ["DataFolder","Dim_Provider","Dim_Contract","Dim_Region","Dim_Pricing","Dim_Date","Fact_Invoices","Fact_Procedures"]
 
 annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
 

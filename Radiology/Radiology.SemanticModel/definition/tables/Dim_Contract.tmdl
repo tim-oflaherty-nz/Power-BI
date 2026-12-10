@@ -72,7 +72,7 @@ table Dim_Contract
 		mode: import
 		source =
 				let
-				  Source = Excel.Workbook(File.Contents("C:\Users\Tim\OneDrive\Documents\GitHub\Power-BI\Radiology\Radio_PowerBI.xlsx"), null, true),
+				  Source = Excel.Workbook(File.Contents(DataFolder & "Radiology_Sample.xlsx"), null, true),
 				  #"Navigation 1" = Source{[Item = "Dim_Contract", Kind = "Table"]}[Data],
 				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"Contract Number", type text}, {"Provider Name", type text}, {"Active From", type date}, {"Active To", type date}, {"Total Agreement Budget", type number}}, "en-US")
 				in
