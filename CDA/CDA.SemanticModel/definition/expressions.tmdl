@@ -5,3 +5,4 @@ expression DataFolder = "C:\Users\Tim\source\repos\Power-BI\CDA\SampleData\" met
 	annotation PBI_ResultType = Text
 
 	annotation PBI_NavigationStepName = Navigation
+

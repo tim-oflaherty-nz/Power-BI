@@ -155,6 +155,12 @@ table EDInformation
 
 		annotation SummarizationSetBy = Automatic
 
+	column Region = RELATED('Facility Sorter'[Region])
+		lineageTag: 346f7148-b218-4489-b122-9d3db1a25a91
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	/// Presentation to departure, in minutes, from the source Length of Stay field.
 	column 'Length of Stay (Minutes)'
 		dataType: int64
@@ -162,12 +168,6 @@ table EDInformation
 		lineageTag: 5dc66889-aa30-4e3e-a3dd-48eff076e281
 		summarizeBy: sum
 		sourceColumn: Length of Stay (Minutes)
-
-		annotation SummarizationSetBy = Automatic
-
-	column Region = RELATED('Facility Sorter'[Region])
-		lineageTag: 346f7148-b218-4489-b122-9d3db1a25a91
-		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
 

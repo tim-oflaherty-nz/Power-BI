@@ -5,3 +5,4 @@ expression DataFolder = "C:\Users\Tim\source\repos\Power-BI\Healthy Hospitals In
 	annotation PBI_ResultType = Text
 
 	annotation PBI_NavigationStepName = Navigation
+
