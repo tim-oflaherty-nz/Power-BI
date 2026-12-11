@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "s3Rct",
-  "displayName": "RCT4 RCT5",
+  "displayName": "SPU-DEN-050 SPU-DEN-051",
   "displayOption": "FitToWidth",
   "height": 1295,
   "width": 1280

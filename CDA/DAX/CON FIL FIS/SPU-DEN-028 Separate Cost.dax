@@ -1,0 +1,12 @@
+-- Format: $#,##0
+SPU-DEN-028 Separate Cost =
+VAR Price = LOOKUPVALUE ( PUC[Schedule Price], PUC[PUC], "SPU-DEN-028" )
+RETURN
+    IF (
+        ISFILTERED ( 'SPU-DEN-028 Pay' ),
+        SUMX (
+            VALUES ( 'EQI Band'[EQI Code] ),
+            IF ( 'EQI Band'[EQI Code] IN VALUES ( 'SPU-DEN-028 Pay'[FIL EQI Code] ), [SPU-DEN-028 Scenario Volume] * Price )
+        ) + 0,
+        0
+    )

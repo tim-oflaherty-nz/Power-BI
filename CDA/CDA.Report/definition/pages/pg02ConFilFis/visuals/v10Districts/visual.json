@@ -37,12 +37,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "CON1 Volume"
+                  "Property": "SPU-DEN-003 Volume"
                 }
               },
-              "queryRef": "_Measures.CON1 Volume",
-              "nativeQueryRef": "CON1 Volume",
-              "displayName": "CON1 volume"
+              "queryRef": "_Measures.SPU-DEN-003 Volume",
+              "nativeQueryRef": "SPU-DEN-003 Volume",
+              "displayName": "SPU-DEN-003 volume"
             },
             {
               "field": {
@@ -52,12 +52,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "FIL1 Scenario Volume"
+                  "Property": "SPU-DEN-028 Scenario Volume"
                 }
               },
-              "queryRef": "_Measures.FIL1 Scenario Volume",
-              "nativeQueryRef": "FIL1 Scenario Volume",
-              "displayName": "FIL1 volume"
+              "queryRef": "_Measures.SPU-DEN-028 Scenario Volume",
+              "nativeQueryRef": "SPU-DEN-028 Scenario Volume",
+              "displayName": "SPU-DEN-028 volume"
             },
             {
               "field": {
@@ -67,12 +67,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "FIS1 Scenario Volume"
+                  "Property": "SPU-DEN-034 Scenario Volume"
                 }
               },
-              "queryRef": "_Measures.FIS1 Scenario Volume",
-              "nativeQueryRef": "FIS1 Scenario Volume",
-              "displayName": "FIS1 volume"
+              "queryRef": "_Measures.SPU-DEN-034 Scenario Volume",
+              "nativeQueryRef": "SPU-DEN-034 Scenario Volume",
+              "displayName": "SPU-DEN-034 volume"
             },
             {
               "field": {
@@ -82,12 +82,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "CON1 Cost at Schedule"
+                  "Property": "SPU-DEN-003 Cost at Schedule"
                 }
               },
-              "queryRef": "_Measures.CON1 Cost at Schedule",
-              "nativeQueryRef": "CON1 Cost at Schedule",
-              "displayName": "Current CON1 cost"
+              "queryRef": "_Measures.SPU-DEN-003 Cost at Schedule",
+              "nativeQueryRef": "SPU-DEN-003 Cost at Schedule",
+              "displayName": "Current SPU-DEN-003 cost"
             },
             {
               "field": {
@@ -97,12 +97,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "CON1 Adjusted Cost"
+                  "Property": "SPU-DEN-003 Adjusted Cost"
                 }
               },
-              "queryRef": "_Measures.CON1 Adjusted Cost",
-              "nativeQueryRef": "CON1 Adjusted Cost",
-              "displayName": "Adjusted CON1 cost"
+              "queryRef": "_Measures.SPU-DEN-003 Adjusted Cost",
+              "nativeQueryRef": "SPU-DEN-003 Adjusted Cost",
+              "displayName": "Adjusted SPU-DEN-003 cost"
             },
             {
               "field": {
@@ -112,12 +112,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "FIL1 Separate Cost"
+                  "Property": "SPU-DEN-028 Separate Cost"
                 }
               },
-              "queryRef": "_Measures.FIL1 Separate Cost",
-              "nativeQueryRef": "FIL1 Separate Cost",
-              "displayName": "FIL1 cost"
+              "queryRef": "_Measures.SPU-DEN-028 Separate Cost",
+              "nativeQueryRef": "SPU-DEN-028 Separate Cost",
+              "displayName": "SPU-DEN-028 cost"
             },
             {
               "field": {
@@ -127,12 +127,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "FIS1 Separate Cost"
+                  "Property": "SPU-DEN-034 Separate Cost"
                 }
               },
-              "queryRef": "_Measures.FIS1 Separate Cost",
-              "nativeQueryRef": "FIS1 Separate Cost",
-              "displayName": "FIS1 cost"
+              "queryRef": "_Measures.SPU-DEN-034 Separate Cost",
+              "nativeQueryRef": "SPU-DEN-034 Separate Cost",
+              "displayName": "SPU-DEN-034 cost"
             },
             {
               "field": {

@@ -1,0 +1,3 @@
+-- Format: $#,##0.00
+SPU-DEN-050 New Price =
+ROUND ( LOOKUPVALUE ( PUC[Schedule Price], PUC[PUC], "SPU-DEN-050" ) * ( 1 + SELECTEDVALUE ( 'SPU-DEN-050 Price Uplift'[SPU-DEN-050 price uplift], 29 ) / 100 ), 2 )

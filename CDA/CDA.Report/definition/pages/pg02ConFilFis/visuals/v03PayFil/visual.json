@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FIL1 Pay"
+                      "Entity": "SPU-DEN-028 Pay"
                     }
                   },
-                  "Property": "Pay FIL1 in"
+                  "Property": "Pay SPU-DEN-028 in"
                 }
               },
-              "queryRef": "FIL1 Pay.Pay FIL1 in",
-              "nativeQueryRef": "Pay FIL1 in",
+              "queryRef": "SPU-DEN-028 Pay.Pay SPU-DEN-028 in",
+              "nativeQueryRef": "Pay SPU-DEN-028 in",
               "active": true
             }
           ]
@@ -90,7 +90,7 @@
                 "From": [
                   {
                     "Name": "f",
-                    "Entity": "FIL1 Pay",
+                    "Entity": "SPU-DEN-028 Pay",
                     "Type": 0
                   }
                 ],
@@ -106,7 +106,7 @@
                                   "Source": "f"
                                 }
                               },
-                              "Property": "Pay FIL1 in"
+                              "Property": "Pay SPU-DEN-028 in"
                             }
                           }
                         ],
@@ -156,7 +156,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pay FIL1 separately'"
+                  "Value": "'Pay SPU-DEN-028 separately'"
                 }
               }
             },
@@ -229,10 +229,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "FIL1 Pay"
+                "Entity": "SPU-DEN-028 Pay"
               }
             },
-            "Property": "Pay FIL1 in"
+            "Property": "Pay SPU-DEN-028 in"
           }
         },
         "type": "Categorical"

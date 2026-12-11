@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Root canal treatment (RCT4 and RCT5)",
+                    "value": "Root canal treatment (SPU-DEN-050 and SPU-DEN-051)",
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "18pt",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Modelling, not part of the Summary Data. RCT4: pulpotomy in a permanent tooth. RCT5: root canal in permanent molars, per canal. Current and scenario costs use 2024/25 schedule prices, excluding GST.",
+                    "value": "Modelling, not part of the Summary Data. SPU-DEN-050: pulpotomy in a permanent tooth. SPU-DEN-051: root canal in permanent molars, per canal. Current and scenario costs use 2024/25 schedule prices, excluding GST.",
                     "textStyle": {
                       "fontFamily": "Calibri",
                       "fontSize": "10pt",

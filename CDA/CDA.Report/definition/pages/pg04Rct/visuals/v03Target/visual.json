@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "RCT4 Target"
+                      "Entity": "SPU-DEN-050 Target"
                     }
                   },
-                  "Property": "RCT4 volume target"
+                  "Property": "SPU-DEN-050 volume target"
                 }
               },
-              "queryRef": "RCT4 Target.RCT4 volume target",
-              "nativeQueryRef": "RCT4 volume target",
+              "queryRef": "SPU-DEN-050 Target.SPU-DEN-050 volume target",
+              "nativeQueryRef": "SPU-DEN-050 volume target",
               "active": true
             }
           ]
@@ -90,7 +90,7 @@
                 "From": [
                   {
                     "Name": "s",
-                    "Entity": "RCT4 Target",
+                    "Entity": "SPU-DEN-050 Target",
                     "Type": 0
                   }
                 ],
@@ -106,7 +106,7 @@
                                   "Source": "s"
                                 }
                               },
-                              "Property": "RCT4 volume target"
+                              "Property": "SPU-DEN-050 volume target"
                             }
                           }
                         ],
@@ -143,7 +143,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'RCT4 volume target'"
+                  "Value": "'SPU-DEN-050 volume target'"
                 }
               }
             }

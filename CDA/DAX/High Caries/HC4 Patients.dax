@@ -1,3 +1,3 @@
 -- Format: #,##0
 HC4 Patients =
-CALCULATE ( [Patients], KEEPFILTERS ( CDAData[Claim Sub Type] = "High Caries" ), KEEPFILTERS ( PUC[PUC] IN { "CON5", "FIL1", "FIS1", "RAD1" } ) )
+CALCULATE ( [Patients], KEEPFILTERS ( CDAData[Claim Sub Type] = "High Caries" ), KEEPFILTERS ( PUC[PUC] IN { "SPU-DEN-007", "SPU-DEN-028", "SPU-DEN-034", "SPU-DEN-043" } ) )

@@ -1,0 +1,3 @@
+-- Format: #,##0
+SPU-DEN-003 Volume =
+CALCULATE ( [Total Volume], KEEPFILTERS ( PUC[PUC] = "SPU-DEN-003" ) )

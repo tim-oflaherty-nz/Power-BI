@@ -37,12 +37,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "CON1 Volume"
+                  "Property": "SPU-DEN-003 Volume"
                 }
               },
-              "queryRef": "_Measures.CON1 Volume",
-              "nativeQueryRef": "CON1 Volume",
-              "displayName": "CON1 volume"
+              "queryRef": "_Measures.SPU-DEN-003 Volume",
+              "nativeQueryRef": "SPU-DEN-003 Volume",
+              "displayName": "SPU-DEN-003 volume"
             },
             {
               "field": {
@@ -52,12 +52,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "CON1 Recorded Cost"
+                  "Property": "SPU-DEN-003 Recorded Cost"
                 }
               },
-              "queryRef": "_Measures.CON1 Recorded Cost",
-              "nativeQueryRef": "CON1 Recorded Cost",
-              "displayName": "CON1 paid"
+              "queryRef": "_Measures.SPU-DEN-003 Recorded Cost",
+              "nativeQueryRef": "SPU-DEN-003 Recorded Cost",
+              "displayName": "SPU-DEN-003 paid"
             },
             {
               "field": {
@@ -67,12 +67,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "FIL1 Zero Dollar Volume"
+                  "Property": "SPU-DEN-028 Zero Dollar Volume"
                 }
               },
-              "queryRef": "_Measures.FIL1 Zero Dollar Volume",
-              "nativeQueryRef": "FIL1 Zero Dollar Volume",
-              "displayName": "FIL1 at $0"
+              "queryRef": "_Measures.SPU-DEN-028 Zero Dollar Volume",
+              "nativeQueryRef": "SPU-DEN-028 Zero Dollar Volume",
+              "displayName": "SPU-DEN-028 at $0"
             },
             {
               "field": {
@@ -82,12 +82,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "FIS1 Zero Dollar Volume"
+                  "Property": "SPU-DEN-034 Zero Dollar Volume"
                 }
               },
-              "queryRef": "_Measures.FIS1 Zero Dollar Volume",
-              "nativeQueryRef": "FIS1 Zero Dollar Volume",
-              "displayName": "FIS1 at $0"
+              "queryRef": "_Measures.SPU-DEN-034 Zero Dollar Volume",
+              "nativeQueryRef": "SPU-DEN-034 Zero Dollar Volume",
+              "displayName": "SPU-DEN-034 at $0"
             }
           ]
         }
@@ -107,7 +107,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'CON1 and $0 fillings and sealants by EQI band'"
+                  "Value": "'SPU-DEN-003 and $0 fillings and sealants by EQI band'"
                 }
               }
             }

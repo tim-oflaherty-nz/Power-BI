@@ -1,0 +1,18 @@
+table 'SPU-DEN-028 Pay'
+	lineageTag: 53556aff-1553-4f43-9801-b312e2c9beb9
+
+	column 'Pay SPU-DEN-028 in'
+		lineageTag: cc741ec9-0f54-4d27-8cc4-8701975d1022
+		isNameInferred
+		sourceColumn: [Pay SPU-DEN-028 in]
+
+	column 'FIL EQI Code'
+		isHidden
+		lineageTag: cee4b5b5-c393-47ce-bc00-58c3ba78dd2a
+		isNameInferred
+		sourceColumn: [FIL EQI Code]
+
+	partition 'SPU-DEN-028 Pay' = calculated
+		mode: import
+		source = DATATABLE ( "Pay SPU-DEN-028 in", STRING, "FIL EQI Code", STRING, { { "Band 1", "COM1" }, { "Band 2", "COM2" }, { "Band 3", "COM3" } } )
+

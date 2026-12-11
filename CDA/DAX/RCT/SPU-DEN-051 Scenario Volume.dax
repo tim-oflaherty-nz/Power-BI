@@ -1,0 +1,7 @@
+-- Format: #,##0
+SPU-DEN-051 Scenario Volume =
+IF (
+    SELECTEDVALUE ( 'RCT Scenario'[Scenario No], 3 ) = 3,
+    [SPU-DEN-051 Volume] - ( [SPU-DEN-050 Scenario Volume] - [SPU-DEN-050 Volume] ),
+    [SPU-DEN-051 Volume]
+)

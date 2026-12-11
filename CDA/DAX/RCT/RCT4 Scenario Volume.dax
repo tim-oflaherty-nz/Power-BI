@@ -1,8 +1,0 @@
--- District volumes are the target shared in proportion to current RCT4 volume, not rounded.
--- Format: #,##0
-RCT4 Scenario Volume =
-VAR Scenario = SELECTEDVALUE ( 'RCT Scenario'[Scenario No], 3 )
-VAR Target = SELECTEDVALUE ( 'RCT4 Target'[RCT4 volume target], 1000 )
-VAR National = CALCULATE ( [RCT4 Volume], REMOVEFILTERS ( CDAData[District], CDAData[Region] ) )
-RETURN
-    IF ( Scenario = 1, [RCT4 Volume], DIVIDE ( [RCT4 Volume], National ) * Target )

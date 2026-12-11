@@ -68,12 +68,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "RCT4 Scenario Volume"
+                  "Property": "SPU-DEN-050 Scenario Volume"
                 }
               },
-              "queryRef": "_Measures.RCT4 Scenario Volume",
-              "nativeQueryRef": "RCT4 Scenario Volume",
-              "displayName": "RCT4 volume"
+              "queryRef": "_Measures.SPU-DEN-050 Scenario Volume",
+              "nativeQueryRef": "SPU-DEN-050 Scenario Volume",
+              "displayName": "SPU-DEN-050 volume"
             },
             {
               "field": {
@@ -83,12 +83,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "RCT5 Scenario Volume"
+                  "Property": "SPU-DEN-051 Scenario Volume"
                 }
               },
-              "queryRef": "_Measures.RCT5 Scenario Volume",
-              "nativeQueryRef": "RCT5 Scenario Volume",
-              "displayName": "RCT5 volume"
+              "queryRef": "_Measures.SPU-DEN-051 Scenario Volume",
+              "nativeQueryRef": "SPU-DEN-051 Scenario Volume",
+              "displayName": "SPU-DEN-051 volume"
             },
             {
               "field": {
@@ -98,12 +98,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "RCT4 New Price"
+                  "Property": "SPU-DEN-050 New Price"
                 }
               },
-              "queryRef": "_Measures.RCT4 New Price",
-              "nativeQueryRef": "RCT4 New Price",
-              "displayName": "RCT4 price"
+              "queryRef": "_Measures.SPU-DEN-050 New Price",
+              "nativeQueryRef": "SPU-DEN-050 New Price",
+              "displayName": "SPU-DEN-050 price"
             }
           ]
         }

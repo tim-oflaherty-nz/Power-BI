@@ -1,0 +1,14 @@
+table 'SPU-DEN-051 Price Uplift'
+	lineageTag: 46a16bf7-bc0b-4945-8936-4556be7ae16c
+
+	column 'SPU-DEN-051 price uplift'
+		formatString: 0"%"
+		lineageTag: 53b0738b-cf02-4fb8-a09f-56cb6bf5769a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SPU-DEN-051 price uplift]
+
+	partition 'SPU-DEN-051 Price Uplift' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 0, 50, 1 ), "SPU-DEN-051 price uplift", [Value] )
+

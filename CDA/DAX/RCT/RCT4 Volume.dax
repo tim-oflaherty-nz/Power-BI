@@ -1,3 +1,0 @@
--- Format: #,##0
-RCT4 Volume =
-CALCULATE ( [Total Volume], KEEPFILTERS ( PUC[PUC] = "RCT4" ) )

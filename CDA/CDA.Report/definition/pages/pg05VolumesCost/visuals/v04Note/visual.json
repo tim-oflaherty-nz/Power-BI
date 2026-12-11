@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Codes with no schedule price (such as DEN1, OTHR and PBW1) keep their recorded cost. CON FIL FIS selections do not carry into this page.",
+                    "value": "Codes with no schedule price (such as SPU-DEN-013, SPU-DEN-038 and SPU-DEN-039) keep their recorded cost. CON FIL FIS selections do not carry into this page.",
                     "textStyle": {
                       "fontFamily": "Calibri",
                       "fontSize": "9pt",

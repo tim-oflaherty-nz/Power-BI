@@ -87,7 +87,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Paid: CON5, FIL1, FIS1, RAD1'"
+                  "Value": "'Paid: SPU-DEN-007, SPU-DEN-028, SPU-DEN-034, SPU-DEN-043'"
                 }
               }
             }
@@ -141,28 +141,28 @@
                     [
                       {
                         "Literal": {
-                          "Value": "'CON5'"
+                          "Value": "'SPU-DEN-007'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'FIL1'"
+                          "Value": "'SPU-DEN-028'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'FIS1'"
+                          "Value": "'SPU-DEN-034'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'RAD1'"
+                          "Value": "'SPU-DEN-043'"
                         }
                       }
                     ]

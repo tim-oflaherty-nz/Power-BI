@@ -1,3 +1,3 @@
 -- Format: $#,##0
 Scenario Total =
-[CON1 Adjusted Cost] + [FIL1 Separate Cost] + [FIS1 Separate Cost]
+[SPU-DEN-003 Adjusted Cost] + [SPU-DEN-028 Separate Cost] + [SPU-DEN-034 Separate Cost]

@@ -11,10 +11,10 @@ table 'EQI Band'
 		isNameInferred
 		sourceColumn: [Band]
 
-	column 'CON1 Price'
+	column 'SPU-DEN-003 Price'
 		lineageTag: 2e424b0d-7ae1-4656-9eaf-e2c10c9c1a8d
 		isNameInferred
-		sourceColumn: [CON1 Price]
+		sourceColumn: [SPU-DEN-003 Price]
 
 	partition 'EQI Band' = calculated
 		mode: import
@@ -22,7 +22,7 @@ table 'EQI Band'
 				DATATABLE (
 				    "EQI Code", STRING,
 				    "Band", STRING,
-				    "CON1 Price", CURRENCY,
+				    "SPU-DEN-003 Price", CURRENCY,
 				    {
 				        { "COM1", "Band 1", 239.19 },
 				        { "COM2", "Band 2", 184.27 },

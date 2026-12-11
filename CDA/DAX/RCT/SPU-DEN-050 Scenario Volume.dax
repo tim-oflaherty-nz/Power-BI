@@ -1,0 +1,8 @@
+-- District volumes are the target shared in proportion to current SPU-DEN-050 volume, not rounded.
+-- Format: #,##0
+SPU-DEN-050 Scenario Volume =
+VAR Scenario = SELECTEDVALUE ( 'RCT Scenario'[Scenario No], 3 )
+VAR Target = SELECTEDVALUE ( 'SPU-DEN-050 Target'[SPU-DEN-050 volume target], 1000 )
+VAR National = CALCULATE ( [SPU-DEN-050 Volume], REMOVEFILTERS ( CDAData[District], CDAData[Region] ) )
+RETURN
+    IF ( Scenario = 1, [SPU-DEN-050 Volume], DIVIDE ( [SPU-DEN-050 Volume], National ) * Target )

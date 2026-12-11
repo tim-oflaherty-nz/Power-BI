@@ -1,0 +1,4 @@
+-- SPU-DEN-003 volume at 2024/25 price for each EQI band
+-- Format: $#,##0
+SPU-DEN-003 Cost at Schedule =
+SUMX ( 'EQI Band', [SPU-DEN-003 Volume] * 'EQI Band'[SPU-DEN-003 Price] )

@@ -1,0 +1,14 @@
+table 'SPU-DEN-034 Uplift'
+	lineageTag: 6f526c7a-b4c8-4f87-b81a-2c3e65b34445
+
+	column 'SPU-DEN-034 volume uplift'
+		formatString: 0%
+		lineageTag: 77f8ff85-f94a-408e-bf2b-a596d02a53c5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SPU-DEN-034 volume uplift]
+
+	partition 'SPU-DEN-034 Uplift' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 0, 20, 1 ), "SPU-DEN-034 volume uplift", CURRENCY ( [Value] * 0.05 ) )
+

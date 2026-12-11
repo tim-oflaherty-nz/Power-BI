@@ -1,3 +1,3 @@
 -- Format: #,##0
 RCT Patients =
-CALCULATE ( [Patients], KEEPFILTERS ( PUC[PUC] IN { "RCT4", "RCT5" } ) )
+CALCULATE ( [Patients], KEEPFILTERS ( PUC[PUC] IN { "SPU-DEN-050", "SPU-DEN-051" } ) )

@@ -37,12 +37,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "RCT4 Volume"
+                  "Property": "SPU-DEN-050 Volume"
                 }
               },
-              "queryRef": "_Measures.RCT4 Volume",
-              "nativeQueryRef": "RCT4 Volume",
-              "displayName": "RCT4 now"
+              "queryRef": "_Measures.SPU-DEN-050 Volume",
+              "nativeQueryRef": "SPU-DEN-050 Volume",
+              "displayName": "SPU-DEN-050 now"
             },
             {
               "field": {
@@ -52,12 +52,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "RCT4 Scenario Volume"
+                  "Property": "SPU-DEN-050 Scenario Volume"
                 }
               },
-              "queryRef": "_Measures.RCT4 Scenario Volume",
-              "nativeQueryRef": "RCT4 Scenario Volume",
-              "displayName": "RCT4 scenario"
+              "queryRef": "_Measures.SPU-DEN-050 Scenario Volume",
+              "nativeQueryRef": "SPU-DEN-050 Scenario Volume",
+              "displayName": "SPU-DEN-050 scenario"
             },
             {
               "field": {
@@ -67,12 +67,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "RCT5 Volume"
+                  "Property": "SPU-DEN-051 Volume"
                 }
               },
-              "queryRef": "_Measures.RCT5 Volume",
-              "nativeQueryRef": "RCT5 Volume",
-              "displayName": "RCT5 now"
+              "queryRef": "_Measures.SPU-DEN-051 Volume",
+              "nativeQueryRef": "SPU-DEN-051 Volume",
+              "displayName": "SPU-DEN-051 now"
             },
             {
               "field": {
@@ -82,12 +82,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "RCT5 Scenario Volume"
+                  "Property": "SPU-DEN-051 Scenario Volume"
                 }
               },
-              "queryRef": "_Measures.RCT5 Scenario Volume",
-              "nativeQueryRef": "RCT5 Scenario Volume",
-              "displayName": "RCT5 scenario"
+              "queryRef": "_Measures.SPU-DEN-051 Scenario Volume",
+              "nativeQueryRef": "SPU-DEN-051 Scenario Volume",
+              "displayName": "SPU-DEN-051 scenario"
             },
             {
               "field": {

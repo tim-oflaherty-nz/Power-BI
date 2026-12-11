@@ -35,37 +35,37 @@ EQI_BY_REGION = {
     "Ward 3": [0.15, 0.16, 0.69], "Ward 4": [0.17, 0.30, 0.53],
 }
 EQI_CODES = ["COM1", "COM2", "COM3"]
-CON1_PRICE = {"COM1": 239.19, "COM2": 184.27, "COM3": 150.84}
+SPU_DEN_003_PRICE = {"COM1": 239.19, "COM2": 184.27, "COM3": 150.84}
 
-# Schedule prices from the model's PUC table. None = paid within CON1, so $0.
+# Schedule prices from the model's PUC table. None = paid within SPU-DEN-003, so $0.
 SCHEDULE = {
-    "CON1": None, "CON2": None, "CON3": 86.23, "CON5": 78.46, "CRN1": 81.31, "CRN3": 1046.65, "CRN5": 207.09,
-    "EMD1": 33.31, "EXT1": 153.77, "EXT3": 105.26, "FIL1": 79.13, "FIL2": 103.75, "FIL3": 127.69, "FIL4": 143.32,
-    "FIL5": 94.04, "FIL6": 126.46, "FIS1": 27.41, "MSO1": 99.97, "MSO2": 49.96, "OPT1": None, "PBW1": None,
-    "PDT1": 78.53, "RAD1": 12.38, "RAD2": 48.15, "RAD3": 32.40, "RCT1": 321.22, "RCT3": 113.02, "RCT4": 113.02,
-    "RCT5": 321.22, "SCL1": None, "SPLT": 526.30, "TOP1": None, "VEN2": 139.27,
+    "SPU-DEN-003": None, "SPU-DEN-004": None, "SPU-DEN-005": 86.23, "SPU-DEN-007": 78.46, "SPU-DEN-008": 81.31, "SPU-DEN-010": 1046.65, "SPU-DEN-012": 207.09,
+    "SPU-DEN-025": 33.31, "SPU-DEN-026": 153.77, "SPU-DEN-027": 105.26, "SPU-DEN-028": 79.13, "SPU-DEN-029": 103.75, "SPU-DEN-030": 127.69, "SPU-DEN-031": 143.32,
+    "SPU-DEN-032": 94.04, "SPU-DEN-033": 126.46, "SPU-DEN-034": 27.41, "SPU-DEN-035": 99.97, "SPU-DEN-036": 49.96, "SPU-DEN-037": None, "SPU-DEN-039": None,
+    "SPU-DEN-040": 78.53, "SPU-DEN-043": 12.38, "SPU-DEN-044": 48.15, "SPU-DEN-045": 32.40, "SPU-DEN-047": 321.22, "SPU-DEN-049": 113.02, "SPU-DEN-050": 113.02,
+    "SPU-DEN-051": 321.22, "SPU-DEN-052": None, "SPU-DEN-053": 526.30, "SPU-DEN-054": None, "SPU-DEN-056": 139.27,
 }
 # Share of lines claimed at $0 because the item is bundled, by EQI band
 ZERO_SHARE = {
-    "FIL1": [0.45, 0.78, 0.81], "FIS1": [0.96, 0.97, 0.97], "RAD1": [0.19, 0.89, 0.93],
-    "PBW1": [1, 1, 1], "CON3": [0.0, 0.30, 0.30],
+    "SPU-DEN-028": [0.45, 0.78, 0.81], "SPU-DEN-034": [0.96, 0.97, 0.97], "SPU-DEN-043": [0.19, 0.89, 0.93],
+    "SPU-DEN-039": [1, 1, 1], "SPU-DEN-005": [0.0, 0.30, 0.30],
 }
 
 # Items added to an annual check-up, with the chance each appears
-CHECKUP_EXTRAS = {"PBW1": 0.42, "OPT1": 0.20, "SCL1": 0.18, "TOP1": 0.08, "FIS1": 0.12, "FIL1": 0.07, "FIL2": 0.14,
-                  "FIL3": 0.015, "FIL4": 0.018, "FIL5": 0.025, "FIL6": 0.025, "RAD2": 0.06, "RAD1": 0.015,
-                  "EXT1": 0.015, "PDT1": 0.016, "MSO2": 0.012, "RCT1": 0.003,
-                  "RCT3": 0.002, "CRN5": 0.0006, "CRN3": 0.0012, "SPLT": 0.002, "VEN2": 0.0004}
-EMERGENCY_EXTRAS = {"CRN1": 0.30, "RAD1": 0.20, "EXT1": 0.17, "RAD2": 0.14, "PBW1": 0.14, "FIL2": 0.13, "FIL1": 0.11,
-                    "EMD1": 0.09, "FIL5": 0.03, "FIL6": 0.027, "FIL4": 0.026, "RCT3": 0.026, "MSO2": 0.023,
-                    "EXT3": 0.003, "MSO1": 0.04}
-HIGH_CARIES_COURSE = {"FIL1": (2, 6), "FIS1": (0, 3), "FIL2": (0, 2), "RAD1": (0, 1), "FIL5": (0, 1), "PDT1": (0, 1)}
+CHECKUP_EXTRAS = {"SPU-DEN-039": 0.42, "SPU-DEN-037": 0.20, "SPU-DEN-052": 0.18, "SPU-DEN-054": 0.08, "SPU-DEN-034": 0.12, "SPU-DEN-028": 0.07, "SPU-DEN-029": 0.14,
+                  "SPU-DEN-030": 0.015, "SPU-DEN-031": 0.018, "SPU-DEN-032": 0.025, "SPU-DEN-033": 0.025, "SPU-DEN-044": 0.06, "SPU-DEN-043": 0.015,
+                  "SPU-DEN-026": 0.015, "SPU-DEN-040": 0.016, "SPU-DEN-036": 0.012, "SPU-DEN-047": 0.003,
+                  "SPU-DEN-049": 0.002, "SPU-DEN-012": 0.0006, "SPU-DEN-010": 0.0012, "SPU-DEN-053": 0.002, "SPU-DEN-056": 0.0004}
+EMERGENCY_EXTRAS = {"SPU-DEN-008": 0.30, "SPU-DEN-043": 0.20, "SPU-DEN-026": 0.17, "SPU-DEN-044": 0.14, "SPU-DEN-039": 0.14, "SPU-DEN-029": 0.13, "SPU-DEN-028": 0.11,
+                    "SPU-DEN-025": 0.09, "SPU-DEN-032": 0.03, "SPU-DEN-033": 0.027, "SPU-DEN-031": 0.026, "SPU-DEN-049": 0.026, "SPU-DEN-036": 0.023,
+                    "SPU-DEN-027": 0.003, "SPU-DEN-035": 0.04}
+HIGH_CARIES_COURSE = {"SPU-DEN-028": (2, 6), "SPU-DEN-034": (0, 3), "SPU-DEN-029": (0, 2), "SPU-DEN-043": (0, 1), "SPU-DEN-032": (0, 1), "SPU-DEN-040": (0, 1)}
 
-# Endodontic work is planned separately so RCT4 and RCT5 volumes sit in the
-# range the RCT scenario slicers expect (RCT4 target 800 to 2,000).
-RCT4_SHARE = 0.035   # patients with a permanent-tooth pulpotomy
-RCT5_SHARE = 0.065   # patients with molar root canal work
-RCT5_CANALS = (2, 4)  # RCT5 is claimed per canal
+# Endodontic work is planned separately so SPU-DEN-050 and SPU-DEN-051 volumes sit in the
+# range the RCT scenario slicers expect (SPU-DEN-050 target 800 to 2,000).
+SPU_DEN_050_SHARE = 0.035   # patients with a permanent-tooth pulpotomy
+SPU_DEN_051_SHARE = 0.065   # patients with molar root canal work
+SPU_DEN_051_CANALS = (2, 4)  # SPU-DEN-051 is claimed per canal
 
 # Relative claim volume by month, July to June (school-year and holiday pattern)
 MONTH_WEIGHTS = [36, 41, 40, 49, 48, 31, 41, 60, 64, 62, 74, 46]
@@ -79,8 +79,8 @@ def random_weekday(g, year: int, month: int) -> dt.date:
 
 
 def price_for(code: str, eqi: str, g) -> float:
-    if code == "CON1":
-        return round(CON1_PRICE[eqi] * PRIOR_YEAR_FACTOR, 6)
+    if code == "SPU-DEN-003":
+        return round(SPU_DEN_003_PRICE[eqi] * PRIOR_YEAR_FACTOR, 6)
     sched = SCHEDULE[code]
     if sched is None:
         return 0.0
@@ -113,30 +113,30 @@ def build() -> pd.DataFrame:
         if g.random() < 0.88:
             y, m = months[int(g.choice(12, p=mw))]
             d = random_weekday(g, y, m)
-            add(district, eqi, nhi, d, "CON1")
+            add(district, eqi, nhi, d, "SPU-DEN-003")
             for code, prob in CHECKUP_EXTRAS.items():
                 if g.random() < prob:
                     add(district, eqi, nhi, d, code)
             if g.random() < 0.012:
-                add(district, eqi, nhi, d, "CON2")
+                add(district, eqi, nhi, d, "SPU-DEN-004")
 
-        # a high caries course: a CON5 visit then restorations over the following weeks
+        # a high caries course: a SPU-DEN-007 visit then restorations over the following weeks
         if high_caries:
             y, m = months[int(g.choice(12, p=mw))]
             d = random_weekday(g, y, m)
-            add(district, eqi, nhi, d, "CON5", sub="High Caries")
+            add(district, eqi, nhi, d, "SPU-DEN-007", sub="High Caries")
             for code, (lo, hi) in HIGH_CARIES_COURSE.items():
                 for _ in range(int(g.integers(lo, hi + 1))):
                     add(district, eqi, nhi, min(d + dt.timedelta(days=int(g.integers(7, 60))), dt.date(2024, 6, 28)),
                         code, sub="High Caries")
 
         # endodontic treatment, in either claim type
-        for code, share in (("RCT4", RCT4_SHARE), ("RCT5", RCT5_SHARE)):
+        for code, share in (("SPU-DEN-050", SPU_DEN_050_SHARE), ("SPU-DEN-051", SPU_DEN_051_SHARE)):
             if g.random() < share:
                 y, m = months[int(g.choice(12, p=mw))]
                 d = random_weekday(g, y, m)
                 ctype = "SDSA" if g.random() < 0.2 else "OHSA"
-                reps = 1 if code == "RCT4" else int(g.integers(RCT5_CANALS[0], RCT5_CANALS[1] + 1))
+                reps = 1 if code == "SPU-DEN-050" else int(g.integers(SPU_DEN_051_CANALS[0], SPU_DEN_051_CANALS[1] + 1))
                 for _ in range(reps):
                     add(district, eqi, nhi, d, code, claim_type=ctype)
 
@@ -144,7 +144,7 @@ def build() -> pd.DataFrame:
         for _ in range(int(g.poisson(0.17))):
             y, m = months[int(g.choice(12, p=mw))]
             d = random_weekday(g, y, m)
-            add(district, eqi, nhi, d, "CON3", claim_type="SDSA")
+            add(district, eqi, nhi, d, "SPU-DEN-005", claim_type="SDSA")
             for code, prob in EMERGENCY_EXTRAS.items():
                 if g.random() < prob:
                     add(district, eqi, nhi, d, code, claim_type="SDSA")

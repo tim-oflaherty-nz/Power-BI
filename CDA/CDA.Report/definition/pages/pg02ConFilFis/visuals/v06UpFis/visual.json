@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FIS1 Uplift"
+                      "Entity": "SPU-DEN-034 Uplift"
                     }
                   },
-                  "Property": "FIS1 volume uplift"
+                  "Property": "SPU-DEN-034 volume uplift"
                 }
               },
-              "queryRef": "FIS1 Uplift.FIS1 volume uplift",
-              "nativeQueryRef": "FIS1 volume uplift",
+              "queryRef": "SPU-DEN-034 Uplift.SPU-DEN-034 volume uplift",
+              "nativeQueryRef": "SPU-DEN-034 volume uplift",
               "active": true
             }
           ]
@@ -103,7 +103,7 @@
                 "From": [
                   {
                     "Name": "f",
-                    "Entity": "FIS1 Uplift",
+                    "Entity": "SPU-DEN-034 Uplift",
                     "Type": 0
                   }
                 ],
@@ -119,7 +119,7 @@
                                   "Source": "f"
                                 }
                               },
-                              "Property": "FIS1 volume uplift"
+                              "Property": "SPU-DEN-034 volume uplift"
                             }
                           }
                         ],
@@ -156,7 +156,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'FIS1 volume uplift'"
+                  "Value": "'SPU-DEN-034 volume uplift'"
                 }
               }
             },

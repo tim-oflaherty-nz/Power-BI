@@ -1,4 +1,4 @@
 -- Format: $#,##0
 RCT Current Cost =
-[RCT4 Volume] * LOOKUPVALUE ( PUC[Schedule Price], PUC[PUC], "RCT4" )
-    + [RCT5 Volume] * LOOKUPVALUE ( PUC[Schedule Price], PUC[PUC], "RCT5" )
+[SPU-DEN-050 Volume] * LOOKUPVALUE ( PUC[Schedule Price], PUC[PUC], "SPU-DEN-050" )
+    + [SPU-DEN-051 Volume] * LOOKUPVALUE ( PUC[Schedule Price], PUC[PUC], "SPU-DEN-051" )

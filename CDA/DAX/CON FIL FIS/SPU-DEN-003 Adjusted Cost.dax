@@ -1,0 +1,21 @@
+-- Cost neutral lowers each band's SPU-DEN-003 price by the national separate payments divided by national SPU-DEN-003 volume.
+-- Format: $#,##0
+SPU-DEN-003 Adjusted Cost =
+VAR Neutral = SELECTEDVALUE ( 'Cost Neutral'[Cost neutral], "No" ) = "Yes"
+RETURN
+    SUMX (
+        'EQI Band',
+        VAR Volume = [SPU-DEN-003 Volume]
+        VAR Price = 'EQI Band'[SPU-DEN-003 Price]
+        VAR Offset =
+            IF (
+                Neutral,
+                CALCULATE (
+                    DIVIDE ( [SPU-DEN-028 Separate Cost] + [SPU-DEN-034 Separate Cost], [SPU-DEN-003 Volume] ),
+                    REMOVEFILTERS ( CDAData[District], CDAData[Region] )
+                ),
+                0
+            )
+        RETURN
+            Volume * ( Price - Offset )
+    )

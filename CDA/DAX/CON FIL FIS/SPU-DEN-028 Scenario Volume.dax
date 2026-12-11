@@ -1,0 +1,3 @@
+-- Format: #,##0
+SPU-DEN-028 Scenario Volume =
+[SPU-DEN-028 Zero Dollar Volume] * ( 1 + SELECTEDVALUE ( 'SPU-DEN-028 Uplift'[SPU-DEN-028 volume uplift], 0 ) )

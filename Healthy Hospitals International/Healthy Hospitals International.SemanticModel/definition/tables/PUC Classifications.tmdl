@@ -21,7 +21,7 @@ table 'PUC Classifications'
 		mode: import
 		source =
 				let
-				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WcnUxMDIwMFTSUQooysxNLKpUitWBizpiChtjVWyMXbEJVsUm2BWbYlVsil2xGVbFZtgVW2BVbIlVFAiMQEYEpybn56XAJJz93QOAEgYYEr7BQFFDS1TxWAA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [PUC = _t, #"PUC Category" = _t]),
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCg4I1XX1ddE1MDBU0lEKKMrMTSyqVIrVQZYxwiljjFPGBKeMKU4ZM5wy5jhlLHDKWOKSMTTAKYMzDAxxhoEhKAyCU5Pz81KQ5Zz9faFhiinn6+qCKRcLAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [PUC = _t, #"PUC Category" = _t]),
 				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"PUC", type text}, {"PUC Category", type text}})
 				in
 				    #"Changed Type"

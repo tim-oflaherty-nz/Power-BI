@@ -28,9 +28,9 @@ FACILITIES = {  # must match the Facility Sorter table in the model
     "Kappa Facility": 1.3, "Lambda Facility": 0.9, "Epsilon Facility": 0.7,
     "Nu Facility": 1.0, "Zeta Facility": 0.6, "Mu Facility": 0.4,
 }
-PRIMARY_PUC = ["ED02001", "ED02001A", "ED03001", "ED03001A", "ED04001", "ED04001A",
-               "ED05001", "ED05001A", "ED06001", "ED06001A", "ED08001", "ED09001"]
-SECONDARY_PUC = ["ED00002A", "COGP0020", "MS02019"]
+PRIMARY_PUC = ["SPU-EMD-001", "SPU-EMD-002", "SPU-EMD-003", "SPU-EMD-004", "SPU-EMD-005", "SPU-EMD-006",
+               "SPU-EMD-007", "SPU-EMD-008", "SPU-EMD-009", "SPU-EMD-010", "SPU-EMD-011", "SPU-EMD-012"]
+SECONDARY_PUC = ["SPU-EMD-013", "SPU-COM-001", "SPU-MED-001"]
 
 # Triage level share and target time to triage in minutes (0 = did not wait)
 TRIAGE = {0: 0.03, 1: 0.01, 2: 0.10, 3: 0.36, 4: 0.38, 5: 0.12}

@@ -2,5 +2,5 @@
 HC4 Cost at Schedule =
 CALCULATE (
     SUMX ( VALUES ( PUC[PUC] ), [HC Volume] * CALCULATE ( MAX ( PUC[Schedule Price] ) ) ),
-    KEEPFILTERS ( PUC[PUC] IN { "CON5", "FIL1", "FIS1", "RAD1" } )
+    KEEPFILTERS ( PUC[PUC] IN { "SPU-DEN-007", "SPU-DEN-028", "SPU-DEN-034", "SPU-DEN-043" } )
 )

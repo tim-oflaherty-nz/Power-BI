@@ -1,3 +1,0 @@
--- Format: #,##0
-FIS1 Zero Dollar Volume =
-CALCULATE ( [Total Volume], KEEPFILTERS ( PUC[PUC] = "FIS1" ), KEEPFILTERS ( CDAData[GST Exc.] = 0 ) )

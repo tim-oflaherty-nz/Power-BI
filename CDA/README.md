@@ -9,9 +9,9 @@ All data in this repository is synthetic. Districts, patients and claims are inv
 | Page | What it shows |
 |---|---|
 | At A Glance | Headline volumes and costs, and the result of each scenario, on one page |
-| CON1 FIL1 FIS1 | Annual consultations, fillings and fissure sealants by district and band |
+| SPU-DEN-003 SPU-DEN-028 SPU-DEN-034 | Annual consultations, fillings and fissure sealants by district and band |
 | High Caries | Claims for patients with high caries risk |
-| RCT4 RCT5 | Pulpotomies and molar root canals by district and region |
+| SPU-DEN-050 SPU-DEN-051 | Pulpotomies and molar root canals by district and region |
 | Volumes and Cost | Volume, recorded cost and schedule cost for every purchase unit code |
 | Regional | Volume, cost and patients by region and funding district |
 | Model - CON FIL FIS | Scenario: pay fillings and sealants separately in chosen bands, with or without lowering the consultation fee to stay cost neutral |
@@ -25,9 +25,9 @@ One fact table of claim lines, a date table, a purchase unit code table holding 
 
 Things worth a look:
 
-- **Scenario inputs as slicers.** Price uplifts, volume uplifts, the RCT4 target and the high caries increase are `GENERATESERIES` tables. The yes or no switches (cost neutral, pay FIL1 or FIS1 in each band) are small `DATATABLE`s. Measures read them with `SELECTEDVALUE` and a default, so each page works with nothing selected.
+- **Scenario inputs as slicers.** Price uplifts, volume uplifts, the SPU-DEN-050 target and the high caries increase are `GENERATESERIES` tables. The yes or no switches (cost neutral, pay SPU-DEN-028 or SPU-DEN-034 in each band) are small `DATATABLE`s. Measures read them with `SELECTEDVALUE` and a default, so each page works with nothing selected.
 - **Cost neutral recalculation.** When fillings and sealants are paid separately, the consultation price for each band can be lowered so the total stays the same.
-- **Scenario arithmetic at district level.** The RCT4 target is shared across districts in proportion to current volume. Districts are not rounded, so they always add back to the target.
+- **Scenario arithmetic at district level.** The SPU-DEN-050 target is shared across districts in proportion to current volume. Districts are not rounded, so they always add back to the target.
 - **Prices held as data, not typed into measures.** Schedule prices live in the PUC and EQI Band tables.
 
 Every measure is also saved as a `.dax` file under [DAX](DAX), grouped by page.
@@ -43,7 +43,7 @@ Before rebuilding, I checked the Excel dashboard against its source data. These 
 - **Typed text and thresholds went stale.** Patient counts, totals and comparison lines were typed in and no longer matched the data. Here every figure is a measure, and comparison lines are national averages calculated from the data.
 - **Volume called patients.** RCT and high caries tables labelled volume as patients. Here patients are a distinct count of patients, and volume is labelled as volume.
 - **Regional averages added together.** Region totals summed district averages. Here averages are recalculated at each level.
-- **Rounding drift.** District RCT4 volumes were rounded, so at some targets they did not add to the target. Here they always do.
+- **Rounding drift.** District SPU-DEN-050 volumes were rounded, so at some targets they did not add to the target. Here they always do.
 - **Scenario labels swapped.** The notes described scenarios 2 and 3 the other way round to the formulas. The labels here match what each scenario does.
 
 One behaviour is kept as the workbook's formulas had it, although its notes said otherwise: a volume uplift only costs money in bands where fillings or sealants are paid separately, and the cost neutral switch absorbs that cost too.

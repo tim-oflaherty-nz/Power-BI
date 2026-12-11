@@ -1,3 +1,0 @@
--- Format: $#,##0.00
-RCT4 New Price =
-ROUND ( LOOKUPVALUE ( PUC[Schedule Price], PUC[PUC], "RCT4" ) * ( 1 + SELECTEDVALUE ( 'RCT4 Price Uplift'[RCT4 price uplift], 29 ) / 100 ), 2 )

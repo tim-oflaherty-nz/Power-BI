@@ -1,0 +1,14 @@
+table 'SPU-DEN-050 Target'
+	lineageTag: 26ef66e4-245b-4d6e-abf7-aa9d43d95c7f
+
+	column 'SPU-DEN-050 volume target'
+		formatString: #,0
+		lineageTag: f0a03ab7-ff98-4922-8c6e-e3155a4cebe2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SPU-DEN-050 volume target]
+
+	partition 'SPU-DEN-050 Target' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 800, 2000, 50 ), "SPU-DEN-050 volume target", [Value] )
+

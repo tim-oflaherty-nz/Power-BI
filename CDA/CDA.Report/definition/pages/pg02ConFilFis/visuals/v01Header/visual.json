@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "CON1, FIL1 and FIS1 scenario",
+                    "value": "SPU-DEN-003, SPU-DEN-028 and SPU-DEN-034 scenario",
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontSize": "18pt",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Modelling, not part of the Summary Data. Fillings (FIL1) and fissure sealants (FIS1) are covered by the CON1 fee. Tick the bands that pay them separately. 2024/25 prices, excluding GST.",
+                    "value": "Modelling, not part of the Summary Data. Fillings (SPU-DEN-028) and fissure sealants (SPU-DEN-034) are covered by the SPU-DEN-003 fee. Tick the bands that pay them separately. 2024/25 prices, excluding GST.",
                     "textStyle": {
                       "fontFamily": "Calibri",
                       "fontSize": "10pt",

@@ -15,5 +15,5 @@ table 'RCT Scenario'
 
 	partition 'RCT Scenario' = calculated
 		mode: import
-		source = DATATABLE ( "RCT scenario", STRING, "Scenario No", INTEGER, { { "1 Volumes unchanged", 1 }, { "2 RCT4 to target", 2 }, { "3 RCT4 up, RCT5 down", 3 } } )
+		source = DATATABLE ( "RCT scenario", STRING, "Scenario No", INTEGER, { { "1 Volumes unchanged", 1 }, { "2 SPU-DEN-050 to target", 2 }, { "3 SPU-DEN-050 up, SPU-DEN-051 down", 3 } } )
 
