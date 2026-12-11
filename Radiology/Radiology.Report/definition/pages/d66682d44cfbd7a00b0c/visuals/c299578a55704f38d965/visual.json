@@ -42,11 +42,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Total Patient Count"
+                  "Property": "Procedures with NHI"
                 }
               },
-              "queryRef": "_Measures.Total Patient Count",
-              "nativeQueryRef": "Total Patient Count"
+              "queryRef": "_Measures.Procedures with NHI",
+              "nativeQueryRef": "Procedures with NHI"
             }
           ]
         }
@@ -131,7 +131,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Total Patient Count by Financial Year'"
+                  "Value": "'Procedures with NHI by Financial Year'"
                 }
               }
             }

@@ -12,7 +12,7 @@ annotation PBI_QueryOrder = ["DataFolder","EDInformation","PUC Classifications",
 
 annotation __TEdtr = 1
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
 
 ref table EDInformation
 ref table ShiftSelector

@@ -51,7 +51,7 @@
                       "Entity": "Measures Used"
                     }
                   },
-                  "Property": "Followup Appointment"
+                  "Property": "Follow-up Appointment"
                 }
               },
               "queryRef": "Measures Used.Followup Appointment",

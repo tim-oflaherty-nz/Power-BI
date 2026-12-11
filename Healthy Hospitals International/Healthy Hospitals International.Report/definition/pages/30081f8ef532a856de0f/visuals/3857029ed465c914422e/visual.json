@@ -10,9 +10,28 @@
     "tabOrder": 11000
   },
   "visual": {
-    "visualType": "pieChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "EDInformation"
+                    }
+                  },
+                  "Property": "Event End Type"
+                }
+              },
+              "queryRef": "EDInformation.Event End Type",
+              "nativeQueryRef": "Event End Type",
+              "active": true
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
@@ -23,123 +42,11 @@
                       "Entity": "Measures Used"
                     }
                   },
-                  "Property": "Change of Funder End Event"
+                  "Property": "Selected Measure Count"
                 }
               },
-              "queryRef": "Measures Used.Change of Funder End Event",
-              "nativeQueryRef": "Change of Funder End Event"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Died while still in ED acute facility"
-                }
-              },
-              "queryRef": "Measures Used.Died while still in ED acute facility",
-              "nativeQueryRef": "Died while still in ED acute facility"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Discharge to another acute healthcare facility"
-                }
-              },
-              "queryRef": "Measures Used.Discharge to another acute healthcare facility",
-              "nativeQueryRef": "Discharge to another acute healthcare facility"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Discharge to another healthcare facility"
-                }
-              },
-              "queryRef": "Measures Used.Discharge to another healthcare facility",
-              "nativeQueryRef": "Discharge to another healthcare facility"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Discharge to other service within same facility"
-                }
-              },
-              "queryRef": "Measures Used.Discharge to other service within same facility",
-              "nativeQueryRef": "Discharge to other service within same facility"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Observation Unit"
-                }
-              },
-              "queryRef": "Measures Used.Observation Unit",
-              "nativeQueryRef": "Observation Unit"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Routine discharge from an Emergency department acute facility"
-                }
-              },
-              "queryRef": "Measures Used.Routine discharge from an Emergency department acute facility",
-              "nativeQueryRef": "Routine discharge from an Emergency department acute facility"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Self discharge from ED with indemnity signed"
-                }
-              },
-              "queryRef": "Measures Used.Self discharge from ED with indemnity signed",
-              "nativeQueryRef": "Self discharge from ED with indemnity signed"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Self discharge from ED without indemnity signed"
-                }
-              },
-              "queryRef": "Measures Used.Self discharge from ED without indemnity signed",
-              "nativeQueryRef": "Self discharge from ED without indemnity signed"
+              "queryRef": "Measures Used.Selected Measure Count",
+              "nativeQueryRef": "Selected Measure Count"
             }
           ]
         }
@@ -154,7 +61,7 @@
                     "Entity": "Measures Used"
                   }
                 },
-                "Property": "Change of Funder End Event"
+                "Property": "Selected Measure Count"
               }
             },
             "direction": "Descending"
@@ -186,6 +93,53 @@
                   "Value": "1D"
                 }
               }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "50L"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -197,8 +151,33 @@
           "properties": {
             "text": {
               "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "End Event Chart Title"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
                 "Literal": {
-                  "Value": "'End Events'"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Volume excludes follow-ups; Event Counts includes them'"
                 }
               }
             }

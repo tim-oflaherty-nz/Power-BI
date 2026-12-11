@@ -35,6 +35,7 @@ table 'Date Table'
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Month Name]
+		sortByColumn: 'Month Number'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -43,6 +44,7 @@ table 'Date Table'
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Month-Year]
+		sortByColumn: 'Month-Year Sort'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -72,16 +74,30 @@ table 'Date Table'
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Month-Year Sort'
+		isHidden
+		formatString: 0
+		lineageTag: 212cc03d-f6eb-4de8-bcb2-79dac2906ed9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month-Year Sort]
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'Date Table' = calculated
 		mode: import
 		source =
 				
 				ADDCOLUMNS (
-				    CALENDAR ( DATE (2022, 11, 1), DATE (2024, 06, 30) ),
+				    CALENDAR (
+				        MIN ( MIN ( 'Call Log'[Date] ), MIN ( 'Feedback Log'[Date] ) ),
+				        MAX ( MAX ( 'Call Log'[Date] ), MAX ( 'Feedback Log'[Date] ) )
+				    ),
 				    "Year", YEAR ( [Date] ),
 				    "Month Number", MONTH ( [Date] ),
 				    "Month Name", FORMAT ( [Date], "MMM" ),
 				    "Month-Year", FORMAT ( [Date], "MMM-YYYY" ),
+				    "Month-Year Sort", YEAR ( [Date] ) * 100 + MONTH ( [Date] ),
 				    "Quarter", "Q" & FORMAT ( [Date], "Q" ),
 				    "Day", DAY ( [Date] ),
 				    "Day of Week", WEEKDAY ( [Date], 2 )

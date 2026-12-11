@@ -37,11 +37,11 @@
                       "Entity": "Measures Used"
                     }
                   },
-                  "Property": "Followup Appointment"
+                  "Property": "Follow-up Appointment"
                 }
               },
               "queryRef": "Measures Used.Followup Appointment",
-              "nativeQueryRef": "Followup Appointment"
+              "nativeQueryRef": "Follow-up Appointment"
             }
           ]
         }
@@ -78,6 +78,19 @@
             }
           }
         }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'BottomCenter'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -87,7 +100,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'First or Followup Appointment'"
+                  "Value": "'First or Follow-up Appointment'"
                 }
               }
             }

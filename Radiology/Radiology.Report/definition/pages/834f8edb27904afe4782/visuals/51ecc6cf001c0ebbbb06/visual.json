@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Total Patient Count"
+                  "Property": "Procedures with NHI"
                 }
               },
-              "queryRef": "_Measures.Total Patient Count",
-              "nativeQueryRef": "Total Patient Count"
+              "queryRef": "_Measures.Procedures with NHI",
+              "nativeQueryRef": "Procedures with NHI"
             }
           ]
         }
@@ -42,7 +42,7 @@
                     "Entity": "_Measures"
                   }
                 },
-                "Property": "Total Patient Count"
+                "Property": "Procedures with NHI"
               }
             },
             "direction": "Descending"
@@ -101,7 +101,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Total Patient Count"
+            "metadata": "_Measures.Procedures with NHI"
           }
         }
       ]
@@ -120,7 +120,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Patient Count (Total)'"
+                  "Value": "'Procedures with NHI'"
                 }
               }
             },

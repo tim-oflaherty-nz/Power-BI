@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Call Log"
+                      "Entity": "Facility"
                     }
                   },
                   "Property": "Facility Name"
                 }
               },
-              "queryRef": "CallLog.Facility Code",
+              "queryRef": "Facility.Facility Name",
               "nativeQueryRef": "Facility Name",
               "active": true
             }
@@ -73,7 +73,7 @@
                 "From": [
                   {
                     "Name": "c",
-                    "Entity": "Call Log",
+                    "Entity": "Facility",
                     "Type": 0
                   }
                 ],

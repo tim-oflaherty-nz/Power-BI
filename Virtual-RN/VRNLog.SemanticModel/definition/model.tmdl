@@ -21,6 +21,7 @@ ref table 'Call Log'
 ref table 'Feedback Log'
 ref table '_Measures Table'
 ref table 'Date Table'
+ref table Facility
 
 ref cultureInfo en-NZ
 

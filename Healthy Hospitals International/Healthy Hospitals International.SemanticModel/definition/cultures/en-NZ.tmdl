@@ -4327,7 +4327,7 @@ cultureInfo en-NZ
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Measures Used",
-			          "ConceptualProperty": "Followup Appointment"
+			          "ConceptualProperty": "Follow-up Appointment"
 			        }
 			      },
 			      "State": "Generated",
@@ -4769,7 +4769,7 @@ cultureInfo en-NZ
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Measures Used",
-			          "ConceptualProperty": "Followup Appointment Percentage"
+			          "ConceptualProperty": "Follow-up Appointment Percentage"
 			        }
 			      },
 			      "State": "Generated",

@@ -453,7 +453,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Total Patient Count"
+                      "Property": "Procedures with NHI"
                     }
                   },
                   "howCreated": 0
@@ -473,7 +473,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Total Patient Count"
+                      "Property": "Procedures with NHI"
                     }
                   }
                 }

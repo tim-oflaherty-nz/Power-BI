@@ -56,6 +56,19 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1086.3830500146937,
+            "y": 64.992555389798781
+          },
+          "nodeIndex": "Facility",
+          "nodeLineageTag": "56ff2022-5342-4aa1-b6c7-cc0a229e525d",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

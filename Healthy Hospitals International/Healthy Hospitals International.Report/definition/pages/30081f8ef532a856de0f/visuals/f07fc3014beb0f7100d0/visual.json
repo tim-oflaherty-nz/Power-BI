@@ -23,11 +23,11 @@
                       "Entity": "Measures Used"
                     }
                   },
-                  "Property": "Attended"
+                  "Property": "Attended Percentage"
                 }
               },
-              "queryRef": "Measures Used.Attended",
-              "nativeQueryRef": "Attended"
+              "queryRef": "Measures Used.Attended Percentage",
+              "nativeQueryRef": "Attended Percentage"
             },
             {
               "field": {
@@ -37,11 +37,11 @@
                       "Entity": "Measures Used"
                     }
                   },
-                  "Property": "Did Not Wait"
+                  "Property": "Did Not Attend Percentage"
                 }
               },
-              "queryRef": "Measures Used.Did Not Wait",
-              "nativeQueryRef": "Did Not Wait"
+              "queryRef": "Measures Used.Did Not Attend Percentage",
+              "nativeQueryRef": "Did Not Attend Percentage"
             }
           ]
         }
@@ -56,7 +56,7 @@
                     "Entity": "Measures Used"
                   }
                 },
-                "Property": "Attended"
+                "Property": "Attended Percentage"
               }
             },
             "direction": "Descending"

@@ -2,17 +2,36 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "2418b7ee5a7462a499ef",
   "position": {
-    "x": 430.51546391752572,
-    "y": 412.701030927835,
+    "x": 502.46305418719214,
+    "y": 412.61083743842363,
     "z": 10000,
-    "height": 307.79381443298968,
-    "width": 424.57731958762884,
+    "height": 307.38916256157637,
+    "width": 776.74876847290636,
     "tabOrder": 10000
   },
   "visual": {
-    "visualType": "pieChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "EDInformation"
+                    }
+                  },
+                  "Property": "Event End Type"
+                }
+              },
+              "queryRef": "EDInformation.Event End Type",
+              "nativeQueryRef": "Event End Type",
+              "active": true
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
@@ -23,263 +42,11 @@
                       "Entity": "Measures Used"
                     }
                   },
-                  "Property": "Change of Funder End Event"
+                  "Property": "Selected Measure Count"
                 }
               },
-              "queryRef": "Measures Used.Change of Funder End Event",
-              "nativeQueryRef": "Change of Funder End Event"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Admit Disposition"
-                }
-              },
-              "queryRef": "Measures Used.Admit Disposition",
-              "nativeQueryRef": "Admit Disposition"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Did Not Admit Disposition"
-                }
-              },
-              "queryRef": "Measures Used.Did Not Admit Disposition",
-              "nativeQueryRef": "Did Not Admit Disposition"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Did Not Wait Disposition"
-                }
-              },
-              "queryRef": "Measures Used.Did Not Wait Disposition",
-              "nativeQueryRef": "Did Not Wait Disposition"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Died Disposition"
-                }
-              },
-              "queryRef": "Measures Used.Died Disposition",
-              "nativeQueryRef": "Died Disposition"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Discharge Disposition"
-                }
-              },
-              "queryRef": "Measures Used.Discharge Disposition",
-              "nativeQueryRef": "Discharge Disposition"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Not Applicable Disposition"
-                }
-              },
-              "queryRef": "Measures Used.Not Applicable Disposition",
-              "nativeQueryRef": "Not Applicable Disposition"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Self-Discharge with Indemnity Disposition"
-                }
-              },
-              "queryRef": "Measures Used.Self-Discharge with Indemnity Disposition",
-              "nativeQueryRef": "Self-Discharge with Indemnity Disposition"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Self-Discharge without Indemnity Disposition"
-                }
-              },
-              "queryRef": "Measures Used.Self-Discharge without Indemnity Disposition",
-              "nativeQueryRef": "Self-Discharge without Indemnity Disposition"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Total Dispositions"
-                }
-              },
-              "queryRef": "Measures Used.Total Dispositions",
-              "nativeQueryRef": "Total Dispositions"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Transfer Disposition"
-                }
-              },
-              "queryRef": "Measures Used.Transfer Disposition",
-              "nativeQueryRef": "Transfer Disposition"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Died while still in ED acute facility"
-                }
-              },
-              "queryRef": "Measures Used.Died while still in ED acute facility",
-              "nativeQueryRef": "Died while still in ED acute facility"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Discharge to another acute healthcare facility"
-                }
-              },
-              "queryRef": "Measures Used.Discharge to another acute healthcare facility",
-              "nativeQueryRef": "Discharge to another acute healthcare facility"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Discharge to another healthcare facility"
-                }
-              },
-              "queryRef": "Measures Used.Discharge to another healthcare facility",
-              "nativeQueryRef": "Discharge to another healthcare facility"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Discharge to other service within same facility"
-                }
-              },
-              "queryRef": "Measures Used.Discharge to other service within same facility",
-              "nativeQueryRef": "Discharge to other service within same facility"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Observation Unit"
-                }
-              },
-              "queryRef": "Measures Used.Observation Unit",
-              "nativeQueryRef": "Observation Unit"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Routine discharge from an Emergency department acute facility"
-                }
-              },
-              "queryRef": "Measures Used.Routine discharge from an Emergency department acute facility",
-              "nativeQueryRef": "Routine discharge from an Emergency department acute facility"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Self discharge from ED with indemnity signed"
-                }
-              },
-              "queryRef": "Measures Used.Self discharge from ED with indemnity signed",
-              "nativeQueryRef": "Self discharge from ED with indemnity signed"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Self discharge from ED without indemnity signed"
-                }
-              },
-              "queryRef": "Measures Used.Self discharge from ED without indemnity signed",
-              "nativeQueryRef": "Self discharge from ED without indemnity signed"
+              "queryRef": "Measures Used.Selected Measure Count",
+              "nativeQueryRef": "Selected Measure Count"
             }
           ]
         }
@@ -294,7 +61,7 @@
                     "Entity": "Measures Used"
                   }
                 },
-                "Property": "Change of Funder End Event"
+                "Property": "Selected Measure Count"
               }
             },
             "direction": "Descending"
@@ -326,6 +93,53 @@
                   "Value": "1D"
                 }
               }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "50L"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -337,8 +151,13 @@
           "properties": {
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Dispositions'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "End Event Chart Title"
                 }
               }
             }

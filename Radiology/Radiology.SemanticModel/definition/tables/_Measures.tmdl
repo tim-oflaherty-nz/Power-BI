@@ -20,7 +20,7 @@ table _Measures
 		displayFolder: Volumes
 		lineageTag: aff5c42b-2d13-4967-847e-32e7f093bccc
 
-	measure 'Distinct Patient Count' = DISTINCTCOUNT ( Fact_Procedures[NHI] )
+	measure 'Distinct Patient Count' = DISTINCTCOUNTNOBLANK ( Fact_Procedures[NHI] )
 		formatString: #,##0
 		displayFolder: Volumes
 		lineageTag: 5b189da9-0458-4d86-942b-1802dd9e3f4e
@@ -31,6 +31,7 @@ table _Measures
 			        Fact_Procedures,
 			        NOT ISBLANK ( Fact_Procedures[Referred On] )
 			            && NOT ISBLANK ( Fact_Procedures[Reported On] )
+			            && Fact_Procedures[Reported On] >= Fact_Procedures[Referred On]
 			    ),
 			    DATEDIFF (
 			        Fact_Procedures[Referred On],
@@ -186,6 +187,7 @@ table _Measures
 			        Fact_Procedures,
 			        NOT ISBLANK ( Fact_Procedures[Referred On] )
 			            && NOT ISBLANK ( Fact_Procedures[Procedure Date] )
+			            && Fact_Procedures[Procedure Date] >= Fact_Procedures[Referred On]
 			    ),
 			    DATEDIFF (
 			        Fact_Procedures[Referred On],
@@ -203,6 +205,7 @@ table _Measures
 			        Fact_Procedures,
 			        NOT ISBLANK ( Fact_Procedures[Procedure Date] )
 			            && NOT ISBLANK ( Fact_Procedures[Reported On] )
+			            && Fact_Procedures[Reported On] >= Fact_Procedures[Procedure Date]
 			    ),
 			    DATEDIFF (
 			        Fact_Procedures[Procedure Date],
@@ -228,7 +231,8 @@ table _Measures
 		displayFolder: Expenditure
 		lineageTag: 90d50043-62a4-4d00-b874-742bd72362d2
 
-	measure 'Invoiced Total' = SUM ( Fact_Invoices[Invoice GST Excl Total] )
+	/// Blank when a procedure or body site is selected: invoices are not itemised by procedure.
+	measure 'Invoiced Total' = IF ( NOT ISFILTERED ( Dim_Pricing ), SUM ( Fact_Invoices[Invoice GST Excl Total] ) )
 		formatString: $#,##0
 		displayFolder: Expenditure
 		lineageTag: 02ed854f-5bec-477c-aec5-8dba9c218113
@@ -251,12 +255,13 @@ table _Measures
 		displayFolder: Expenditure\Time Intelligence
 		lineageTag: a2e28acb-9357-4333-a4c8-3f98fc8764ca
 
-	measure 'Monthly Budget Amount' = SUM ( Fact_Budget[Monthly Budget] )
+	/// Blank when a procedure or body site is selected: budgets are set per contract, not per procedure.
+	measure 'Monthly Budget Amount' = IF ( NOT ISFILTERED ( Dim_Pricing ), SUM ( Fact_Budget[Monthly Budget] ) )
 		formatString: $#,##0
 		displayFolder: Budget
 		lineageTag: 52351e2d-84c1-45ba-b7b1-acf4cfe06864
 
-	measure 'Budget vs Actual' = [Monthly Budget Amount] - [Actual Expenditure]
+	measure 'Budget vs Actual' = IF ( NOT ISFILTERED ( Dim_Pricing ), [Monthly Budget Amount] - [Actual Expenditure] )
 		formatString: $#,##0
 		displayFolder: Budget
 		lineageTag: 2c5ccf2e-1e12-4122-bfbf-0e0aaa3228af
@@ -279,7 +284,7 @@ table _Measures
 		displayFolder: Budget
 		lineageTag: 77314e12-7166-4c76-ade8-9dbe09e15170
 
-	measure 'Total Patient Count' = COUNT ( Fact_Procedures[NHI] )
+	measure 'Procedures with NHI' = COUNT ( Fact_Procedures[NHI] )
 		formatString: #,0
 		displayFolder: Volumes
 		lineageTag: 7436b8df-f2ec-48f7-a8e1-ae2e7db9ab52

@@ -6,3 +6,11 @@ relationship 0d22e890-9bbf-6d80-c9c1-2acab0e6b0ac
 	fromColumn: 'Feedback Log'.Date
 	toColumn: 'Date Table'.Date
 
+relationship e87f1b4f-1c55-4b48-b788-486227273f4c
+	fromColumn: 'Call Log'.'Facility Name'
+	toColumn: Facility.'Facility Name'
+
+relationship 0298a0e6-7f5f-4fe0-bf2f-3e7b6e78f549
+	fromColumn: 'Feedback Log'.'Facility Code'
+	toColumn: Facility.'Facility Name'
+

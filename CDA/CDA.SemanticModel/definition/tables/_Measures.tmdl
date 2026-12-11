@@ -181,7 +181,7 @@ table _Measures
 		displayFolder: High Caries
 		lineageTag: a6987970-1d8e-4ab3-8551-bd6fc6f804d1
 
-	measure 'HC4 Adjusted Cost' = [HC4 Adjusted Patients] * [HC4 Average per Patient]
+	measure 'HC4 Adjusted Cost' = DIVIDE ( [HC4 Cost at Schedule] * [HC4 Adjusted Patients], [HC4 Patients] )
 		formatString: \$#,##0
 		displayFolder: High Caries
 		lineageTag: 79e25898-a4a9-48b0-bb78-36769bc05f33

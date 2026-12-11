@@ -10,9 +10,28 @@
     "tabOrder": 10000
   },
   "visual": {
-    "visualType": "pieChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "EDInformation"
+                    }
+                  },
+                  "Property": "Clinical Disposition"
+                }
+              },
+              "queryRef": "EDInformation.Clinical Disposition",
+              "nativeQueryRef": "Clinical Disposition",
+              "active": true
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
@@ -23,123 +42,11 @@
                       "Entity": "Measures Used"
                     }
                   },
-                  "Property": "Admit Disposition"
+                  "Property": "Selected Measure Count"
                 }
               },
-              "queryRef": "Measures Used.Admit Disposition",
-              "nativeQueryRef": "Admit Disposition"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Did Not Admit Disposition"
-                }
-              },
-              "queryRef": "Measures Used.Did Not Admit Disposition",
-              "nativeQueryRef": "Did Not Admit Disposition"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Did Not Wait Disposition"
-                }
-              },
-              "queryRef": "Measures Used.Did Not Wait Disposition",
-              "nativeQueryRef": "Did Not Wait Disposition"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Died Disposition"
-                }
-              },
-              "queryRef": "Measures Used.Died Disposition",
-              "nativeQueryRef": "Died Disposition"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Discharge Disposition"
-                }
-              },
-              "queryRef": "Measures Used.Discharge Disposition",
-              "nativeQueryRef": "Discharge Disposition"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Not Applicable Disposition"
-                }
-              },
-              "queryRef": "Measures Used.Not Applicable Disposition",
-              "nativeQueryRef": "Not Applicable Disposition"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Self-Discharge with Indemnity Disposition"
-                }
-              },
-              "queryRef": "Measures Used.Self-Discharge with Indemnity Disposition",
-              "nativeQueryRef": "Self-Discharge with Indemnity Disposition"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Self-Discharge without Indemnity Disposition"
-                }
-              },
-              "queryRef": "Measures Used.Self-Discharge without Indemnity Disposition",
-              "nativeQueryRef": "Self-Discharge without Indemnity Disposition"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
-                  "Property": "Transfer Disposition"
-                }
-              },
-              "queryRef": "Measures Used.Transfer Disposition",
-              "nativeQueryRef": "Transfer Disposition"
+              "queryRef": "Measures Used.Selected Measure Count",
+              "nativeQueryRef": "Selected Measure Count"
             }
           ]
         }
@@ -154,7 +61,7 @@
                     "Entity": "Measures Used"
                   }
                 },
-                "Property": "Admit Disposition"
+                "Property": "Selected Measure Count"
               }
             },
             "direction": "Descending"
@@ -186,6 +93,53 @@
                   "Value": "1D"
                 }
               }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "50L"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -197,8 +151,33 @@
           "properties": {
             "text": {
               "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Used"
+                    }
+                  },
+                  "Property": "Disposition Chart Title"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
                 "Literal": {
-                  "Value": "'Dispositions'"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Volume excludes follow-ups; Event Counts includes them'"
                 }
               }
             }
@@ -207,5 +186,37 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c57d137315996f873400",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "EDInformation"
+              }
+            },
+            "Property": "Clinical Disposition"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "3c56ccab8874900c8147",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures Used"
+              }
+            },
+            "Property": "Selected Measure Count"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

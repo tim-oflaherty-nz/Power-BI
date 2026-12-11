@@ -1,0 +1,25 @@
+/// One row per facility, so a facility slicer filters both the call log and the shift feedback.
+table Facility
+	lineageTag: 56ff2022-5342-4aa1-b6c7-cc0a229e525d
+
+	column 'Facility Name'
+		isKey
+		lineageTag: 284b17cd-236f-464c-8bcf-bb7523fd62c5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Facility Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Facility = calculated
+		mode: import
+		source =
+				DISTINCT (
+				    UNION (
+				        SELECTCOLUMNS ( 'Call Log', "Facility Name", 'Call Log'[Facility Name] ),
+				        SELECTCOLUMNS ( 'Feedback Log', "Facility Name", 'Feedback Log'[Facility Code] )
+				    )
+				)
+
+	annotation PBI_Id = 0b2ccd2231614e77b1d98d3f725fb4f5
+

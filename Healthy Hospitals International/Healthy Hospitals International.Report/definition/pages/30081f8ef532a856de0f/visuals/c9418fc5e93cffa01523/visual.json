@@ -51,11 +51,11 @@
                       "Entity": "Measures Used"
                     }
                   },
-                  "Property": "Followup Appointment"
+                  "Property": "Follow-up Appointment"
                 }
               },
               "queryRef": "Measures Used.Followup Appointment",
-              "nativeQueryRef": "Followup Appointment"
+              "nativeQueryRef": "Follow-up Appointment"
             },
             {
               "field": {

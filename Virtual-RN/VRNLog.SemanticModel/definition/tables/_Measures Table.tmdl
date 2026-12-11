@@ -102,7 +102,7 @@ table '_Measures Table'
 			
 			CALCULATE (
 			    COUNTROWS ( 'Call Log' ),
-			    'Call Log'[Transferred to hospital] = "No"
+			    'Call Log'[Transferred to hospital] = "Yes"
 			)
 		formatString: 0
 		displayFolder: General Commentary

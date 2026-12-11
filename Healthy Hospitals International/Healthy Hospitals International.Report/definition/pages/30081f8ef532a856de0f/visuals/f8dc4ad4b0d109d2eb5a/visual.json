@@ -104,7 +104,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Count of occurences'"
+                  "Value": "'Count of occurrences'"
                 }
               }
             }

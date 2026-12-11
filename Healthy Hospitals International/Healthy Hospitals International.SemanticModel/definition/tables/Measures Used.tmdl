@@ -4,7 +4,7 @@ table 'Measures Used'
 	measure 'Total Record Count' =
 			
 			VAR SelectedTriageLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			RETURN
 			    CALCULATE (
 			        COUNTROWS ( EDInformation ),
@@ -30,11 +30,11 @@ table 'Measures Used'
 	measure 'Shift Filter' =
 			
 			VAR SelectedShift =
-			    SELECTEDVALUE ( ShiftSelector[ShiftSelected] )
+			    SELECTEDVALUE ( ShiftSelector[ShiftSelected], "All" )
 			VAR ShiftStart =
-			    SELECTEDVALUE ( StartTimeTable[StartTime_Converted] )
+			    SELECTEDVALUE ( StartTimeTable[StartTime_Converted], TIME ( 22, 0, 0 ) )
 			VAR ShiftEnd =
-			    SELECTEDVALUE ( EndTimeTable[EndTime_Converted] )
+			    SELECTEDVALUE ( EndTimeTable[EndTime_Converted], TIME ( 7, 0, 0 ) )
 			VAR EventTime =
 			    IF (
 			        HASONEVALUE ( EDInformation[Hour of Presentation] ),
@@ -62,65 +62,25 @@ table 'Measures Used'
 
 	measure 'Triage Event Counts' =
 			
-			VAR SelectedTriageLevel =
-			    SELECTEDVALUE ( EDInformation[Triage Level] )
+			VAR SelectedAcuityLevel =
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			RETURN
-			    SWITCH (
-			        TRUE (),
-			        SelectedTriageLevel = 0,
-			            SUMX (
-			                FILTER ( EDInformation, EDInformation[Triage Level] = 0 && [Shift Filter] = 1 ),
-			                EDInformation[Event Counts]
-			            ),
-			        SelectedTriageLevel = 1,
-			            SUMX (
-			                FILTER (
-			                    EDInformation,
-			                    EDInformation[Triage Level]
-			                        IN { 1, 2, 3, 4, 5 }
-			                            && [Shift Filter] = 1
-			                ),
-			                EDInformation[Event Counts]
-			            ),
-			        SelectedTriageLevel = 2,
-			            SUMX (
-			                FILTER (
-			                    EDInformation,
-			                    EDInformation[Triage Level]
-			                        IN { 2, 3, 4, 5 }
-			                            && [Shift Filter] = 1
-			                ),
-			                EDInformation[Event Counts]
-			            ),
-			        SelectedTriageLevel = 3,
-			            SUMX (
-			                FILTER (
-			                    EDInformation,
-			                    EDInformation[Triage Level]
-			                        IN { 3, 4, 5 }
-			                            && [Shift Filter] = 1
-			                ),
-			                EDInformation[Event Counts]
-			            ),
-			        SelectedTriageLevel = 4,
-			            SUMX (
-			                FILTER (
-			                    EDInformation,
-			                    EDInformation[Triage Level]
-			                        IN { 4, 5 }
-			                            && [Shift Filter] = 1
-			                ),
-			                EDInformation[Event Counts]
-			            ),
-			        SelectedTriageLevel = 5,
-			            SUMX (
-			                FILTER ( EDInformation, EDInformation[Triage Level] = 5 && [Shift Filter] = 1 ),
-			                EDInformation[Event Counts]
-			            ),
-			        SUMX (
-			            FILTER ( EDInformation, [Shift Filter] = 1 ),
-			            EDInformation[Event Counts]
-			        )
+			    SUMX (
+			        FILTER (
+			            EDInformation,
+			            [Shift Filter] = 1
+			                && SWITCH (
+			                    TRUE (),
+			                    SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0,
+			                    SelectedAcuityLevel = 1, EDInformation[Triage Level] IN { 1, 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 2, EDInformation[Triage Level] IN { 2, 3, 4, 5 },
+			                    SelectedAcuityLevel = 3, EDInformation[Triage Level] IN { 3, 4, 5 },
+			                    SelectedAcuityLevel = 4, EDInformation[Triage Level] IN { 4, 5 },
+			                    SelectedAcuityLevel = 5, EDInformation[Triage Level] = 5,
+			                    FALSE ()
+			                )
+			        ),
+			        EDInformation[Event Counts]
 			    )
 		formatString: #,0
 		displayFolder: Global
@@ -129,7 +89,7 @@ table 'Measures Used'
 	measure 'Triage Volume Counts' =
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			RETURN
 			    SUMX (
 			        FILTER (
@@ -152,10 +112,10 @@ table 'Measures Used'
 		displayFolder: Global
 		lineageTag: 3f64d6cc-28ed-4db1-b272-de21fb357e5c
 
-	measure 'Followup Appointment' =
+	measure 'Follow-up Appointment' =
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			RETURN
 			    CALCULATE (
 			        COUNTROWS ( EDInformation ),
@@ -182,7 +142,7 @@ table 'Measures Used'
 	measure Attended = ```
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			RETURN
 			    CALCULATE (
 			        COUNTROWS ( EDInformation ),
@@ -211,7 +171,7 @@ table 'Measures Used'
 	measure 'Did Not Wait' =
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			RETURN
 			    CALCULATE (
 			        COUNTROWS ( EDInformation ),
@@ -237,7 +197,7 @@ table 'Measures Used'
 
 	measure 'Total Appointments' =
 			
-			[First Appointment] + [Followup Appointment]
+			[First Appointment] + [Follow-up Appointment]
 		formatString: #,0
 		displayFolder: Appointment Type
 		lineageTag: 0f027e3f-9a47-4929-a0fd-c77ea26b265f
@@ -249,9 +209,9 @@ table 'Measures Used'
 		displayFolder: Appointment Type
 		lineageTag: ba4fc90f-a362-4cc7-9d5d-efcb8b737c35
 
-	measure 'Followup Appointment Percentage' =
+	measure 'Follow-up Appointment Percentage' =
 			
-			DIVIDE ( [Followup Appointment], [Total Appointments] )
+			DIVIDE ( [Follow-up Appointment], [Total Appointments] )
 		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: Appointment Type
 		lineageTag: 027a64bb-6e07-480b-85ac-a856d09726e7
@@ -263,14 +223,24 @@ table 'Measures Used'
 
 	measure 'Attended Percentage' =
 			
-			DIVIDE([Attended], [Total Attendance])
+			VAR Att =
+			    CALCULATE ( [Attended], TREATAS ( { 1 }, 'Acuity Selector'[Acuity Level] ) )
+			VAR DNW =
+			    CALCULATE ( [Did Not Wait], TREATAS ( { 0 }, 'Acuity Selector'[Acuity Level] ) )
+			RETURN
+			    DIVIDE ( Att, Att + DNW )
 		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: Attendance
 		lineageTag: bc2fecd3-79c9-4f58-86e5-3cf2ba96101f
 
 	measure 'Did Not Attend Percentage' =
 			
-			DIVIDE([Did Not Wait], [Total Attendance])
+			VAR Att =
+			    CALCULATE ( [Attended], TREATAS ( { 1 }, 'Acuity Selector'[Acuity Level] ) )
+			VAR DNW =
+			    CALCULATE ( [Did Not Wait], TREATAS ( { 0 }, 'Acuity Selector'[Acuity Level] ) )
+			RETURN
+			    DIVIDE ( DNW, Att + DNW )
 		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: Attendance
 		lineageTag: 352c7661-123d-42b1-b142-8a85dce1ceff
@@ -278,7 +248,7 @@ table 'Measures Used'
 	measure 'Admit Disposition' =
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			VAR SelectedMetric =
 			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
 			RETURN
@@ -331,7 +301,7 @@ table 'Measures Used'
 	measure 'Did Not Wait Disposition' =
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			VAR SelectedMetric =
 			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
 			RETURN
@@ -384,7 +354,7 @@ table 'Measures Used'
 	measure 'Died Disposition' =
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			VAR SelectedMetric =
 			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
 			RETURN
@@ -437,7 +407,7 @@ table 'Measures Used'
 	measure 'Discharge Disposition' =
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			VAR SelectedMetric =
 			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
 			RETURN
@@ -490,7 +460,7 @@ table 'Measures Used'
 	measure 'First Appointment' =
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			RETURN
 			    CALCULATE (
 			        COUNTROWS ( EDInformation ),
@@ -517,7 +487,7 @@ table 'Measures Used'
 	measure 'Not Applicable Disposition' =
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			VAR SelectedMetric =
 			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
 			RETURN
@@ -570,7 +540,7 @@ table 'Measures Used'
 	measure 'Self-Discharge without Indemnity Disposition' =
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			VAR SelectedMetric =
 			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
 			RETURN
@@ -623,7 +593,7 @@ table 'Measures Used'
 	measure 'Self-Discharge with Indemnity Disposition' =
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			VAR SelectedMetric =
 			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
 			RETURN
@@ -676,7 +646,7 @@ table 'Measures Used'
 	measure 'Transfer Disposition' =
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			VAR SelectedMetric =
 			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
 			RETURN
@@ -729,7 +699,7 @@ table 'Measures Used'
 	measure 'Did Not Admit Disposition' =
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			VAR SelectedMetric =
 			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
 			RETURN
@@ -781,7 +751,7 @@ table 'Measures Used'
 
 	measure 'Total Dispositions' =
 			
-			[Admit Disposition] + [Did Not Admit Disposition] + [Did Not Wait Disposition]+ [Died Disposition] + [Discharge Disposition] + [Not Applicable Disposition] + [Self-Discharge with Indemnity Disposition] + [Self-Discharge without Indemnity Disposition] + [Transfer Disposition]
+			[Admit Disposition] + [Did Not Wait Disposition] + [Died Disposition] + [Discharge Disposition] + [Not Applicable Disposition] + [Self-Discharge with Indemnity Disposition] + [Self-Discharge without Indemnity Disposition] + [Transfer Disposition]
 		formatString: #,0
 		displayFolder: Dispositions
 		lineageTag: bea71627-826e-41dc-a2e0-94a2a264f717
@@ -838,7 +808,7 @@ table 'Measures Used'
 	measure 'Change of Funder End Event' =
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			VAR SelectedMetric =
 			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
 			RETURN
@@ -891,7 +861,7 @@ table 'Measures Used'
 	measure 'Discharge to another acute healthcare facility' = ```
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			VAR SelectedMetric =
 			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
 			RETURN
@@ -946,7 +916,7 @@ table 'Measures Used'
 	measure 'Died while still in ED acute facility' =
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			VAR SelectedMetric =
 			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
 			RETURN
@@ -999,7 +969,7 @@ table 'Measures Used'
 	measure 'Discharge to another healthcare facility' = ```
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			VAR SelectedMetric =
 			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
 			RETURN
@@ -1054,7 +1024,7 @@ table 'Measures Used'
 	measure 'Observation Unit' = ```
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			VAR SelectedMetric =
 			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
 			RETURN
@@ -1109,7 +1079,7 @@ table 'Measures Used'
 	measure 'Self discharge from ED with indemnity signed' = ```
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			VAR SelectedMetric =
 			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
 			RETURN
@@ -1164,7 +1134,7 @@ table 'Measures Used'
 	measure 'Self discharge from ED without indemnity signed' = ```
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			VAR SelectedMetric =
 			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
 			RETURN
@@ -1219,7 +1189,7 @@ table 'Measures Used'
 	measure 'Discharge to other service within same facility' = ```
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			VAR SelectedMetric =
 			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
 			RETURN
@@ -1339,7 +1309,7 @@ table 'Measures Used'
 	measure 'Primary PUC' =
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			RETURN
 			    CALCULATE (
 			        COUNTROWS ( EDInformation ),
@@ -1366,7 +1336,7 @@ table 'Measures Used'
 	measure 'Secondary PUC' =
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			RETURN
 			    CALCULATE (
 			        COUNTROWS ( EDInformation ),
@@ -1393,7 +1363,7 @@ table 'Measures Used'
 	measure Accidents =
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			VAR SelectedMetric =
 			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
 			RETURN
@@ -1446,7 +1416,7 @@ table 'Measures Used'
 	measure 'Not Accidents' =
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			VAR SelectedMetric =
 			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
 			RETURN
@@ -1515,10 +1485,11 @@ table 'Measures Used'
 		displayFolder: Global
 		lineageTag: 8b4f33b7-e2dd-425d-a8d4-79c0560f49d8
 
+	/// Median minutes from presentation to triage. Adds a day when triage falls after midnight.
 	measure 'Arrival to Triage Delay Median' = ```
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			RETURN
 			    MEDIANX (
 			        FILTER (
@@ -1535,11 +1506,10 @@ table 'Measures Used'
 			                    FALSE ()
 			                )
 			        ),
-			        DATEDIFF (
-			            EDInformation[Hour of Presentation],
-			            EDInformation[Hour of Triage],
-			            MINUTE
-			        ) / 60
+			        VAR Mins =
+			            DATEDIFF ( EDInformation[Hour of Presentation], EDInformation[Hour of Triage], MINUTE )
+			        RETURN
+			            IF ( Mins < 0, Mins + 1440, Mins )
 			    )
 			
 			
@@ -1551,7 +1521,7 @@ table 'Measures Used'
 	measure 'LoS Breach Rate' =
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			VAR SelectedMetric =
 			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
 			VAR BreachNumerator =
@@ -1610,7 +1580,7 @@ table 'Measures Used'
 	measure 'Median LoS' =
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			RETURN
 			    MEDIANX (
 			        FILTER (
@@ -1629,14 +1599,14 @@ table 'Measures Used'
 			        ),
 			        EDInformation[Length of Stay (Hours)]
 			    )
-		formatString: #,0
+		formatString: 0.0
 		displayFolder: Global
 		lineageTag: 0766c6e9-395e-4f41-b2d9-6df18d7de977
 
 	measure '70th Percentile LoS' =
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			RETURN
 			    PERCENTILEX.INC (
 			        FILTER (
@@ -1656,14 +1626,14 @@ table 'Measures Used'
 			        EDInformation[Length of Stay (Hours)],
 			        0.7
 			    )
-		formatString: 0
+		formatString: 0.0
 		displayFolder: Global
 		lineageTag: de4c434c-d8cf-43fc-a424-3ed07af53e64
 
 	measure '80th Percentile LoS' = ```
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			RETURN
 			    PERCENTILEX.INC (
 			        FILTER (
@@ -1685,14 +1655,14 @@ table 'Measures Used'
 			    )
 			
 			```
-		formatString: 0
+		formatString: 0.0
 		displayFolder: Global
 		lineageTag: 4d46ad76-0769-4698-a036-d8c03f023139
 
 	measure '90th Percentile LoS' =
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			RETURN
 			    PERCENTILEX.INC (
 			        FILTER (
@@ -1712,21 +1682,23 @@ table 'Measures Used'
 			        EDInformation[Length of Stay (Hours)],
 			        0.9
 			    )
-		formatString: 0
+		formatString: 0.0
 		displayFolder: Global
 		lineageTag: 193e6678-c6ff-4f3d-b5eb-2a70a977551c
 
+	/// Presentations (Volume) per hour, assuming the data covers one year
 	measure 'Volume per Hour' =
 			
-			DIVIDE ([Total Record Count], ( 365 * 24 ))
+			DIVIDE ( [Triage Volume Counts], 365 * 24 )
 		formatString: #,0.00
 		displayFolder: Global
 		lineageTag: 573906e3-52fe-4f32-9c8e-9bc3643ebde5
 
+	/// ED events per hour, assuming the data covers one year
 	measure 'Events per Hour' =
 			
-			DIVIDE ([Total Record Count], ( 365 * 24 ))
-		formatString: 0
+			DIVIDE ( [Triage Event Counts], 365 * 24 )
+		formatString: #,0.00
 		displayFolder: Global
 		lineageTag: c17bcc12-ed6c-4134-b9cb-d22f7c13f79f
 
@@ -1793,7 +1765,7 @@ table 'Measures Used'
 	measure 'Routine discharge from an Emergency department acute facility' = ```
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			VAR SelectedMetric =
 			    SELECTEDVALUE ( 'Measure Selector'[Measure] )
 			RETURN
@@ -1846,10 +1818,9 @@ table 'Measures Used'
 		lineageTag: acdb63cd-0e04-48ae-b75a-a703c45112cc
 
 	measure 'Routine discharge Percentage' = DIVIDE([Routine discharge from an Emergency department acute facility], [Total End Events])
+		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: End Events
 		lineageTag: b376caa3-3184-4cad-a2eb-18145a420b38
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Total Triage Levels' = [Triage 0] + [Triage 1] + [Triage 2] + [Triage 3] + [Triage 4] + [Triage 5]
 		formatString: #,0
@@ -1859,14 +1830,14 @@ table 'Measures Used'
 	measure 'Combined Triage Level Counts' =
 			
 			VAR SelectedAcuityLevel =
-			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+			    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 			RETURN
 			    CALCULATE (
 			        COUNTROWS ( EDInformation ),
 			        FILTER (
 			            EDInformation,
 			            [Shift Filter] = 1 &&
-			            EDInformation[Triage Level] >= SelectedAcuityLevel
+			            IF ( SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0, EDInformation[Triage Level] >= SelectedAcuityLevel )
 			        )
 			    )
 		formatString: #,0
@@ -1877,6 +1848,25 @@ table 'Measures Used'
 		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: Triage
 		lineageTag: 57413fea-b981-4897-9dce-9e78853c2349
+
+	measure 'Selected Measure Count' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( 'Measure Selector'[Measure] ),
+			    "Volume", [Triage Volume Counts],
+			    "Event Counts", [Triage Event Counts]
+			)
+		formatString: #,0
+		displayFolder: Global
+		lineageTag: 568093b3-d6b0-4dc5-a2d7-42652eebba87
+
+	measure 'Disposition Chart Title' = "Clinical disposition by " & LOWER ( SELECTEDVALUE ( 'Measure Selector'[Measure], "selected measure" ) )
+		displayFolder: Global
+		lineageTag: 7910d686-8a54-4963-a84b-723e980bea47
+
+	measure 'End Event Chart Title' = "ED end event by " & LOWER ( SELECTEDVALUE ( 'Measure Selector'[Measure], "selected measure" ) )
+		displayFolder: Global
+		lineageTag: 643f43e5-c7d2-4141-83c7-216a399655e9
 
 	partition 'Measures Used' = m
 		mode: import
