@@ -2,7 +2,7 @@
 
 A Power BI report on goods exported from New Zealand to Singapore, Indonesia, Malaysia and Vietnam, by month, product and country, from January 2015 to October 2026. It separates goods produced in New Zealand from re-exports, and compares each with the previous year.
 
-It is a rebuild of analysis I used while supporting Indo-NZ Enterprises, an import/export business trading between New Zealand and these markets (2015 to 2022). See the [Trade README](..) for background, the data source and licence.
+It is a rebuild of analysis I used while supporting the import/export side of Indo-NZ Enterprises, which traded between New Zealand and these markets (2015 to 2022). See the [Trade README](..) for background, the data source and licence.
 
 **Sample data: four countries only.** The `SampleData` folder holds Stats NZ exports data for Singapore, Indonesia, Malaysia and Viet Nam only. Every total, share and trend in the report covers those four markets, not all New Zealand exports. Stats NZ publishes the full files for every country; see the [Trade README](..) to load them.
 
