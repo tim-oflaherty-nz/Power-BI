@@ -11,7 +11,7 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
 
-annotation PBI_QueryOrder = ["Exports","HS","Country","FolderPath","fnReadExports","ExportsRaw","HSC10Ref"]
+annotation PBI_QueryOrder = ["Exports","HS","Country","DataFolder","fnReadExports","ExportsRaw","HSC10Ref"]
 
 ref table Exports
 ref table HS
