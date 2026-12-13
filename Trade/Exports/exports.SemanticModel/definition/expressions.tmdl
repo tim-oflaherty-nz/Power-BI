@@ -1,5 +1,5 @@
 /// Folder holding the yearly 'YYYY Exports.csv' files. In this repository that is the SampleData folder
-expression FolderPath = "C:\Users\Tim\source\repos\Power-BI\Trade\Exports\SampleData" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression DataFolder = "C:\Users\Tim\source\repos\Power-BI\Trade\Exports\SampleData\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 04686421-0551-4293-a872-df98d1d2612c
 
 	annotation PBI_ResultType = Text
@@ -19,8 +19,8 @@ expression fnReadExports =
 
 expression ExportsRaw =
 		let
-		    Source = Folder.Files(FolderPath),
-		    Files = Table.SelectRows(Source, each Text.EndsWith([Name], " Exports.csv") and Text.Lower([Folder Path]) = Text.Lower(FolderPath & "\")),
+		    Source = Folder.Files(DataFolder),
+		    Files = Table.SelectRows(Source, each Text.EndsWith([Name], " Exports.csv") and Text.Lower([Folder Path]) = Text.Lower(DataFolder)),
 		    Read = Table.AddColumn(Files, "Data", each fnReadExports([Content])),
 		    Combined = Table.Combine(Read[Data])
 		in
@@ -30,8 +30,8 @@ expression ExportsRaw =
 /// HSC10.csv, the current HS10 classification, read from the same folder as the data so Power BI sees one data source
 expression HSC10Ref =
 		let
-		    Files = Folder.Files(FolderPath),
-		    RefFile = Table.SelectRows(Files, each [Name] = "HSC10.csv" and Text.Lower([Folder Path]) = Text.Lower(FolderPath & "\")){0}[Content],
+		    Files = Folder.Files(DataFolder),
+		    RefFile = Table.SelectRows(Files, each [Name] = "HSC10.csv" and Text.Lower([Folder Path]) = Text.Lower(DataFolder)){0}[Content],
 		    Source = Csv.Document(RefFile, [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 		    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 		    Padded = Table.AddColumn(Promoted, "CodeP", each
