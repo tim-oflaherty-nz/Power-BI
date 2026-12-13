@@ -1,0 +1,2 @@
+FOB YTD YoY % =
+DIVIDE ( [Total Exports FOB YTD] - [Total Exports FOB PY YTD], [Total Exports FOB PY YTD] )

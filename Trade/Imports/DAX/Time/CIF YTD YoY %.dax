@@ -1,0 +1,2 @@
+CIF YTD YoY % =
+DIVIDE ( [Imports CIF YTD] - [Imports CIF PY YTD], [Imports CIF PY YTD] )

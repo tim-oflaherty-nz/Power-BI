@@ -1,0 +1,12 @@
+relationship Exports_HS10_HS_HS10
+	fromColumn: Exports.HS10
+	toColumn: HS.HS10
+
+relationship Exports_Country_Country_Country
+	fromColumn: Exports.Country
+	toColumn: Country.Country
+
+relationship Exports_MonthDate_Date_Date
+	fromColumn: Exports.MonthDate
+	toColumn: Date.Date
+

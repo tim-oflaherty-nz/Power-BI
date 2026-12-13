@@ -1,0 +1,7 @@
+Data Note =
+VAR Latest = [Latest Data Month]
+VAR Prov = CALCULATE ( MIN ( Imports[MonthDate] ), Imports[Status] = "Provisional", REMOVEFILTERS () )
+RETURN
+    "Data to " & FORMAT ( Latest, "mmmm yyyy" )
+        & IF ( NOT ISBLANK ( Prov ), ". " & FORMAT ( Prov, "mmmm yyyy" ) & " onward is provisional.", "." )
+        & " Values NZD."

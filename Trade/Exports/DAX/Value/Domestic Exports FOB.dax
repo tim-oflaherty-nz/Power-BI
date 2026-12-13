@@ -1,0 +1,2 @@
+Domestic Exports FOB =
+SUM ( Exports[DomesticFOB] )

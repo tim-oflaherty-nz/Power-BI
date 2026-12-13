@@ -1,0 +1,5 @@
+Total Exports FOB PY YTD =
+VAR Latest = [Latest Data Month]
+VAR Cap = IF ( MAX ( 'Date'[Year] ) = YEAR ( Latest ), MONTH ( Latest ), 12 )
+RETURN
+    CALCULATE ( [Total Exports FOB], DATESYTD ( SAMEPERIODLASTYEAR ( 'Date'[Date] ) ), 'Date'[Month Number] <= Cap )

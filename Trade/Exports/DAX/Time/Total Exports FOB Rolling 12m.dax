@@ -1,0 +1,2 @@
+Total Exports FOB Rolling 12m =
+CALCULATE ( [Total Exports FOB], DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -12, MONTH ) )

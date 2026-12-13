@@ -1,0 +1,2 @@
+CIF Share % =
+DIVIDE ( [Imports CIF], CALCULATE ( [Imports CIF], ALLSELECTED ( HS ), ALLSELECTED ( Country ) ) )

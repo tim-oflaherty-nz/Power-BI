@@ -1,0 +1,2 @@
+Total Exports FOB YTD =
+CALCULATE ( [Total Exports FOB], DATESYTD ( 'Date'[Date] ) )

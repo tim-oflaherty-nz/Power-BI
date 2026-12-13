@@ -1,0 +1,2 @@
+Provisional CIF =
+CALCULATE ( [Imports CIF], Imports[Status] = "Provisional" )

@@ -1,0 +1,2 @@
+Imports CIF Rolling 12m =
+CALCULATE ( [Imports CIF], DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -12, MONTH ) )

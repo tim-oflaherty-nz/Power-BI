@@ -1,0 +1,2 @@
+Imports CIF PY =
+CALCULATE ( [Imports CIF], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )

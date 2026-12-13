@@ -9,3 +9,10 @@ CDA/CDA/
 ~$*
 __pycache__/
 CDA/Source/
+# Trade: full Stats NZ files stay local; only the four-market SampleData is published.
+Trade/Imports/*.csv
+Trade/Exports/*.csv
+Trade/Imports/reference/
+Trade/Artifacts/
+Trade/*/build/
+Trade/Reference/

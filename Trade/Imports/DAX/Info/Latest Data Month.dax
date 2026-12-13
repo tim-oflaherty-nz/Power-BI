@@ -1,0 +1,2 @@
+Latest Data Month =
+CALCULATE ( MAX ( Imports[MonthDate] ), REMOVEFILTERS () )

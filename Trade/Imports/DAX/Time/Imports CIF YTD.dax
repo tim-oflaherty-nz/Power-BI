@@ -1,0 +1,2 @@
+Imports CIF YTD =
+CALCULATE ( [Imports CIF], DATESYTD ( 'Date'[Date] ) )

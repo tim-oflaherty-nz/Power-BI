@@ -1,0 +1,2 @@
+Total Exports FOB =
+SUM ( Exports[TotalFOB] )

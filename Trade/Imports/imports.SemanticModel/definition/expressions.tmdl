@@ -1,0 +1,41 @@
+/// Folder holding the yearly 'YYYY Imports.csv' files. In this repository that is the SampleData folder
+expression FolderPath = "C:\Users\Tim\source\repos\Power-BI\Trade\Imports\SampleData" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 25591698-3c8d-439d-978c-fa088f46cfca
+
+	annotation PBI_ResultType = Text
+
+expression fnReadImports =
+		(content as binary) as table =>
+		let
+		    Csv = Csv.Document(content, [Delimiter = ",", Columns = 9, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Promoted = Table.PromoteHeaders(Csv, [PromoteAllScalars = true])
+		in
+		    Promoted
+	lineageTag: 81277a88-f8b6-4ffc-96dd-8ad46d432d8a
+
+expression ImportsRaw =
+		let
+		    Source = Folder.Files(FolderPath),
+		    Files = Table.SelectRows(Source, each Text.EndsWith([Name], " Imports.csv") and Text.Lower([Folder Path]) = Text.Lower(FolderPath & "\")),
+		    Read = Table.AddColumn(Files, "Data", each fnReadImports([Content])),
+		    Combined = Table.Combine(Read[Data])
+		in
+		    Combined
+	lineageTag: ea04f63b-5f16-4989-b370-7433c66c1434
+
+/// HSC10.csv, the current HS10 classification, read from the same folder as the data so Power BI sees one data source
+expression HSC10Ref =
+		let
+		    Files = Folder.Files(FolderPath),
+		    RefFile = Table.SelectRows(Files, each [Name] = "HSC10.csv" and Text.Lower([Folder Path]) = Text.Lower(FolderPath & "\")){0}[Content],
+		    Source = Csv.Document(RefFile, [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+		    Padded = Table.AddColumn(Promoted, "CodeP", each
+		        let c = Text.Trim([Code]), n = Text.Length(c),
+		            w = if n <= 2 then 2 else if n <= 4 then 4 else if n <= 6 then 6 else 10
+		        in Text.PadStart(c, w, "0"), type text),
+		    Result = Table.SelectColumns(Padded, {"CodeP", "Descriptor"})
+		in
+		    Result
+	lineageTag: b6b940e4-f211-4909-8801-d822b53252e9
+

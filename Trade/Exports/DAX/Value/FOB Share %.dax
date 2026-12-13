@@ -1,0 +1,2 @@
+FOB Share % =
+DIVIDE ( [Total Exports FOB], CALCULATE ( [Total Exports FOB], ALLSELECTED ( HS ), ALLSELECTED ( Country ) ) )
