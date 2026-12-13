@@ -2,7 +2,7 @@
 
 Two Power BI reports on New Zealand merchandise trade with four ASEAN markets: Singapore, Indonesia, Malaysia and Vietnam.
 
-From 2015 to 2022 I supported an import/export business, Indo-NZ Enterprises, trading between New Zealand and those four markets. Reports like these tracked the units and value of goods imported, exported and re-exported. The originals carried more detail than suits a public portfolio, and I don't have them to hand, so these are rebuilds of the same analysis.
+From 2015 to 2022 Indo-NZ Enterprises had two parts: import/export, and consulting, which was my part. I also supported the import/export side, which traded between New Zealand and those four markets. Reports like these tracked the units and value of goods imported, exported and re-exported, and the business used them to advise clients on trade volumes and dollar values. The originals carried more detail than suits a public portfolio, and I don't have them to hand, so these are rebuilds of the same analysis.
 
 | Report | What it covers |
 |---|---|
@@ -19,7 +19,7 @@ The full yearly files cover every country and come to about 2 GB, which is too l
 
 Each `SampleData` folder also holds `HSC10.csv`, the current HS10 classification, which the reports use for chapter, heading and subheading names. It sits beside the data so that Power BI reads a single folder and doesn't ask for privacy levels.
 
-To run the reports on every country, download the yearly import and export files from [Stats NZ](https://www.stats.govt.nz/), put them in a folder with a copy of `HSC10.csv`, and point the `FolderPath` parameter at that folder.
+To run the reports on every country, download the yearly import and export files from [Stats NZ](https://www.stats.govt.nz/), put them in a folder with a copy of `HSC10.csv`, and point the `DataFolder` parameter at that folder, ending with a backslash.
 
 Source: Stats NZ and licensed by Stats NZ for re-use under the [Creative Commons Attribution 4.0 International licence](https://creativecommons.org/licenses/by/4.0/). The sample files are filtered to four countries; no values are changed.
 
@@ -28,5 +28,5 @@ Source: Stats NZ and licensed by Stats NZ for re-use under the [Creative Commons
 1. Install [Power BI Desktop](https://www.microsoft.com/power-bi/desktop) (January 2025 or later).
 2. Download or clone this repository.
 3. Open `Imports/imports.pbip` or `Exports/exports.pbip`.
-4. Go to **Transform data > Edit parameters** and set `FolderPath` to the full path of that report's `SampleData` folder, without a trailing backslash.
+4. Go to **Transform data > Edit parameters** and set `DataFolder` to the full path of that report's `SampleData` folder, ending with a backslash.
 5. Select **Refresh**.
