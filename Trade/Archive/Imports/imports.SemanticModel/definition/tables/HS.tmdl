@@ -1,0 +1,86 @@
+/// HS product hierarchy. Older codes not in the current HSC10 classification take descriptions from the import files.
+table HS
+	lineageTag: 1d04362b-6e56-4e32-acaf-fb24c999f224
+
+	column HS10
+		dataType: string
+		isKey
+		lineageTag: 29fa4e3e-18bf-4213-80cc-d1d6090f8dd7
+		summarizeBy: none
+		sourceColumn: HS10
+
+	column Description
+		dataType: string
+		lineageTag: e161fbef-5b0a-49ce-8b02-b4839aa6632e
+		summarizeBy: none
+		sourceColumn: Description
+
+	column 'Chapter Code'
+		dataType: string
+		lineageTag: 4c58c431-a0a1-415d-8f18-85850fa66241
+		summarizeBy: none
+		sourceColumn: Chapter Code
+
+	column 'Heading Code'
+		dataType: string
+		lineageTag: 280c7d4e-d91f-46b6-81d2-4b6550357e82
+		summarizeBy: none
+		sourceColumn: Heading Code
+
+	column 'Subheading Code'
+		dataType: string
+		lineageTag: 61bce44b-83f7-4f8a-aa77-bfad60649ab6
+		summarizeBy: none
+		sourceColumn: Subheading Code
+
+	column Chapter
+		dataType: string
+		lineageTag: e9ce49bb-4e37-42d7-8af6-bcaea2a4aa6a
+		summarizeBy: none
+		sourceColumn: Chapter
+
+	column Heading
+		dataType: string
+		lineageTag: 9af3b919-60b4-4788-849e-fe68c010baeb
+		summarizeBy: none
+		sourceColumn: Heading
+
+	column Subheading
+		dataType: string
+		lineageTag: ebd0d822-5563-404f-a12a-69c91ff8e312
+		summarizeBy: none
+		sourceColumn: Subheading
+
+	column 'HS10 Item'
+		dataType: string
+		lineageTag: c634e638-ec43-49b9-84ab-bedcaae4d3dc
+		summarizeBy: none
+		sourceColumn: HS10 Item
+
+	column 'In Current HS'
+		dataType: boolean
+		lineageTag: d7357091-56eb-42a0-9061-56a021b07cec
+		summarizeBy: none
+		sourceColumn: In Current HS
+
+	partition HS = m
+		mode: import
+		source =
+				let
+				    Source = Table.SelectColumns(ImportsRaw, {"month", "hs", "hs_desc"}),
+				    Keyed = Table.AddColumn(Source, "HS10", each Text.PadStart(Text.Trim([hs]), 10, "0"), type text),
+				    Latest = Table.Group(Keyed, {"HS10"}, {{"Description", each Table.Max(_, "month")[hs_desc], type text}}),
+				    Ref = Table.Buffer(HSC10Ref),
+				    RefRecord = Record.FromList(Ref[Descriptor], Ref[CodeP]),
+				    Get = (code as text) as nullable text => Record.FieldOrDefault(RefRecord, code, null),
+				    Ch = Table.AddColumn(Latest, "Chapter Code", each Text.Start([HS10], 2), type text),
+				    Hd = Table.AddColumn(Ch, "Heading Code", each Text.Start([HS10], 4), type text),
+				    Sh = Table.AddColumn(Hd, "Subheading Code", each Text.Start([HS10], 6), type text),
+				    ChD = Table.AddColumn(Sh, "Chapter", each [Chapter Code] & " " & (Get([Chapter Code]) ?? "(not in current HS)"), type text),
+				    HdD = Table.AddColumn(ChD, "Heading", each [Heading Code] & " " & (Get([Heading Code]) ?? "(not in current HS)"), type text),
+				    ShD = Table.AddColumn(HdD, "Subheading", each [Subheading Code] & " " & (Get([Subheading Code]) ?? "(not in current HS)"), type text),
+				    Item = Table.AddColumn(ShD, "HS10 Item", each [HS10] & " " & [Description], type text),
+				    Current = Table.AddColumn(Item, "In Current HS", each Get([HS10]) <> null, type logical)
+				in
+				    Current
+

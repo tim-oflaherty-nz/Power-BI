@@ -1,0 +1,183 @@
+{
+  "name": "Tim OFlaherty",
+  "dataColors": [
+    "#A8863F",
+    "#25455F",
+    "#8C3B4A",
+    "#7D8F69",
+    "#4A7C7E",
+    "#D9C08A",
+    "#6B6358",
+    "#8FA3B5"
+  ],
+  "background": "#FFFFFF",
+  "secondaryBackground": "#F0EDE8",
+  "foreground": "#0F1923",
+  "tableAccent": "#25455F",
+  "good": "#7D8F69",
+  "neutral": "#A8863F",
+  "bad": "#8C3B4A",
+  "maximum": "#1B3347",
+  "center": "#D9C08A",
+  "minimum": "#F0EDE8",
+  "null": "#D9D4CC",
+  "hyperlink": "#25455F",
+  "visitedHyperlink": "#6B6358",
+  "firstLevelElements": "#0F1923",
+  "secondLevelElements": "#4B535C",
+  "thirdLevelElements": "#D9D4CC",
+  "fourthLevelElements": "#F0EDE8",
+  "textClasses": {
+    "callout": {
+      "fontSize": 28,
+      "fontFace": "Georgia",
+      "color": "#25455F"
+    },
+    "title": {
+      "fontSize": 12,
+      "fontFace": "Georgia",
+      "color": "#1B3347"
+    },
+    "header": {
+      "fontSize": 12,
+      "fontFace": "Calibri",
+      "color": "#1B3347"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Calibri",
+      "color": "#4B535C"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#1B3347"
+              }
+            },
+            "fontFamily": "Georgia",
+            "fontSize": 12,
+            "bold": true
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F0EDE8"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "title": [
+          {
+            "show": false
+          }
+        ],
+        "data": [
+          {
+            "mode": "Dropdown"
+          }
+        ],
+        "header": [
+          {
+            "show": true,
+            "textSize": 10,
+            "fontFamily": "Calibri",
+            "fontColor": {
+              "solid": {
+                "color": "#1B3347"
+              }
+            }
+          }
+        ],
+        "items": [
+          {
+            "textSize": 9
+          }
+        ],
+        "padding": [
+          {
+            "top": 2,
+            "bottom": 2,
+            "left": 2,
+            "right": 2
+          }
+        ]
+      }
+    },
+    "textbox": {
+      "*": {
+        "title": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "cardVisual": {
+      "*": {
+        "title": [
+          {
+            "show": false
+          }
+        ],
+        "value": [
+          {
+            "$id": "default",
+            "fontSize": 18
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [
+          {
+            "columnAdjustment": "growToFit"
+          }
+        ]
+      }
+    }
+  }
+}

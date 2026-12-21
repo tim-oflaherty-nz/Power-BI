@@ -1,0 +1,21 @@
+/// Country of destination
+table Country
+	lineageTag: ebfdf171-8670-4df3-bd72-d57110977def
+
+	column Country
+		dataType: string
+		isKey
+		lineageTag: 6699b881-3895-4c48-88b5-04402d43d008
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+	partition Country = m
+		mode: import
+		source =
+				let
+				    Source = Table.Distinct(Table.SelectColumns(Exports, {"Country"})),
+				    Sorted = Table.Sort(Source, {{"Country", Order.Ascending}})
+				in
+				    Sorted
+

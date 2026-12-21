@@ -1,0 +1,107 @@
+/// Report measures
+table _Measures
+	lineageTag: 2a64d1ff-656a-47cc-8cc9-f95528dd2d73
+
+	/// Cost, insurance and freight value, NZD
+	measure 'Imports CIF' = SUM ( Imports[CIF] )
+		formatString: \$#,0
+		displayFolder: Value
+		lineageTag: 75b2f8cd-5f52-4de6-8077-cf4cedfcea36
+
+	/// Value for duty, NZD
+	measure 'Imports VFD' = SUM ( Imports[VFD] )
+		formatString: \$#,0
+		displayFolder: Value
+		lineageTag: e9331fca-f2e9-4b21-94b5-5ba3d0141648
+
+	measure 'Freight and Insurance' = [Imports CIF] - [Imports VFD]
+		formatString: \$#,0
+		displayFolder: Value
+		lineageTag: cce80bf1-eb14-4871-8d74-30c812ecdb4d
+
+	/// Only returns a value when a single unit of measure is in context
+	measure Quantity = IF ( HASONEVALUE ( Imports[UOM] ), SUM ( Imports[Qty] ) )
+		formatString: #,0
+		displayFolder: Value
+		lineageTag: e6023d6c-7fd0-49f0-a367-639e23f83cb5
+
+	measure 'Latest Data Month' = CALCULATE ( MAX ( Imports[MonthDate] ), REMOVEFILTERS () )
+		formatString: mmmm yyyy
+		displayFolder: Info
+		lineageTag: 2a20928a-93ad-4656-9f57-261d1aeaa8d4
+
+	measure 'Imports CIF PY' = CALCULATE ( [Imports CIF], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: \$#,0
+		displayFolder: Time
+		lineageTag: faac465d-a255-44c8-8e42-838bdd5a908e
+
+	measure 'CIF YoY %' = DIVIDE ( [Imports CIF] - [Imports CIF PY], [Imports CIF PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time
+		lineageTag: af879a1a-f652-4b43-b9c7-285ae8ec3401
+
+	measure 'Imports CIF YTD' = CALCULATE ( [Imports CIF], DATESYTD ( 'Date'[Date] ) )
+		formatString: \$#,0
+		displayFolder: Time
+		lineageTag: a44c4bcf-13ea-4349-8b03-0e21752feb1c
+
+	/// Prior-year YTD, capped at the latest month with data so a part year compares like for like
+	measure 'Imports CIF PY YTD' =
+			VAR Latest = [Latest Data Month]
+			VAR Cap = IF ( MAX ( 'Date'[Year] ) = YEAR ( Latest ), MONTH ( Latest ), 12 )
+			RETURN
+			    CALCULATE ( [Imports CIF], DATESYTD ( SAMEPERIODLASTYEAR ( 'Date'[Date] ) ), 'Date'[Month Number] <= Cap )
+		formatString: \$#,0
+		displayFolder: Time
+		lineageTag: a88272b0-7769-4cb9-95ed-ee88c1f4335c
+
+	measure 'CIF YTD YoY %' = DIVIDE ( [Imports CIF YTD] - [Imports CIF PY YTD], [Imports CIF PY YTD] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time
+		lineageTag: df3ec02b-49bf-4894-a0f8-6c4a465ae8ce
+
+	measure 'Imports CIF Rolling 12m' = CALCULATE ( [Imports CIF], DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -12, MONTH ) )
+		formatString: \$#,0
+		displayFolder: Time
+		lineageTag: eb1d8d2d-55d9-4ae0-908b-68f8fccf781d
+
+	measure 'CIF Share %' = DIVIDE ( [Imports CIF], CALCULATE ( [Imports CIF], ALLSELECTED ( HS ), ALLSELECTED ( Country ) ) )
+		formatString: 0.0%
+		displayFolder: Value
+		lineageTag: 482f38b7-2a20-4ae0-afcf-647273dd52a1
+
+	measure 'Provisional CIF' = CALCULATE ( [Imports CIF], Imports[Status] = "Provisional" )
+		formatString: \$#,0
+		displayFolder: Info
+		lineageTag: 7f61876a-778e-4a12-a01c-9d8d3954fe22
+
+	measure 'Data Note' =
+			VAR Latest = [Latest Data Month]
+			VAR Prov = CALCULATE ( MIN ( Imports[MonthDate] ), Imports[Status] = "Provisional", REMOVEFILTERS () )
+			RETURN
+			    "Data to " & FORMAT ( Latest, "mmmm yyyy" )
+			        & IF ( NOT ISBLANK ( Prov ), ". " & FORMAT ( Prov, "mmmm yyyy" ) & " onward is provisional.", "." )
+			        & " Values NZD."
+		displayFolder: Info
+		lineageTag: ecb363b0-1bf2-4b5a-a635-fac67d40217d
+
+	measure 'Countries Count' = DISTINCTCOUNT ( Imports[Country] )
+		formatString: #,0
+		displayFolder: Info
+		lineageTag: d896cb83-db7b-4bb3-b3f7-7f640a3a5e15
+
+	measure 'HS10 Count' = DISTINCTCOUNT ( Imports[HS10] )
+		formatString: #,0
+		displayFolder: Info
+		lineageTag: a202913f-47e4-4dd2-9697-75f166ca6483
+
+	column x
+		isHidden
+		lineageTag: 1f4b9bd3-7e0f-4803-814e-4d1bd08dd8e6
+		isNameInferred
+		sourceColumn: [x]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "x", BLANK () )
+

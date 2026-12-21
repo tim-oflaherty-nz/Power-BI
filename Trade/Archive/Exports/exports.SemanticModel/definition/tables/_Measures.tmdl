@@ -1,0 +1,113 @@
+/// Report measures
+table _Measures
+	lineageTag: 1de061fa-1926-4f51-86ae-8bae69a183c2
+
+	/// Domestic exports plus re-exports, NZD FOB. Headline measure.
+	measure 'Total Exports FOB' = SUM ( Exports[TotalFOB] )
+		formatString: \$#,0
+		displayFolder: Value
+		lineageTag: f2c39854-ce65-4ba1-96ca-ebcc97a2d4b5
+
+	/// Exports of New Zealand-produced goods, NZD FOB
+	measure 'Domestic Exports FOB' = SUM ( Exports[DomesticFOB] )
+		formatString: \$#,0
+		displayFolder: Value
+		lineageTag: a386ce2e-0141-4c17-a4c6-cefd42202541
+
+	/// Goods imported and then exported without substantial change, NZD FOB
+	measure 'Re-exports FOB' = SUM ( Exports[ReexportFOB] )
+		formatString: \$#,0
+		displayFolder: Value
+		lineageTag: f5b44d8b-a95c-4cc7-9f38-694cad3ef9b3
+
+	measure 'Re-export Share %' = DIVIDE ( [Re-exports FOB], [Total Exports FOB] )
+		formatString: 0.0%
+		displayFolder: Value
+		lineageTag: 352e8d59-2b31-4505-a9cb-8ffff7352306
+
+	/// Total exports quantity. Only returns a value when a single unit of measure is in context
+	measure Quantity = IF ( HASONEVALUE ( Exports[UOM] ), SUM ( Exports[TotalQty] ) )
+		formatString: #,0
+		displayFolder: Value
+		lineageTag: cd8e4655-1255-4bff-8ee7-725cb643eda4
+
+	measure 'Latest Data Month' = CALCULATE ( MAX ( Exports[MonthDate] ), REMOVEFILTERS () )
+		formatString: mmmm yyyy
+		displayFolder: Info
+		lineageTag: cb91f9c4-662d-42ad-9b79-765f6a45a32d
+
+	measure 'Total Exports FOB PY' = CALCULATE ( [Total Exports FOB], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: \$#,0
+		displayFolder: Time
+		lineageTag: 7440ce01-e08f-4e27-84a0-caa227f759e4
+
+	measure 'FOB YoY %' = DIVIDE ( [Total Exports FOB] - [Total Exports FOB PY], [Total Exports FOB PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time
+		lineageTag: 4e2e6e72-56e6-42ed-9218-1eda7de5c19e
+
+	measure 'Total Exports FOB YTD' = CALCULATE ( [Total Exports FOB], DATESYTD ( 'Date'[Date] ) )
+		formatString: \$#,0
+		displayFolder: Time
+		lineageTag: 986d7f1b-6ff1-4162-bac2-aab35b8524c4
+
+	/// Prior-year YTD, capped at the latest month with data so a part year compares like for like
+	measure 'Total Exports FOB PY YTD' =
+			VAR Latest = [Latest Data Month]
+			VAR Cap = IF ( MAX ( 'Date'[Year] ) = YEAR ( Latest ), MONTH ( Latest ), 12 )
+			RETURN
+			    CALCULATE ( [Total Exports FOB], DATESYTD ( SAMEPERIODLASTYEAR ( 'Date'[Date] ) ), 'Date'[Month Number] <= Cap )
+		formatString: \$#,0
+		displayFolder: Time
+		lineageTag: 5c17006c-3d03-41df-ac0d-7898c4b38a62
+
+	measure 'FOB YTD YoY %' = DIVIDE ( [Total Exports FOB YTD] - [Total Exports FOB PY YTD], [Total Exports FOB PY YTD] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time
+		lineageTag: ceed4a4d-5fe1-41c6-8b37-ac77cab1f17d
+
+	measure 'Total Exports FOB Rolling 12m' = CALCULATE ( [Total Exports FOB], DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -12, MONTH ) )
+		formatString: \$#,0
+		displayFolder: Time
+		lineageTag: 2b83ad40-9a57-4510-8e40-7e06cf09cd09
+
+	measure 'FOB Share %' = DIVIDE ( [Total Exports FOB], CALCULATE ( [Total Exports FOB], ALLSELECTED ( HS ), ALLSELECTED ( Country ) ) )
+		formatString: 0.0%
+		displayFolder: Value
+		lineageTag: 264affd9-9bc7-44a3-8040-3932b5fcf94d
+
+	measure 'Provisional FOB' = CALCULATE ( [Total Exports FOB], Exports[Status] = "Provisional" )
+		formatString: \$#,0
+		displayFolder: Info
+		lineageTag: 512b7ab4-135b-43ac-95d6-3820aac3b8fc
+
+	measure 'Data Note' =
+			VAR Latest = [Latest Data Month]
+			VAR Prov = CALCULATE ( MIN ( Exports[MonthDate] ), Exports[Status] = "Provisional", REMOVEFILTERS () )
+			RETURN
+			    "Data to " & FORMAT ( Latest, "mmmm yyyy" )
+			        & IF ( NOT ISBLANK ( Prov ), ". " & FORMAT ( Prov, "mmmm yyyy" ) & " onward is provisional.", "." )
+			        & " Values NZD FOB."
+		displayFolder: Info
+		lineageTag: c17700ed-dc7f-4df6-8967-3a7f368ff6a5
+
+	measure 'Countries Count' = DISTINCTCOUNT ( Exports[Country] )
+		formatString: #,0
+		displayFolder: Info
+		lineageTag: a34cb22e-eeaa-4286-a671-5806f0c08ad5
+
+	measure 'HS10 Count' = DISTINCTCOUNT ( Exports[HS10] )
+		formatString: #,0
+		displayFolder: Info
+		lineageTag: 112c655b-bec2-44fb-8fd6-6da42c76a572
+
+	column x
+		isHidden
+		lineageTag: a688d9d9-f13d-4582-923a-e79379eae418
+		isNameInferred
+		sourceColumn: [x]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "x", BLANK () )
+

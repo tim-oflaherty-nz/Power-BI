@@ -1,0 +1,87 @@
+/// Monthly NZ imports by HS10 item and country of origin. Values NZD.
+table Imports
+	lineageTag: 7ab79063-4fd7-4828-9de7-99918ffcbce3
+
+	column MonthDate
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: 7ea1de7a-88b3-42ca-af12-07003a99f6ff
+		summarizeBy: none
+		sourceColumn: MonthDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column HS10
+		dataType: string
+		isHidden
+		lineageTag: d4aeb91f-b45f-405b-a5d2-1983182b8f9f
+		summarizeBy: none
+		sourceColumn: HS10
+
+	column Country
+		dataType: string
+		isHidden
+		lineageTag: 9ffc29a6-c720-44f2-9d8d-a3450ebc9142
+		summarizeBy: none
+		sourceColumn: Country
+
+	/// Unit of measure for Qty (blank for value-only items)
+	column UOM
+		dataType: string
+		lineageTag: 66f3f465-1e8a-4d63-8168-69cffe9b3fae
+		summarizeBy: none
+		sourceColumn: UOM
+
+	column VFD
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: c83763c7-ff14-4842-9317-b0179fecd262
+		summarizeBy: sum
+		sourceColumn: VFD
+
+	column CIF
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: fea4aeeb-731b-4465-b57f-0879af18471d
+		summarizeBy: sum
+		sourceColumn: CIF
+
+	column Qty
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 6ad53108-d522-43bb-a653-523128f5aa29
+		summarizeBy: sum
+		sourceColumn: Qty
+
+	column Status
+		dataType: string
+		lineageTag: 4c52855b-87e9-42cd-a7ff-6d252af9dd99
+		summarizeBy: none
+		sourceColumn: Status
+
+	partition Imports = m
+		mode: import
+		source =
+				let
+				    Source = ImportsRaw,
+				    ToNum = (t as nullable text) as nullable number =>
+				        let s = if t = null then "" else Text.Trim(Text.Remove(t, {",", " "})) in
+				        if s = "" then null else Number.FromText(s, "en-US"),
+				    Added = Table.AddColumn(Source, "MonthDate", each #date(Number.FromText(Text.Start([month], 4)), Number.FromText(Text.End([month], 2)), 1), type date),
+				    HS = Table.AddColumn(Added, "HS10", each Text.PadStart(Text.Trim([hs]), 10, "0"), type text),
+				    Ctry = Table.AddColumn(HS, "Country", each if [country] = "Naoero" then "Nauru" else [country], type text),
+				    UOM = Table.AddColumn(Ctry, "UOM", each if Text.Trim([uom]) = "" then null else Text.Trim([uom]), type text),
+				    VFD = Table.AddColumn(UOM, "VFD", each ToNum([vfd]), Int64.Type),
+				    CIF = Table.AddColumn(VFD, "CIF", each ToNum([cif]), Int64.Type),
+				    Qty = Table.AddColumn(CIF, "Qty", each ToNum([qty]), type number),
+				    Status = Table.AddColumn(Qty, "Status", each [status], type text),
+				    Result = Table.SelectColumns(Status, {"MonthDate", "HS10", "Country", "UOM", "VFD", "CIF", "Qty", "Status"})
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+
