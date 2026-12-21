@@ -1,0 +1,6 @@
+VAR LFY = [Last Full Year]
+RETURN
+    CALCULATE (
+        AVERAGEX ( VALUES ( 'Date'[Year Month Key] ), [Trade Balance] ),
+        'Date'[Year] <= LFY
+    )

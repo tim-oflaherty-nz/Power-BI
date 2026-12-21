@@ -1,0 +1,1 @@
+VAR R = [Imports Rank (country)] RETURN IF ( NOT ISBLANK ( R ) && R <= 5, [Imports Window Value] )

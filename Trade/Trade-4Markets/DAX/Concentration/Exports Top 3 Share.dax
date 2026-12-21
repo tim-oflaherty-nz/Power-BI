@@ -1,0 +1,3 @@
+VAR Tot = CALCULATE ( [Total Exports FOB], REMOVEFILTERS ( Country ) )
+VAR Best = SUMX ( TOPN ( 3, ALL ( Country[Country] ), [Total Exports FOB] ), [Total Exports FOB] )
+RETURN DIVIDE ( Best, Tot )

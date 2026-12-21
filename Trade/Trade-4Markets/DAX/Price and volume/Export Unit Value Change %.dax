@@ -1,0 +1,1 @@
+IF ( NOT ISBLANK ( [Export Unit Value Latest 12m] ) && NOT ISBLANK ( [Export Unit Value Compare 12m] ), DIVIDE ( [Export Unit Value Latest 12m], [Export Unit Value Compare 12m] ) - 1 )

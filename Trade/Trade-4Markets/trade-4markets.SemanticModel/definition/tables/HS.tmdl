@@ -1,0 +1,106 @@
+/// HS product hierarchy from both import and export files. Older codes not in the current HSC10 classification take descriptions from the trade files.
+table HS
+	lineageTag: a8e5da91-d9ff-5d1e-ab60-4fa3a0308d7e
+
+	column HS10
+		dataType: string
+		isKey
+		lineageTag: 2f363181-ee7e-534c-93eb-6f3e51193b40
+		summarizeBy: none
+		sourceColumn: HS10
+
+	column Description
+		dataType: string
+		lineageTag: 2f6fa61e-67f9-5026-8f4d-b9801758c415
+		summarizeBy: none
+		sourceColumn: Description
+
+	column 'Chapter Code'
+		dataType: string
+		lineageTag: a8268860-95a4-51a9-8eec-a03059d0a101
+		summarizeBy: none
+		sourceColumn: Chapter Code
+
+	column 'Heading Code'
+		dataType: string
+		lineageTag: 503f8cfb-405e-54da-bfe5-f7895c002423
+		summarizeBy: none
+		sourceColumn: Heading Code
+
+	column 'Subheading Code'
+		dataType: string
+		lineageTag: 28b3cbc0-f01e-5c2b-abfe-424bfe177bd4
+		summarizeBy: none
+		sourceColumn: Subheading Code
+
+	column Chapter
+		dataType: string
+		lineageTag: 9ad25cbe-b396-51f6-8630-f2529471d6e7
+		summarizeBy: none
+		sourceColumn: Chapter
+
+	column Heading
+		dataType: string
+		lineageTag: 5d049d2d-3405-52e3-8bbe-47289f5f81f0
+		summarizeBy: none
+		sourceColumn: Heading
+
+	column Subheading
+		dataType: string
+		lineageTag: 7139ad62-788f-5890-9642-952aae149207
+		summarizeBy: none
+		sourceColumn: Subheading
+
+	column 'HS10 Item'
+		dataType: string
+		lineageTag: 39396955-3f97-5b4d-9e72-aae49bb64771
+		summarizeBy: none
+		sourceColumn: HS10 Item
+
+	column 'In Current HS'
+		dataType: boolean
+		lineageTag: d464d27d-b11f-5e2f-8a49-3ca5fdc25cd6
+		summarizeBy: none
+		sourceColumn: In Current HS
+
+	/// Big Five export sectors: meat (02), dairy (04), meat preparations (16), forestry (44), pulp and paper (47 and 48)
+	column 'Big Five Group'
+		dataType: string
+		lineageTag: e5328416-45ff-570e-b0cb-30a5aeb6f129
+		summarizeBy: none
+		sourceColumn: Big Five Group
+
+	column 'Big Five'
+		dataType: string
+		lineageTag: b5e936c3-8953-5c11-9281-ffe4b1103bc6
+		summarizeBy: none
+		sourceColumn: Big Five
+
+	partition HS = m
+		mode: import
+		source =
+				let
+				    Imp = Table.SelectColumns(ImportsRaw, {"month", "hs", "hs_desc"}),
+				    Exp = Table.SelectColumns(ExportsRaw, {"month", "hs", "hs_desc"}),
+				    Source = Table.Combine({Imp, Exp}),
+				    Keyed = Table.AddColumn(Source, "HS10", each Text.PadStart(Text.Trim([hs]), 10, "0"), type text),
+				    Latest = Table.Group(Keyed, {"HS10"}, {{"Description", each Table.Max(_, "month")[hs_desc], type text}}),
+				    Ref = Table.Buffer(HSC10Ref),
+				    RefRecord = Record.FromList(Ref[Descriptor], Ref[CodeP]),
+				    Get = (code as text) as nullable text => Record.FieldOrDefault(RefRecord, code, null),
+				    Ch = Table.AddColumn(Latest, "Chapter Code", each Text.Start([HS10], 2), type text),
+				    Hd = Table.AddColumn(Ch, "Heading Code", each Text.Start([HS10], 4), type text),
+				    Sh = Table.AddColumn(Hd, "Subheading Code", each Text.Start([HS10], 6), type text),
+				    ChD = Table.AddColumn(Sh, "Chapter", each [Chapter Code] & " " & (Get([Chapter Code]) ?? "(not in current HS)"), type text),
+				    HdD = Table.AddColumn(ChD, "Heading", each [Heading Code] & " " & (Get([Heading Code]) ?? "(not in current HS)"), type text),
+				    ShD = Table.AddColumn(HdD, "Subheading", each [Subheading Code] & " " & (Get([Subheading Code]) ?? "(not in current HS)"), type text),
+				    Item = Table.AddColumn(ShD, "HS10 Item", each [HS10] & " " & [Description], type text),
+				    Current = Table.AddColumn(Item, "In Current HS", each Get([HS10]) <> null, type logical),
+				    Grp = Table.AddColumn(Current, "Big Five Group", each
+				        let c = [Chapter Code] in
+				        if c = "02" then "Meat" else if c = "04" then "Dairy" else if c = "16" then "Meat preparations"
+				        else if c = "44" then "Forestry" else if c = "47" or c = "48" then "Pulp and paper" else "Other", type text),
+				    Flag = Table.AddColumn(Grp, "Big Five", each if [Big Five Group] = "Other" then "Other" else "Big Five", type text)
+				in
+				    Flag
+

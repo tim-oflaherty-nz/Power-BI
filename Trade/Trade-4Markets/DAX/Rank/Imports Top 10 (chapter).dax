@@ -1,0 +1,1 @@
+VAR R = [Imports Rank (chapter)] RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Imports Window Value] )

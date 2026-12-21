@@ -1,0 +1,6 @@
+VAR V = [Total Exports FOB]
+RETURN
+    IF (
+        NOT ISBLANK ( V ),
+        RANKX ( FILTER ( ALLSELECTED ( HS[Chapter] ), NOT ISBLANK ( [Total Exports FOB] ) ), [Total Exports FOB], V, DESC, DENSE )
+    )

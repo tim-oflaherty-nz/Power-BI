@@ -1,0 +1,6 @@
+VAR LFY = [Last Full Year]
+VAR Late =
+    CALCULATE ( [Imports Value], 'Date'[Month Number] >= 10, 'Date'[Year] <= LFY ) / 3
+VAR Early =
+    CALCULATE ( [Imports Value], 'Date'[Month Number] <= 9, 'Date'[Year] <= LFY ) / 9
+RETURN DIVIDE ( Late, Early )

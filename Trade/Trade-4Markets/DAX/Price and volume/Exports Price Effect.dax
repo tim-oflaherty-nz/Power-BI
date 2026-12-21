@@ -1,0 +1,10 @@
+SUMX (
+    SUMMARIZE ( Exports, Exports[HS10], Exports[UOM], Exports[Country] ),
+    VAR V1 = CALCULATE ( [Total Exports FOB], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Window End], -12 ) && 'Date'[Date] <= [Window End] ) )
+    VAR Q1 = CALCULATE ( SUM ( Exports[TotalQty] ), REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Window End], -12 ) && 'Date'[Date] <= [Window End] ) )
+    VAR V0 = CALCULATE ( [Total Exports FOB], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Compare End], -12 ) && 'Date'[Date] <= [Compare End] ) )
+    VAR Q0 = CALCULATE ( SUM ( Exports[TotalQty] ), REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Compare End], -12 ) && 'Date'[Date] <= [Compare End] ) )
+    VAR P1 = DIVIDE ( V1, Q1 )
+    VAR P0 = DIVIDE ( V0, Q0 )
+    RETURN IF ( Q1 > 0 && Q0 > 0 && P0 > 0 && P1 >= P0 / 5 && P1 <= P0 * 5, ( P1 - P0 ) * Q1 )
+)

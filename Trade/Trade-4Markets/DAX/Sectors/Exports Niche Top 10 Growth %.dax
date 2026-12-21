@@ -1,0 +1,2 @@
+VAR R = [Exports Niche Growth Rank]
+RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Exports Niche Change %] )

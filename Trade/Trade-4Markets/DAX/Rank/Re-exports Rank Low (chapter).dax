@@ -1,0 +1,6 @@
+VAR V = [Re-exports Window Value]
+RETURN
+    IF (
+        NOT ISBLANK ( V ) && V > 0,
+        RANKX ( FILTER ( ALLSELECTED ( HS[Chapter] ), [Re-exports Window Value] > 0 ), [Re-exports Window Value], V, ASC, DENSE )
+    )

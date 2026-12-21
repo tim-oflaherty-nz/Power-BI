@@ -1,0 +1,6 @@
+VAR C = [Balance Change]
+RETURN
+    IF (
+        NOT ISBLANK ( C ),
+        RANKX ( FILTER ( ALLSELECTED ( Country[Country] ), NOT ISBLANK ( [Balance Change] ) ), ABS ( [Balance Change] ), ABS ( C ), DESC, DENSE )
+    )

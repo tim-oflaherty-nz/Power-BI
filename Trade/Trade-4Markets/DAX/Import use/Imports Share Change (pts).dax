@@ -1,0 +1,1 @@
+VAR L = [Imports Share Latest 12m] VAR C = [Imports Share Compare 12m] RETURN IF ( NOT ISBLANK ( L ) && NOT ISBLANK ( C ), ( L - C ) * 100 )

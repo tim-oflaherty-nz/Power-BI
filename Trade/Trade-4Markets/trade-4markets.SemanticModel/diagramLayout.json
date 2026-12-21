@@ -1,0 +1,165 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 857.96927261992732,
+            "y": 358.00496974088514
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "4b20e0f4-2339-50ab-abe4-6281a8e68ab8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 862.00993948177029
+          },
+          "nodeIndex": "Country",
+          "nodeLineageTag": "9cd9139a-bae8-5870-aa4d-5d534624f4ad",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 623.96927261992744,
+            "y": 366.77603582659526
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "e46dc8a1-9c1e-52a1-9ccb-e256ffe7bae2",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 51.325111810953885,
+            "y": 303.65282649247234
+          },
+          "nodeIndex": "Exports",
+          "nodeLineageTag": "be5994e5-02ff-5aac-ab53-226b008db679",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 222.026825767601,
+            "y": -50
+          },
+          "nodeIndex": "HS",
+          "nodeLineageTag": "a8e5da91-d9ff-5d1e-ab60-4fa3a0308d7e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1141.9692726199273,
+            "y": 408.00496974088514
+          },
+          "nodeIndex": "Import Basis",
+          "nodeLineageTag": "410b7c57-341f-5125-9b91-7e02464cd87e",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.01556814919161,
+            "y": 606.04216206084914
+          },
+          "nodeIndex": "Imports",
+          "nodeLineageTag": "1f3bead2-3959-5b32-84ee-f5ff7058d725",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1425.9692726199273,
+            "y": 444.00496974088514
+          },
+          "nodeIndex": "Min Base",
+          "nodeLineageTag": "737fdab2-3b51-5f58-a457-003c59f11e39",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1709.9692726199273,
+            "y": 444.00496974088514
+          },
+          "nodeIndex": "Period",
+          "nodeLineageTag": "54fd998e-2c0d-5762-bac3-16d4daa9b790",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1993.9692726199273,
+            "y": 408.00496974088514
+          },
+          "nodeIndex": "Window Basis",
+          "nodeLineageTag": "62f26d78-f345-5bc3-8cbc-fb5459a9e123",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2227.9692726199273,
+            "y": 408.00496974088514
+          },
+          "nodeIndex": "BEC",
+          "nodeLineageTag": "75496951-aef7-5cbf-a771-e66d35c0cc65",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

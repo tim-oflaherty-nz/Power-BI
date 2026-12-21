@@ -1,0 +1,98 @@
+/// Monthly NZ imports by HS10 item and country of origin. Values NZD.
+table Imports
+	lineageTag: 1f3bead2-3959-5b32-84ee-f5ff7058d725
+
+	column MonthDate
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: 7c40a0e7-5a8f-5111-8bd6-c7680177c37d
+		summarizeBy: none
+		sourceColumn: MonthDate
+
+	column HS10
+		dataType: string
+		isHidden
+		lineageTag: b287fe68-1b99-51a2-b262-2d23d3bd35b8
+		summarizeBy: none
+		sourceColumn: HS10
+
+	column Country
+		dataType: string
+		isHidden
+		lineageTag: cbac8cae-5b31-5442-a6aa-65288a927f8b
+		summarizeBy: none
+		sourceColumn: Country
+
+	/// Unit of measure for Qty (blank for value-only items)
+	column UOM
+		dataType: string
+		lineageTag: 94bb6238-8a45-5459-9cb1-d4a6f2ae2735
+		summarizeBy: none
+		sourceColumn: UOM
+
+	column VFD
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 411f6c1b-07d0-5393-894d-4dc93bcd5646
+		summarizeBy: sum
+		sourceColumn: VFD
+
+	column CIF
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 8f2a3427-4196-5d2b-b6e1-02f9abf1eb01
+		summarizeBy: sum
+		sourceColumn: CIF
+
+	column Qty
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 036c003a-825d-5ec4-8257-cbb76490a1e4
+		summarizeBy: sum
+		sourceColumn: Qty
+
+	column Status
+		dataType: string
+		lineageTag: 2e92588c-79fd-595b-a197-37e1d8ae8784
+		summarizeBy: none
+		sourceColumn: Status
+
+	/// BEC code from the WITS concordance for the HS version in force that year. U where the HS6 code is not in the concordance.
+	column BEC
+		dataType: string
+		isHidden
+		lineageTag: 33cdee6a-0923-5495-8455-cd6d3f3c482d
+		summarizeBy: none
+		sourceColumn: BEC
+
+	partition Imports = m
+		mode: import
+		source =
+				let
+				    Source = ImportsRaw,
+				    ToNum = (t as nullable text) as nullable number =>
+				        let s = if t = null then "" else Text.Trim(Text.Remove(t, {",", " "})) in
+				        if s = "" then null else Number.FromText(s, "en-US"),
+				    Added = Table.AddColumn(Source, "MonthDate", each #date(Number.FromText(Text.Start([month], 4)), Number.FromText(Text.End([month], 2)), 1), type date),
+				    HS = Table.AddColumn(Added, "HS10", each Text.PadStart(Text.Trim([hs]), 10, "0"), type text),
+				    Ctry = Table.AddColumn(HS, "Country", each if [country] = "Naoero" then "Nauru" else [country], type text),
+				    UOM = Table.AddColumn(Ctry, "UOM", each if Text.Trim([uom]) = "" then null else Text.Trim([uom]), type text),
+				    VFD = Table.AddColumn(UOM, "VFD", each ToNum([vfd]), Int64.Type),
+				    CIF = Table.AddColumn(VFD, "CIF", each ToNum([cif]), Int64.Type),
+				    Qty = Table.AddColumn(CIF, "Qty", each ToNum([qty]), type number),
+				    Status = Table.AddColumn(Qty, "Status", each [status], type text),
+				    BECBuf = Table.Buffer(BECRef),
+				    BECKey = Table.AddColumn(Status, "BECKey", each (if Date.Year([MonthDate]) < 2017 then "HS2012" else if Date.Year([MonthDate]) < 2022 then "HS2017" else "HS2022") & "|" & Text.Start([HS10], 6), type text),
+				    Joined = Table.NestedJoin(BECKey, {"BECKey"}, BECBuf, {"Key"}, "B", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(Joined, "B", {"BEC"}, {"BEC"}),
+				    Coded = Table.ReplaceValue(Expanded, null, "U", Replacer.ReplaceValue, {"BEC"}),
+				    Result = Table.SelectColumns(Coded, {"MonthDate", "HS10", "Country", "UOM", "VFD", "CIF", "Qty", "Status", "BEC"})
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

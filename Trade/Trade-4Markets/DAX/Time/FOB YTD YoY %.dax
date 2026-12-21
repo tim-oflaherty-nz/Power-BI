@@ -1,0 +1,1 @@
+DIVIDE ( [Total Exports FOB YTD] - [Total Exports FOB PY YTD], ABS ( [Total Exports FOB PY YTD] ) )

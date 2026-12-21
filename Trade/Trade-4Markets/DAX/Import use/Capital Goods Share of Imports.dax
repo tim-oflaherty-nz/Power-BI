@@ -1,0 +1,1 @@
+DIVIDE ( CALCULATE ( [Imports Window Value], REMOVEFILTERS ( BEC ), BEC[Broad Category] = "Capital goods" ), CALCULATE ( [Imports Window Value], REMOVEFILTERS ( BEC ) ) )

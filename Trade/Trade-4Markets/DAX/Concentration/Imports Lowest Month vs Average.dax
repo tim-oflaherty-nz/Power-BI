@@ -1,0 +1,2 @@
+VAR Months = CALCULATETABLE ( VALUES ( 'Date'[Year Month Key] ), REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] >= [Window Start] && 'Date'[Date] <= [Window End] ) )
+RETURN DIVIDE ( MINX ( Months, [Imports Value] ), AVERAGEX ( Months, [Imports Value] ) ) - 1

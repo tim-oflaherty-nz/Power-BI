@@ -1,0 +1,3 @@
+VAR R = [Total Trade Rank (chapter)]
+VAR RL = [Total Trade Rank Low (chapter)]
+RETURN IF ( ( NOT ISBLANK ( R ) && R <= 5 ) || ( NOT ISBLANK ( RL ) && RL <= 5 ), [Total Trade Window Value] )

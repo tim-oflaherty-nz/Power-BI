@@ -1,0 +1,3 @@
+VAR R = [Imports Rank (chapter)]
+VAR RL = [Imports Rank Low (chapter)]
+RETURN IF ( ( NOT ISBLANK ( R ) && R <= 5 ) || ( NOT ISBLANK ( RL ) && RL <= 5 ), [Imports Window Value] )

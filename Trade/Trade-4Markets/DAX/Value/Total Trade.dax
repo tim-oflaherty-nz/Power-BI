@@ -1,0 +1,3 @@
+VAR E = [Total Exports FOB]
+VAR I = [Imports Value]
+RETURN IF ( ISBLANK ( E ) && ISBLANK ( I ), BLANK (), COALESCE ( E, 0 ) + COALESCE ( I, 0 ) )

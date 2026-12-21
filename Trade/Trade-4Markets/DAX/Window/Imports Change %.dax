@@ -1,0 +1,2 @@
+VAR C = [Imports Compare 12m]
+RETURN IF ( ABS ( C ) >= [Min Base Value], DIVIDE ( [Imports Change], ABS ( C ) ) )

@@ -1,0 +1,1 @@
+CALCULATE ( DISTINCTCOUNT ( Exports[Country] ), REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] >= [Window Start] && 'Date'[Date] <= [Window End] ) )

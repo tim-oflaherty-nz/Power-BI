@@ -1,0 +1,1 @@
+DIVIDE ( [Trade Balance] - [Trade Balance PY], ABS ( [Trade Balance PY] ) )

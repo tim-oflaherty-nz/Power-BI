@@ -1,0 +1,1 @@
+CALCULATE ( [Imports Value], DATESYTD ( 'Date'[Date] ) )

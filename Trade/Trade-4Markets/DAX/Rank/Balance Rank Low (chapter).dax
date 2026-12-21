@@ -1,0 +1,6 @@
+VAR V = [Balance Window Value]
+RETURN
+    IF (
+        NOT ISBLANK ( V ) && NOT ISBLANK ( V ),
+        RANKX ( FILTER ( ALLSELECTED ( HS[Chapter] ), NOT ISBLANK ( [Balance Window Value] ) ), [Balance Window Value], V, ASC, DENSE )
+    )

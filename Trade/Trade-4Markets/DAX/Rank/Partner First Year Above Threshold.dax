@@ -1,0 +1,8 @@
+MINX (
+    FILTER (
+        ALL ( 'Date'[Year] ),
+        VAR Y = 'Date'[Year]
+        RETURN CALCULATE ( [Total Trade], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = Y ) >= [Emerging Threshold]
+    ),
+    'Date'[Year]
+)

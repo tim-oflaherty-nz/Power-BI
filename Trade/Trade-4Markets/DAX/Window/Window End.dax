@@ -1,0 +1,7 @@
+VAR L = [Latest Data Month]
+RETURN
+    IF (
+        [Sel Window] = "Calendar years",
+        DATE ( [Last Full Year], 12, 31 ),
+        EOMONTH ( L, 0 )
+    )

@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "v21TabCat",
+  "position": {
+    "x": 813,
+    "y": 360,
+    "z": 14000,
+    "height": 340,
+    "width": 1077,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BEC"
+                    }
+                  },
+                  "Property": "Broad Category"
+                }
+              },
+              "queryRef": "BEC.Broad Category",
+              "nativeQueryRef": "Broad Category"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Imports Window Value"
+                }
+              },
+              "queryRef": "_Measures.Imports Window Value",
+              "nativeQueryRef": "Imports Window Value"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Imports Share of Window"
+                }
+              },
+              "queryRef": "_Measures.Imports Share of Window",
+              "nativeQueryRef": "Imports Share of Window"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Imports Latest 12m"
+                }
+              },
+              "queryRef": "_Measures.Imports Latest 12m",
+              "nativeQueryRef": "Imports Latest 12m"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Imports Change %"
+                }
+              },
+              "queryRef": "_Measures.Imports Change %",
+              "nativeQueryRef": "Imports Change %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Imports Share Change (pts)"
+                }
+              },
+              "queryRef": "_Measures.Imports Share Change (pts)",
+              "nativeQueryRef": "Imports Share Change (pts)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'End use categories: selected years'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

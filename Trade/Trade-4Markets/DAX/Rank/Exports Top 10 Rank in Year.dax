@@ -1,0 +1,2 @@
+VAR R = [Exports Rank in Year]
+RETURN IF ( NOT ISBLANK ( R ) && R <= 10, R )

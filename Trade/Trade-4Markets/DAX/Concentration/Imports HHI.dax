@@ -1,0 +1,2 @@
+VAR Tot = CALCULATE ( [Imports Value], REMOVEFILTERS ( Country ) )
+RETURN SUMX ( ALL ( Country[Country] ), VAR S = DIVIDE ( [Imports Value], Tot ) RETURN S * S ) * 10000

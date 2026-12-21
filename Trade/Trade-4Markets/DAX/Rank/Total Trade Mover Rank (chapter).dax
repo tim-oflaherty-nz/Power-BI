@@ -1,0 +1,6 @@
+VAR C = [Total Trade Change]
+RETURN
+    IF (
+        NOT ISBLANK ( C ),
+        RANKX ( FILTER ( ALLSELECTED ( HS[Chapter] ), NOT ISBLANK ( [Total Trade Change] ) ), ABS ( [Total Trade Change] ), ABS ( C ), DESC, DENSE )
+    )

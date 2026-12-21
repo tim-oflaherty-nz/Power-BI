@@ -1,0 +1,6 @@
+VAR V = [Total Trade Window Value]
+RETURN
+    IF (
+        NOT ISBLANK ( V ) && V > 0,
+        RANKX ( FILTER ( ALLSELECTED ( HS[Chapter] ), [Total Trade Window Value] > 0 ), [Total Trade Window Value], V, ASC, DENSE )
+    )

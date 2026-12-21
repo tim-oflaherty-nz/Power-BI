@@ -1,0 +1,1754 @@
+/// Report measures
+table _Measures
+	lineageTag: 4b20e0f4-2339-50ab-abe4-6281a8e68ab8
+
+	/// Years chosen in the Period slicer. Defaults to 1.
+	measure 'Sel Years' = SELECTEDVALUE ( Period[Years], 1 )
+		formatString: 0
+		displayFolder: Selection
+		lineageTag: 6423d7f8-209d-5af5-ab62-f53083975a30
+
+	/// Window basis chosen in the slicer. Defaults to rolling 12 months.
+	measure 'Sel Window' = SELECTEDVALUE ( 'Window Basis'[Basis], "Rolling 12 months" )
+		displayFolder: Selection
+		lineageTag: d1accee8-776f-52b6-8db1-e27c0789906e
+
+	/// Import valuation chosen in the slicer. Defaults to CIF.
+	measure 'Sel Import Basis' = SELECTEDVALUE ( 'Import Basis'[Basis], "CIF" )
+		displayFolder: Selection
+		lineageTag: c476234b-c2e9-5f9b-905b-0a2922377e2f
+
+	/// Smallest comparison-period value for which a percentage change is shown. Defaults to none.
+	measure 'Min Base Value' = SELECTEDVALUE ( 'Min Base'[Value], 0 )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Selection
+		lineageTag: 6cb4e5f3-f14b-5aba-b999-2f09368df09a
+
+	measure 'Latest Data Month' =
+			MAX (
+			    CALCULATE ( MAX ( Imports[MonthDate] ), REMOVEFILTERS () ),
+			    CALCULATE ( MAX ( Exports[MonthDate] ), REMOVEFILTERS () )
+			)
+		formatString: mmmm yyyy
+		displayFolder: Info
+		lineageTag: 920f4c5c-d618-57f0-966d-9cf39d1cf278
+
+	/// Latest calendar year with all 12 months loaded
+	measure 'Last Full Year' =
+			VAR L = [Latest Data Month]
+			RETURN IF ( MONTH ( L ) = 12, YEAR ( L ), YEAR ( L ) - 1 )
+		formatString: 0
+		displayFolder: Info
+		lineageTag: 97a7e75a-cae4-5403-8556-51890a6dad33
+
+	/// Last day of the window. Rolling: end of the latest month with data. Calendar years: 31 December of the last full year.
+	measure 'Window End' =
+			VAR L = [Latest Data Month]
+			RETURN
+			    IF (
+			        [Sel Window] = "Calendar years",
+			        DATE ( [Last Full Year], 12, 31 ),
+			        EOMONTH ( L, 0 )
+			    )
+		formatString: d mmm yyyy
+		displayFolder: Window
+		lineageTag: 3fb7362c-0b93-5002-b3b1-37b17c318721
+
+	/// First day of the selected number of years ending at the window end
+	measure 'Window Start' = EOMONTH ( [Window End], -12 * [Sel Years] ) + 1
+		formatString: d mmm yyyy
+		displayFolder: Window
+		lineageTag: 6d8456f8-02e9-5c69-a868-73de499dfadc
+
+	/// End of the 12 months used as the comparison for change measures: the selected number of years before the window end
+	measure 'Compare End' = EOMONTH ( [Window End], -12 * [Sel Years] )
+		formatString: d mmm yyyy
+		displayFolder: Window
+		lineageTag: b7888573-804a-5f1a-94c3-c3d54296c5e4
+
+	measure 'Provisional Exports FOB' = CALCULATE ( [Total Exports FOB], Exports[Status] = "Provisional" )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Info
+		lineageTag: 0e4cfb16-cac9-5bb3-8a98-54dd84e3f7db
+
+	measure 'Provisional Imports Value' = CALCULATE ( [Imports Value], Imports[Status] = "Provisional" )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Info
+		lineageTag: 98e302fe-5bc4-5063-8b06-f20b3731ff63
+
+	measure 'Data Note' =
+			VAR Latest = [Latest Data Month]
+			VAR Prov =
+			    COALESCE (
+			        CALCULATE ( MIN ( Imports[MonthDate] ), Imports[Status] = "Provisional", REMOVEFILTERS () ),
+			        CALCULATE ( MIN ( Exports[MonthDate] ), Exports[Status] = "Provisional", REMOVEFILTERS () )
+			    )
+			RETURN
+			    "Data to " & FORMAT ( Latest, "mmmm yyyy" )
+			        & IF ( NOT ISBLANK ( Prov ), ". " & FORMAT ( Prov, "mmmm yyyy" ) & " onward is provisional.", "." )
+			        & " Values NZD. Exports FOB, imports " & [Sel Import Basis] & ". Scope: Singapore, Indonesia, Malaysia and Viet Nam only."
+		displayFolder: Info
+		lineageTag: 5a26a26c-cd2c-5d85-8ca9-133f8b3ffe23
+
+	measure 'Countries Count' = DISTINCTCOUNT ( Country[Country] )
+		formatString: #,0
+		displayFolder: Info
+		lineageTag: b78853d4-9d80-56a6-a990-6b27475d4d61
+
+	/// Domestic exports plus re-exports, NZD FOB
+	measure 'Total Exports FOB' = SUM ( Exports[TotalFOB] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Value
+		lineageTag: 14ebd4db-6fb4-5d9c-a428-265b7f11ed61
+
+	/// Exports of New Zealand-produced goods, NZD FOB
+	measure 'Domestic Exports FOB' = SUM ( Exports[DomesticFOB] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Value
+		lineageTag: 97431fd2-cb9f-5754-9dfb-b9923c20f50e
+
+	/// Goods imported and then exported without substantial change, NZD FOB
+	measure 'Re-exports FOB' = SUM ( Exports[ReexportFOB] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Value
+		lineageTag: b3571e88-1404-5dad-8499-d9d71df1de15
+
+	measure 'Re-export Share %' = DIVIDE ( [Re-exports FOB], [Total Exports FOB] )
+		formatString: 0.0%
+		displayFolder: Value
+		lineageTag: cc494379-29f8-561e-856a-0e2967a96033
+
+	/// Cost, insurance and freight value, NZD
+	measure 'Imports CIF' = SUM ( Imports[CIF] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Value
+		lineageTag: 96ae5464-e91a-5a3b-8391-e99675447b4f
+
+	/// Value for duty, NZD
+	measure 'Imports VFD' = SUM ( Imports[VFD] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Value
+		lineageTag: 60754bbd-aad9-5f48-a6c7-56bc8a26fd88
+
+	/// Imports on the basis chosen in the Import basis slicer (CIF or VFD)
+	measure 'Imports Value' = IF ( [Sel Import Basis] = "VFD", [Imports VFD], [Imports CIF] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Value
+		lineageTag: ddde3cb1-1ed9-594d-8c14-90b34271204a
+
+	measure 'Freight and Insurance' = [Imports CIF] - [Imports VFD]
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Value
+		lineageTag: 8242bba6-48c1-51a9-b80d-c7a2cc2f8b89
+
+	/// Approximate freight and insurance as a share of value for duty
+	measure 'Freight Gap %' = DIVIDE ( [Freight and Insurance], [Imports VFD] )
+		formatString: 0.0%
+		displayFolder: Value
+		lineageTag: 7f097b66-36e2-5a31-b126-808b9ad24432
+
+	/// Exports FOB less imports on the chosen basis (CIF or VFD). Positive is a surplus.
+	measure 'Trade Balance' =
+			VAR E = [Total Exports FOB]
+			VAR I = [Imports Value]
+			RETURN IF ( ISBLANK ( E ) && ISBLANK ( I ), BLANK (), COALESCE ( E, 0 ) - COALESCE ( I, 0 ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Value
+		lineageTag: 64176c29-8114-5cd9-94f8-9508b4e9072b
+
+	/// Exports FOB plus imports on the chosen basis
+	measure 'Total Trade' =
+			VAR E = [Total Exports FOB]
+			VAR I = [Imports Value]
+			RETURN IF ( ISBLANK ( E ) && ISBLANK ( I ), BLANK (), COALESCE ( E, 0 ) + COALESCE ( I, 0 ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Value
+		lineageTag: 27e7bb66-dd7d-5643-8f04-612b8fed8502
+
+	/// Total exports quantity. Only returns a value when a single unit of measure is in context
+	measure 'Export Quantity' = IF ( HASONEVALUE ( Exports[UOM] ), SUM ( Exports[TotalQty] ) )
+		formatString: #,0
+		displayFolder: Value
+		lineageTag: dd820245-28d3-5a17-bb66-18ccc0614ed8
+
+	/// Imports quantity. Only returns a value when a single unit of measure is in context
+	measure 'Import Quantity' = IF ( HASONEVALUE ( Imports[UOM] ), SUM ( Imports[Qty] ) )
+		formatString: #,0
+		displayFolder: Value
+		lineageTag: bbe1eafb-86a2-5049-b7b1-202e5a12cdb5
+
+	measure 'FOB Share %' = DIVIDE ( [Total Exports FOB], CALCULATE ( [Total Exports FOB], ALLSELECTED ( HS ), ALLSELECTED ( Country ) ) )
+		formatString: 0.0%
+		displayFolder: Value
+		lineageTag: c57a91d8-345a-55cd-973a-ec78c887481a
+
+	measure 'Imports Share %' = DIVIDE ( [Imports Value], CALCULATE ( [Imports Value], ALLSELECTED ( HS ), ALLSELECTED ( Country ) ) )
+		formatString: 0.0%
+		displayFolder: Value
+		lineageTag: 740f0365-66ba-5d46-a11e-18726a34b7ba
+
+	measure 'Total Exports FOB PY' = CALCULATE ( [Total Exports FOB], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Time
+		lineageTag: 455512b8-c3dd-537a-9e3d-bb9a105c1a4d
+
+	measure 'FOB YoY %' = DIVIDE ( [Total Exports FOB] - [Total Exports FOB PY], ABS ( [Total Exports FOB PY] ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time
+		lineageTag: 2dc15084-b7a8-557e-9321-bec81235caea
+
+	measure 'Total Exports FOB YTD' = CALCULATE ( [Total Exports FOB], DATESYTD ( 'Date'[Date] ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Time
+		lineageTag: 023974f0-c018-5904-ab97-b17fd2522d9c
+
+	/// Prior-year YTD, capped at the latest month with data so a part year compares like for like
+	measure 'Total Exports FOB PY YTD' =
+			VAR Latest = [Latest Data Month]
+			VAR Cap = IF ( MAX ( 'Date'[Year] ) = YEAR ( Latest ), MONTH ( Latest ), 12 )
+			RETURN
+			    CALCULATE ( [Total Exports FOB], DATESYTD ( SAMEPERIODLASTYEAR ( 'Date'[Date] ) ), 'Date'[Month Number] <= Cap )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Time
+		lineageTag: 109dc1d0-4c99-5923-8db7-130bebb24520
+
+	measure 'FOB YTD YoY %' = DIVIDE ( [Total Exports FOB YTD] - [Total Exports FOB PY YTD], ABS ( [Total Exports FOB PY YTD] ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time
+		lineageTag: 7718d7b2-4d74-5d04-8532-ca019ad4482c
+
+	measure 'Total Exports FOB Rolling 12m' = CALCULATE ( [Total Exports FOB], DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -12, MONTH ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Time
+		lineageTag: 181f931b-b191-5038-8ba4-27ea9c7e3ace
+
+	measure 'Imports Value PY' = CALCULATE ( [Imports Value], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Time
+		lineageTag: 94edd269-3de5-5ca7-b6c4-5338fc7611d3
+
+	measure 'Imports YoY %' = DIVIDE ( [Imports Value] - [Imports Value PY], ABS ( [Imports Value PY] ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time
+		lineageTag: 3167ec90-4636-595c-a4d0-56e658adfab5
+
+	measure 'Imports Value YTD' = CALCULATE ( [Imports Value], DATESYTD ( 'Date'[Date] ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Time
+		lineageTag: 9a8757e1-d284-54bd-a2e7-e7bdae3c76c5
+
+	/// Prior-year YTD, capped at the latest month with data so a part year compares like for like
+	measure 'Imports Value PY YTD' =
+			VAR Latest = [Latest Data Month]
+			VAR Cap = IF ( MAX ( 'Date'[Year] ) = YEAR ( Latest ), MONTH ( Latest ), 12 )
+			RETURN
+			    CALCULATE ( [Imports Value], DATESYTD ( SAMEPERIODLASTYEAR ( 'Date'[Date] ) ), 'Date'[Month Number] <= Cap )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Time
+		lineageTag: 80a58278-2ade-59cf-8cb8-acdd9089892b
+
+	measure 'Imports YTD YoY %' = DIVIDE ( [Imports Value YTD] - [Imports Value PY YTD], ABS ( [Imports Value PY YTD] ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time
+		lineageTag: bdfe077b-e30e-556c-85ee-50e7ffc08b87
+
+	measure 'Imports Value Rolling 12m' = CALCULATE ( [Imports Value], DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -12, MONTH ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Time
+		lineageTag: 20f85cc1-7df6-5b64-b9f9-cc9012f60811
+
+	measure 'Trade Balance PY' = CALCULATE ( [Trade Balance], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Time
+		lineageTag: d770fd80-f9e3-510f-9eed-952ca7eabca5
+
+	measure 'Trade Balance YoY %' = DIVIDE ( [Trade Balance] - [Trade Balance PY], ABS ( [Trade Balance PY] ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time
+		lineageTag: 5a90ead9-4731-53d1-8e3f-202789e5fca3
+
+	measure 'Trade Balance YTD' = CALCULATE ( [Trade Balance], DATESYTD ( 'Date'[Date] ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Time
+		lineageTag: 13ffb829-4fc3-5149-ba01-87dd593ffa0c
+
+	/// Prior-year YTD, capped at the latest month with data so a part year compares like for like
+	measure 'Trade Balance PY YTD' =
+			VAR Latest = [Latest Data Month]
+			VAR Cap = IF ( MAX ( 'Date'[Year] ) = YEAR ( Latest ), MONTH ( Latest ), 12 )
+			RETURN
+			    CALCULATE ( [Trade Balance], DATESYTD ( SAMEPERIODLASTYEAR ( 'Date'[Date] ) ), 'Date'[Month Number] <= Cap )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Time
+		lineageTag: 8aaa0180-dba6-5e2c-8943-75f4be679598
+
+	measure 'Trade Balance YTD YoY %' = DIVIDE ( [Trade Balance YTD] - [Trade Balance PY YTD], ABS ( [Trade Balance PY YTD] ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time
+		lineageTag: 22e81bcf-9ced-50db-ba7e-18080bb0b27f
+
+	measure 'Trade Balance Rolling 12m' = CALCULATE ( [Trade Balance], DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -12, MONTH ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Time
+		lineageTag: 0c6a5085-02f7-5102-98d8-af9625c88146
+
+	/// Value over the selected number of years ending at the window end
+	measure 'Exports Window Value' = CALCULATE ( [Total Exports FOB], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] >= [Window Start] && 'Date'[Date] <= [Window End] ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Window
+		lineageTag: 0f4310b2-05c3-540b-879f-08393498f20d
+
+	/// Value for the 12 months ending at the window end
+	measure 'Exports Latest 12m' = CALCULATE ( [Total Exports FOB], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Window End], -12 ) && 'Date'[Date] <= [Window End] ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Window
+		lineageTag: 7d7e7417-9a9c-596e-8f6c-8a0a32cef3fc
+
+	/// Value for the 12 months ending the selected number of years before the window end
+	measure 'Exports Compare 12m' = CALCULATE ( [Total Exports FOB], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Compare End], -12 ) && 'Date'[Date] <= [Compare End] ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Window
+		lineageTag: 2e12f7ba-3665-5267-aea6-a696a3ffbe90
+
+	measure 'Exports Change' = [Exports Latest 12m] - [Exports Compare 12m]
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Window
+		lineageTag: fb096952-5c14-5f33-85c1-88dee2cef371
+
+	/// Change over the selected years, hidden where the comparison value is below the Min base slicer
+	measure 'Exports Change %' =
+			VAR C = [Exports Compare 12m]
+			RETURN IF ( ABS ( C ) >= [Min Base Value], DIVIDE ( [Exports Change], ABS ( C ) ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Window
+		lineageTag: e094f416-1909-5508-bbc3-544aca2c7ba9
+
+	/// Value over the selected number of years ending at the window end
+	measure 'Imports Window Value' = CALCULATE ( [Imports Value], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] >= [Window Start] && 'Date'[Date] <= [Window End] ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Window
+		lineageTag: e1e8cc5f-19ff-5cfd-883d-da78c2804680
+
+	/// Value for the 12 months ending at the window end
+	measure 'Imports Latest 12m' = CALCULATE ( [Imports Value], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Window End], -12 ) && 'Date'[Date] <= [Window End] ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Window
+		lineageTag: c72363bd-8065-5f85-95d2-ad4329bae27b
+
+	/// Value for the 12 months ending the selected number of years before the window end
+	measure 'Imports Compare 12m' = CALCULATE ( [Imports Value], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Compare End], -12 ) && 'Date'[Date] <= [Compare End] ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Window
+		lineageTag: f8303335-2bac-56f2-bd54-e71915b99121
+
+	measure 'Imports Change' = [Imports Latest 12m] - [Imports Compare 12m]
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Window
+		lineageTag: 6e701c26-dc82-5f95-8473-bfa0ae89d99d
+
+	/// Change over the selected years, hidden where the comparison value is below the Min base slicer
+	measure 'Imports Change %' =
+			VAR C = [Imports Compare 12m]
+			RETURN IF ( ABS ( C ) >= [Min Base Value], DIVIDE ( [Imports Change], ABS ( C ) ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Window
+		lineageTag: cdd32e8f-8e60-5cf2-b639-4af0487781db
+
+	/// Value over the selected number of years ending at the window end
+	measure 'Balance Window Value' = CALCULATE ( [Trade Balance], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] >= [Window Start] && 'Date'[Date] <= [Window End] ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Window
+		lineageTag: ddcdf362-7ca9-5bdc-a24e-9cf5a3c7ca1a
+
+	/// Value for the 12 months ending at the window end
+	measure 'Balance Latest 12m' = CALCULATE ( [Trade Balance], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Window End], -12 ) && 'Date'[Date] <= [Window End] ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Window
+		lineageTag: e94b8b84-b90a-584f-ab12-500b12bb22b7
+
+	/// Value for the 12 months ending the selected number of years before the window end
+	measure 'Balance Compare 12m' = CALCULATE ( [Trade Balance], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Compare End], -12 ) && 'Date'[Date] <= [Compare End] ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Window
+		lineageTag: 8549f57f-88ac-5b81-8bfd-0ceefa03090d
+
+	measure 'Balance Change' = [Balance Latest 12m] - [Balance Compare 12m]
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Window
+		lineageTag: f76baebb-b8be-56f5-83f3-f0564e1efd97
+
+	/// Change over the selected years, hidden where the comparison value is below the Min base slicer
+	measure 'Balance Change %' =
+			VAR C = [Balance Compare 12m]
+			RETURN IF ( ABS ( C ) >= [Min Base Value], DIVIDE ( [Balance Change], ABS ( C ) ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Window
+		lineageTag: bc5bc0c4-2c47-5733-8600-0d049b575877
+
+	/// Value over the selected number of years ending at the window end
+	measure 'Total Trade Window Value' = CALCULATE ( [Total Trade], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] >= [Window Start] && 'Date'[Date] <= [Window End] ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Window
+		lineageTag: e3d9f14c-65d5-5587-84ca-0759cc433385
+
+	/// Value for the 12 months ending at the window end
+	measure 'Total Trade Latest 12m' = CALCULATE ( [Total Trade], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Window End], -12 ) && 'Date'[Date] <= [Window End] ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Window
+		lineageTag: c6c24e79-3fde-51a2-8afb-1ba6f6074fda
+
+	/// Value for the 12 months ending the selected number of years before the window end
+	measure 'Total Trade Compare 12m' = CALCULATE ( [Total Trade], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Compare End], -12 ) && 'Date'[Date] <= [Compare End] ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Window
+		lineageTag: 4942f9b9-f6db-5130-a2ab-e3b61245f79a
+
+	measure 'Total Trade Change' = [Total Trade Latest 12m] - [Total Trade Compare 12m]
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Window
+		lineageTag: c3400d60-56cb-5afb-adcf-7cafd176d809
+
+	/// Change over the selected years, hidden where the comparison value is below the Min base slicer
+	measure 'Total Trade Change %' =
+			VAR C = [Total Trade Compare 12m]
+			RETURN IF ( ABS ( C ) >= [Min Base Value], DIVIDE ( [Total Trade Change], ABS ( C ) ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Window
+		lineageTag: 71e18078-0ffd-56cf-9233-429a3da8a4a6
+
+	/// Value over the selected number of years ending at the window end
+	measure 'Re-exports Window Value' = CALCULATE ( [Re-exports FOB], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] >= [Window Start] && 'Date'[Date] <= [Window End] ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Window
+		lineageTag: d5e6cfc6-93c6-5104-b69f-0dfc3826429d
+
+	/// Value for the 12 months ending at the window end
+	measure 'Re-exports Latest 12m' = CALCULATE ( [Re-exports FOB], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Window End], -12 ) && 'Date'[Date] <= [Window End] ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Window
+		lineageTag: a4a3e335-c121-511f-924c-e322ab5600b0
+
+	/// Value for the 12 months ending the selected number of years before the window end
+	measure 'Re-exports Compare 12m' = CALCULATE ( [Re-exports FOB], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Compare End], -12 ) && 'Date'[Date] <= [Compare End] ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Window
+		lineageTag: 4b55b7da-da26-5ee7-9f39-ebf30725042e
+
+	measure 'Re-exports Change' = [Re-exports Latest 12m] - [Re-exports Compare 12m]
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Window
+		lineageTag: cb039b35-9f87-5702-b010-05150c3c2d71
+
+	/// Change over the selected years, hidden where the comparison value is below the Min base slicer
+	measure 'Re-exports Change %' =
+			VAR C = [Re-exports Compare 12m]
+			RETURN IF ( ABS ( C ) >= [Min Base Value], DIVIDE ( [Re-exports Change], ABS ( C ) ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Window
+		lineageTag: 16e3629b-9fc5-5551-a280-8ed01f5bc660
+
+	measure 'Exports Rank (chapter)' =
+			VAR V = [Exports Window Value]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V ),
+			        RANKX ( FILTER ( ALLSELECTED ( HS[Chapter] ), NOT ISBLANK ( [Exports Window Value] ) ), [Exports Window Value], V, DESC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: 5af7e701-bd47-53e6-a278-8afbc727cf83
+
+	measure 'Exports Rank Low (chapter)' =
+			VAR V = [Exports Window Value]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V ) && V > 0,
+			        RANKX ( FILTER ( ALLSELECTED ( HS[Chapter] ), [Exports Window Value] > 0 ), [Exports Window Value], V, ASC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: f22925fa-07a5-5dcb-882a-416b80b0a3fb
+
+	measure 'Exports Top 5 (chapter)' = VAR R = [Exports Rank (chapter)] RETURN IF ( NOT ISBLANK ( R ) && R <= 5, [Exports Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 1fc35d74-ff5a-5c55-961d-f2c88468811b
+
+	measure 'Exports Top 10 (chapter)' = VAR R = [Exports Rank (chapter)] RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Exports Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: e9de24e6-bb9d-590f-9db6-f63a6c59aebb
+
+	measure 'Exports Bottom 5 (chapter)' = VAR R = [Exports Rank Low (chapter)] RETURN IF ( NOT ISBLANK ( R ) && R <= 5, [Exports Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 37b21b2f-19a7-5da6-ae33-d7ec171a58b7
+
+	measure 'Exports Top and Bottom 5 (chapter)' =
+			VAR R = [Exports Rank (chapter)]
+			VAR RL = [Exports Rank Low (chapter)]
+			RETURN IF ( ( NOT ISBLANK ( R ) && R <= 5 ) || ( NOT ISBLANK ( RL ) && RL <= 5 ), [Exports Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 858e69bf-e95c-5d12-9198-bf248f729a79
+
+	measure 'Exports Mover Rank (chapter)' =
+			VAR C = [Exports Change]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( C ),
+			        RANKX ( FILTER ( ALLSELECTED ( HS[Chapter] ), NOT ISBLANK ( [Exports Change] ) ), ABS ( [Exports Change] ), ABS ( C ), DESC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: 7e06d301-9371-53bf-95e3-f2a9b5747229
+
+	/// Change for the ten biggest movers by absolute dollar change
+	measure 'Exports Top Movers (chapter)' =
+			VAR R = [Exports Mover Rank (chapter)]
+			RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Exports Change] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: af6216b2-9b5d-5244-b4aa-af728697c120
+
+	measure 'Imports Rank (chapter)' =
+			VAR V = [Imports Window Value]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V ),
+			        RANKX ( FILTER ( ALLSELECTED ( HS[Chapter] ), NOT ISBLANK ( [Imports Window Value] ) ), [Imports Window Value], V, DESC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: 8fead003-faa1-5b39-869f-6fc5989ecd9f
+
+	measure 'Imports Rank Low (chapter)' =
+			VAR V = [Imports Window Value]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V ) && V > 0,
+			        RANKX ( FILTER ( ALLSELECTED ( HS[Chapter] ), [Imports Window Value] > 0 ), [Imports Window Value], V, ASC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: 76000c39-21d0-5a93-9000-7a6efb73a328
+
+	measure 'Imports Top 5 (chapter)' = VAR R = [Imports Rank (chapter)] RETURN IF ( NOT ISBLANK ( R ) && R <= 5, [Imports Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: fbb88b92-000a-51a7-8f30-6dfa3f6ca21b
+
+	measure 'Imports Top 10 (chapter)' = VAR R = [Imports Rank (chapter)] RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Imports Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 6f0f8d5b-de6d-5424-aae9-a922f22a13f5
+
+	measure 'Imports Bottom 5 (chapter)' = VAR R = [Imports Rank Low (chapter)] RETURN IF ( NOT ISBLANK ( R ) && R <= 5, [Imports Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 23a2d18f-7c84-5d80-9e0d-778dde9b64ac
+
+	measure 'Imports Top and Bottom 5 (chapter)' =
+			VAR R = [Imports Rank (chapter)]
+			VAR RL = [Imports Rank Low (chapter)]
+			RETURN IF ( ( NOT ISBLANK ( R ) && R <= 5 ) || ( NOT ISBLANK ( RL ) && RL <= 5 ), [Imports Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: c1fe92ed-9ea3-501b-abda-85e09f500f65
+
+	measure 'Imports Mover Rank (chapter)' =
+			VAR C = [Imports Change]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( C ),
+			        RANKX ( FILTER ( ALLSELECTED ( HS[Chapter] ), NOT ISBLANK ( [Imports Change] ) ), ABS ( [Imports Change] ), ABS ( C ), DESC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: f9e06b73-99e5-5430-baae-c1c40a6b038f
+
+	/// Change for the ten biggest movers by absolute dollar change
+	measure 'Imports Top Movers (chapter)' =
+			VAR R = [Imports Mover Rank (chapter)]
+			RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Imports Change] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: be4a9c89-ee83-5d41-a9ac-118908f18665
+
+	measure 'Balance Rank (chapter)' =
+			VAR V = [Balance Window Value]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V ),
+			        RANKX ( FILTER ( ALLSELECTED ( HS[Chapter] ), NOT ISBLANK ( [Balance Window Value] ) ), [Balance Window Value], V, DESC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: c40d5af5-04cd-5d4b-a431-72bc726acb9d
+
+	measure 'Balance Rank Low (chapter)' =
+			VAR V = [Balance Window Value]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V ) && NOT ISBLANK ( V ),
+			        RANKX ( FILTER ( ALLSELECTED ( HS[Chapter] ), NOT ISBLANK ( [Balance Window Value] ) ), [Balance Window Value], V, ASC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: a65423bf-3828-5386-8431-3959599989c4
+
+	measure 'Balance Top 5 (chapter)' = VAR R = [Balance Rank (chapter)] RETURN IF ( NOT ISBLANK ( R ) && R <= 5, [Balance Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: a3a32000-e45f-5b10-b4fa-bbd36e124535
+
+	measure 'Balance Top 10 (chapter)' = VAR R = [Balance Rank (chapter)] RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Balance Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: dde67037-85f2-59f9-a236-cc85f03ede9b
+
+	measure 'Balance Bottom 5 (chapter)' = VAR R = [Balance Rank Low (chapter)] RETURN IF ( NOT ISBLANK ( R ) && R <= 5, [Balance Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 6b64a713-0ea9-57ba-9f3c-d9a1d7ad13d4
+
+	measure 'Balance Top and Bottom 5 (chapter)' =
+			VAR R = [Balance Rank (chapter)]
+			VAR RL = [Balance Rank Low (chapter)]
+			RETURN IF ( ( NOT ISBLANK ( R ) && R <= 5 ) || ( NOT ISBLANK ( RL ) && RL <= 5 ), [Balance Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 8f345d73-56a2-5a99-a9fd-3ae3e11fa4d3
+
+	measure 'Balance Mover Rank (chapter)' =
+			VAR C = [Balance Change]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( C ),
+			        RANKX ( FILTER ( ALLSELECTED ( HS[Chapter] ), NOT ISBLANK ( [Balance Change] ) ), ABS ( [Balance Change] ), ABS ( C ), DESC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: 371190fd-0bb9-5191-ac3f-6de7d73f2e6a
+
+	/// Change for the ten biggest movers by absolute dollar change
+	measure 'Balance Top Movers (chapter)' =
+			VAR R = [Balance Mover Rank (chapter)]
+			RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Balance Change] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 8eb714f4-4063-5329-bdc9-072cfc1a414b
+
+	measure 'Total Trade Rank (chapter)' =
+			VAR V = [Total Trade Window Value]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V ),
+			        RANKX ( FILTER ( ALLSELECTED ( HS[Chapter] ), NOT ISBLANK ( [Total Trade Window Value] ) ), [Total Trade Window Value], V, DESC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: 68e1b3c5-1b6d-534a-b0b1-f802a1e1df87
+
+	measure 'Total Trade Rank Low (chapter)' =
+			VAR V = [Total Trade Window Value]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V ) && V > 0,
+			        RANKX ( FILTER ( ALLSELECTED ( HS[Chapter] ), [Total Trade Window Value] > 0 ), [Total Trade Window Value], V, ASC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: d86a9a59-ef5e-5490-baa6-632c8292b77a
+
+	measure 'Total Trade Top 5 (chapter)' = VAR R = [Total Trade Rank (chapter)] RETURN IF ( NOT ISBLANK ( R ) && R <= 5, [Total Trade Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: d2d6b155-b3b3-5f0a-a04f-bf6da754f1c5
+
+	measure 'Total Trade Top 10 (chapter)' = VAR R = [Total Trade Rank (chapter)] RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Total Trade Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: f424559a-1279-543e-9b67-e8062a6c00e3
+
+	measure 'Total Trade Bottom 5 (chapter)' = VAR R = [Total Trade Rank Low (chapter)] RETURN IF ( NOT ISBLANK ( R ) && R <= 5, [Total Trade Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: d885aeb1-24e2-5ce4-a2e7-19d2fa92d5b8
+
+	measure 'Total Trade Top and Bottom 5 (chapter)' =
+			VAR R = [Total Trade Rank (chapter)]
+			VAR RL = [Total Trade Rank Low (chapter)]
+			RETURN IF ( ( NOT ISBLANK ( R ) && R <= 5 ) || ( NOT ISBLANK ( RL ) && RL <= 5 ), [Total Trade Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 974434af-2704-5c53-8cb9-6efbb34de99f
+
+	measure 'Total Trade Mover Rank (chapter)' =
+			VAR C = [Total Trade Change]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( C ),
+			        RANKX ( FILTER ( ALLSELECTED ( HS[Chapter] ), NOT ISBLANK ( [Total Trade Change] ) ), ABS ( [Total Trade Change] ), ABS ( C ), DESC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: 28d1c628-d3a0-5d0c-8c0e-067ad18cdda3
+
+	/// Change for the ten biggest movers by absolute dollar change
+	measure 'Total Trade Top Movers (chapter)' =
+			VAR R = [Total Trade Mover Rank (chapter)]
+			RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Total Trade Change] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: bc34c349-3dbe-570d-9090-643f08daefa6
+
+	measure 'Re-exports Rank (chapter)' =
+			VAR V = [Re-exports Window Value]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V ),
+			        RANKX ( FILTER ( ALLSELECTED ( HS[Chapter] ), NOT ISBLANK ( [Re-exports Window Value] ) ), [Re-exports Window Value], V, DESC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: 5792184a-a1f8-596f-946a-3d84b12ba9d6
+
+	measure 'Re-exports Rank Low (chapter)' =
+			VAR V = [Re-exports Window Value]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V ) && V > 0,
+			        RANKX ( FILTER ( ALLSELECTED ( HS[Chapter] ), [Re-exports Window Value] > 0 ), [Re-exports Window Value], V, ASC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: f3c49618-962a-5c3f-a2c9-f889cb208841
+
+	measure 'Re-exports Top 5 (chapter)' = VAR R = [Re-exports Rank (chapter)] RETURN IF ( NOT ISBLANK ( R ) && R <= 5, [Re-exports Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 4c012cf8-018e-5e76-9bf7-21be8cd2a82f
+
+	measure 'Re-exports Top 10 (chapter)' = VAR R = [Re-exports Rank (chapter)] RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Re-exports Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 284ad55c-c774-5890-91a5-a0267bc466f0
+
+	measure 'Re-exports Bottom 5 (chapter)' = VAR R = [Re-exports Rank Low (chapter)] RETURN IF ( NOT ISBLANK ( R ) && R <= 5, [Re-exports Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 98b4f4b9-7d3e-5bbe-b6f7-32083e4a4a57
+
+	measure 'Re-exports Top and Bottom 5 (chapter)' =
+			VAR R = [Re-exports Rank (chapter)]
+			VAR RL = [Re-exports Rank Low (chapter)]
+			RETURN IF ( ( NOT ISBLANK ( R ) && R <= 5 ) || ( NOT ISBLANK ( RL ) && RL <= 5 ), [Re-exports Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: b8a2ee42-c8ab-5c12-9ff9-975b80d3c512
+
+	measure 'Re-exports Mover Rank (chapter)' =
+			VAR C = [Re-exports Change]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( C ),
+			        RANKX ( FILTER ( ALLSELECTED ( HS[Chapter] ), NOT ISBLANK ( [Re-exports Change] ) ), ABS ( [Re-exports Change] ), ABS ( C ), DESC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: cf0d38ae-c629-5913-b7af-9adb849bfc1a
+
+	/// Change for the ten biggest movers by absolute dollar change
+	measure 'Re-exports Top Movers (chapter)' =
+			VAR R = [Re-exports Mover Rank (chapter)]
+			RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Re-exports Change] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 6be03f93-6803-5ab6-ad7e-0b7946834868
+
+	measure 'Exports Rank (country)' =
+			VAR V = [Exports Window Value]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V ),
+			        RANKX ( FILTER ( ALLSELECTED ( Country[Country] ), NOT ISBLANK ( [Exports Window Value] ) ), [Exports Window Value], V, DESC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: fcfb1a42-d8cd-518e-af41-76eb6bca6e49
+
+	measure 'Exports Rank Low (country)' =
+			VAR V = [Exports Window Value]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V ) && V > 0,
+			        RANKX ( FILTER ( ALLSELECTED ( Country[Country] ), [Exports Window Value] > 0 ), [Exports Window Value], V, ASC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: 943f51d5-e432-59f6-91c1-25cfdaa71b51
+
+	measure 'Exports Top 5 (country)' = VAR R = [Exports Rank (country)] RETURN IF ( NOT ISBLANK ( R ) && R <= 5, [Exports Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: afbf1d15-4094-52e2-b197-e6c8f6a462b3
+
+	measure 'Exports Top 10 (country)' = VAR R = [Exports Rank (country)] RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Exports Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 39a3f134-a943-5fd2-a993-cb4112ec8b9d
+
+	measure 'Exports Bottom 5 (country)' = VAR R = [Exports Rank Low (country)] RETURN IF ( NOT ISBLANK ( R ) && R <= 5, [Exports Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: fe696a3b-d836-55df-b961-bfca8c380522
+
+	measure 'Exports Top and Bottom 5 (country)' =
+			VAR R = [Exports Rank (country)]
+			VAR RL = [Exports Rank Low (country)]
+			RETURN IF ( ( NOT ISBLANK ( R ) && R <= 5 ) || ( NOT ISBLANK ( RL ) && RL <= 5 ), [Exports Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 1e1fc9bd-aa75-5102-bf52-a15bc2d4243c
+
+	measure 'Exports Mover Rank (country)' =
+			VAR C = [Exports Change]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( C ),
+			        RANKX ( FILTER ( ALLSELECTED ( Country[Country] ), NOT ISBLANK ( [Exports Change] ) ), ABS ( [Exports Change] ), ABS ( C ), DESC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: 89c5366f-4a67-5e5d-a3a5-d6b21205a923
+
+	/// Change for the ten biggest movers by absolute dollar change
+	measure 'Exports Top Movers (country)' =
+			VAR R = [Exports Mover Rank (country)]
+			RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Exports Change] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: d732f8f9-17c0-5c57-899c-f014499bedd0
+
+	measure 'Imports Rank (country)' =
+			VAR V = [Imports Window Value]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V ),
+			        RANKX ( FILTER ( ALLSELECTED ( Country[Country] ), NOT ISBLANK ( [Imports Window Value] ) ), [Imports Window Value], V, DESC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: ebe4ba49-85a8-5789-8f7b-c44c3cf9d0db
+
+	measure 'Imports Rank Low (country)' =
+			VAR V = [Imports Window Value]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V ) && V > 0,
+			        RANKX ( FILTER ( ALLSELECTED ( Country[Country] ), [Imports Window Value] > 0 ), [Imports Window Value], V, ASC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: 3fb1b270-4d40-552c-8b10-715fc4fde75e
+
+	measure 'Imports Top 5 (country)' = VAR R = [Imports Rank (country)] RETURN IF ( NOT ISBLANK ( R ) && R <= 5, [Imports Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: af91cf9b-64cf-5f70-8266-75fa2a2f0151
+
+	measure 'Imports Top 10 (country)' = VAR R = [Imports Rank (country)] RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Imports Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: b819a57c-03e8-51ec-a499-94d901c1fe71
+
+	measure 'Imports Bottom 5 (country)' = VAR R = [Imports Rank Low (country)] RETURN IF ( NOT ISBLANK ( R ) && R <= 5, [Imports Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: c5cacea6-64c4-5d14-8727-05736e1b2c98
+
+	measure 'Imports Top and Bottom 5 (country)' =
+			VAR R = [Imports Rank (country)]
+			VAR RL = [Imports Rank Low (country)]
+			RETURN IF ( ( NOT ISBLANK ( R ) && R <= 5 ) || ( NOT ISBLANK ( RL ) && RL <= 5 ), [Imports Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 9a937ac3-666e-50bb-9fb3-76842bcde493
+
+	measure 'Imports Mover Rank (country)' =
+			VAR C = [Imports Change]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( C ),
+			        RANKX ( FILTER ( ALLSELECTED ( Country[Country] ), NOT ISBLANK ( [Imports Change] ) ), ABS ( [Imports Change] ), ABS ( C ), DESC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: d45c6bf7-7f26-53ea-9323-8e3857f64035
+
+	/// Change for the ten biggest movers by absolute dollar change
+	measure 'Imports Top Movers (country)' =
+			VAR R = [Imports Mover Rank (country)]
+			RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Imports Change] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 067a3687-2b41-52e5-b52d-7481f75b4448
+
+	measure 'Balance Rank (country)' =
+			VAR V = [Balance Window Value]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V ),
+			        RANKX ( FILTER ( ALLSELECTED ( Country[Country] ), NOT ISBLANK ( [Balance Window Value] ) ), [Balance Window Value], V, DESC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: 274fbc42-9906-5a84-842e-3d2edfa6ca4c
+
+	measure 'Balance Rank Low (country)' =
+			VAR V = [Balance Window Value]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V ) && NOT ISBLANK ( V ),
+			        RANKX ( FILTER ( ALLSELECTED ( Country[Country] ), NOT ISBLANK ( [Balance Window Value] ) ), [Balance Window Value], V, ASC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: 116a6a01-98e4-5abf-950d-38467909d74d
+
+	measure 'Balance Top 5 (country)' = VAR R = [Balance Rank (country)] RETURN IF ( NOT ISBLANK ( R ) && R <= 5, [Balance Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: cbb9c55e-a845-53c7-8468-a04e933cd9d1
+
+	measure 'Balance Top 10 (country)' = VAR R = [Balance Rank (country)] RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Balance Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: e3cb1fd3-1e02-57ea-8e35-8d63cb5ea039
+
+	measure 'Balance Bottom 5 (country)' = VAR R = [Balance Rank Low (country)] RETURN IF ( NOT ISBLANK ( R ) && R <= 5, [Balance Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: fd0cdd6c-21bd-51b5-83b8-52391308a976
+
+	measure 'Balance Top and Bottom 5 (country)' =
+			VAR R = [Balance Rank (country)]
+			VAR RL = [Balance Rank Low (country)]
+			RETURN IF ( ( NOT ISBLANK ( R ) && R <= 5 ) || ( NOT ISBLANK ( RL ) && RL <= 5 ), [Balance Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: a415fcbd-01ae-5d64-9176-580319e0c558
+
+	measure 'Balance Mover Rank (country)' =
+			VAR C = [Balance Change]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( C ),
+			        RANKX ( FILTER ( ALLSELECTED ( Country[Country] ), NOT ISBLANK ( [Balance Change] ) ), ABS ( [Balance Change] ), ABS ( C ), DESC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: 84c73c43-0fb0-583a-b0dd-d5e7ccd0dd37
+
+	/// Change for the ten biggest movers by absolute dollar change
+	measure 'Balance Top Movers (country)' =
+			VAR R = [Balance Mover Rank (country)]
+			RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Balance Change] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 52dfa6bd-003b-57df-b433-e6282ac4b1c2
+
+	measure 'Total Trade Rank (country)' =
+			VAR V = [Total Trade Window Value]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V ),
+			        RANKX ( FILTER ( ALLSELECTED ( Country[Country] ), NOT ISBLANK ( [Total Trade Window Value] ) ), [Total Trade Window Value], V, DESC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: 42fa4ca4-6c25-564b-8db9-b4b48fe33a74
+
+	measure 'Total Trade Rank Low (country)' =
+			VAR V = [Total Trade Window Value]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V ) && V > 0,
+			        RANKX ( FILTER ( ALLSELECTED ( Country[Country] ), [Total Trade Window Value] > 0 ), [Total Trade Window Value], V, ASC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: 99924cc6-ba85-58f6-be16-dccbab7c6ef9
+
+	measure 'Total Trade Top 5 (country)' = VAR R = [Total Trade Rank (country)] RETURN IF ( NOT ISBLANK ( R ) && R <= 5, [Total Trade Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 6033d9f9-4bc7-5823-aed6-22987508f9ef
+
+	measure 'Total Trade Top 10 (country)' = VAR R = [Total Trade Rank (country)] RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Total Trade Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 22f9aad3-0966-5a2d-9283-dd84ea7f61b5
+
+	measure 'Total Trade Bottom 5 (country)' = VAR R = [Total Trade Rank Low (country)] RETURN IF ( NOT ISBLANK ( R ) && R <= 5, [Total Trade Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: d3e3bf6d-2f09-5425-8500-52e1c32de726
+
+	measure 'Total Trade Top and Bottom 5 (country)' =
+			VAR R = [Total Trade Rank (country)]
+			VAR RL = [Total Trade Rank Low (country)]
+			RETURN IF ( ( NOT ISBLANK ( R ) && R <= 5 ) || ( NOT ISBLANK ( RL ) && RL <= 5 ), [Total Trade Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 5f5e9316-6529-5ce1-851d-3d6a49163c3f
+
+	measure 'Total Trade Mover Rank (country)' =
+			VAR C = [Total Trade Change]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( C ),
+			        RANKX ( FILTER ( ALLSELECTED ( Country[Country] ), NOT ISBLANK ( [Total Trade Change] ) ), ABS ( [Total Trade Change] ), ABS ( C ), DESC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: 622bab55-7084-520d-a9f2-b795fb25783d
+
+	/// Change for the ten biggest movers by absolute dollar change
+	measure 'Total Trade Top Movers (country)' =
+			VAR R = [Total Trade Mover Rank (country)]
+			RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Total Trade Change] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 610a77a3-a403-5146-ab3c-b526f38a1313
+
+	measure 'Re-exports Rank (country)' =
+			VAR V = [Re-exports Window Value]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V ),
+			        RANKX ( FILTER ( ALLSELECTED ( Country[Country] ), NOT ISBLANK ( [Re-exports Window Value] ) ), [Re-exports Window Value], V, DESC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: 0e3c492c-ca19-590a-bd36-95107aa953ff
+
+	measure 'Re-exports Rank Low (country)' =
+			VAR V = [Re-exports Window Value]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V ) && V > 0,
+			        RANKX ( FILTER ( ALLSELECTED ( Country[Country] ), [Re-exports Window Value] > 0 ), [Re-exports Window Value], V, ASC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: e20137b1-1c70-5461-b2a3-3fb463a94172
+
+	measure 'Re-exports Top 5 (country)' = VAR R = [Re-exports Rank (country)] RETURN IF ( NOT ISBLANK ( R ) && R <= 5, [Re-exports Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 217c7283-feac-526c-b38a-9083e0c0c377
+
+	measure 'Re-exports Top 10 (country)' = VAR R = [Re-exports Rank (country)] RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Re-exports Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: dcafb6e0-17ec-586e-b181-bf74e3fa0ecc
+
+	measure 'Re-exports Bottom 5 (country)' = VAR R = [Re-exports Rank Low (country)] RETURN IF ( NOT ISBLANK ( R ) && R <= 5, [Re-exports Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 63dfe5e7-4d10-55f9-a25d-41de64cd6df9
+
+	measure 'Re-exports Top and Bottom 5 (country)' =
+			VAR R = [Re-exports Rank (country)]
+			VAR RL = [Re-exports Rank Low (country)]
+			RETURN IF ( ( NOT ISBLANK ( R ) && R <= 5 ) || ( NOT ISBLANK ( RL ) && RL <= 5 ), [Re-exports Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: ef68581c-f2f7-5135-b162-eea4141c0684
+
+	measure 'Re-exports Mover Rank (country)' =
+			VAR C = [Re-exports Change]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( C ),
+			        RANKX ( FILTER ( ALLSELECTED ( Country[Country] ), NOT ISBLANK ( [Re-exports Change] ) ), ABS ( [Re-exports Change] ), ABS ( C ), DESC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: ce6a7f86-99dd-549b-be9f-0cec91b27c42
+
+	/// Change for the ten biggest movers by absolute dollar change
+	measure 'Re-exports Top Movers (country)' =
+			VAR R = [Re-exports Mover Rank (country)]
+			RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Re-exports Change] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 52038aaf-3345-5e39-9ae0-8e6c96284851
+
+	measure 'Partner Rank Latest 12m' =
+			VAR V = [Total Trade Latest 12m]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V ),
+			        RANKX ( FILTER ( ALLSELECTED ( Country[Country] ), NOT ISBLANK ( [Total Trade Latest 12m] ) ), [Total Trade Latest 12m], V, DESC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: 67ca21fb-f6ce-5cee-87c0-5c6a2546a444
+
+	measure 'Partner Rank Compare 12m' =
+			VAR V = [Total Trade Compare 12m]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V ),
+			        RANKX ( FILTER ( ALLSELECTED ( Country[Country] ), NOT ISBLANK ( [Total Trade Compare 12m] ) ), [Total Trade Compare 12m], V, DESC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: 81901b1f-2de8-56ea-8f02-b7879d3544ff
+
+	/// Places gained (positive) or lost (negative) between the comparison 12 months and the latest 12 months
+	measure 'Partner Rank Change' =
+			VAR A = [Partner Rank Compare 12m]
+			VAR B = [Partner Rank Latest 12m]
+			RETURN IF ( NOT ISBLANK ( A ) && NOT ISBLANK ( B ), A - B )
+		formatString: +0;-0;0
+		displayFolder: Rank
+		lineageTag: ab1de20b-801c-5668-abe1-25ba6358c8a9
+
+	measure 'Partner Exports (Top 10)' =
+			VAR R = [Total Trade Rank (country)]
+			RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Exports Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 3ed2a610-3e0a-5150-a038-4beffefd2802
+
+	measure 'Partner Imports (Top 10)' =
+			VAR R = [Total Trade Rank (country)]
+			RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Imports Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 383291b4-86d2-5551-8084-49a0cf30ee1e
+
+	measure 'Partner Total Trade (Top 10)' =
+			VAR R = [Total Trade Rank (country)]
+			RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Total Trade Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: 6f0f2488-e91f-5bc2-8d47-9755d553ac26
+
+	measure 'Partner Balance (Top 10)' =
+			VAR R = [Total Trade Rank (country)]
+			RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Balance Window Value] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Rank
+		lineageTag: cb680b29-3007-572b-bc56-579b92322cd5
+
+	measure 'Partner Rank Change (Top 10)' =
+			VAR R = [Total Trade Rank (country)]
+			RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Partner Rank Change] )
+		formatString: +0;-0;0
+		displayFolder: Rank
+		lineageTag: 476044da-1a39-5870-94dc-ed6a5ab43623
+
+	/// Annual trade value at which a country counts as a significant partner
+	measure 'Emerging Threshold' = 10000000
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Window
+		lineageTag: 007548cb-5773-55ee-b14d-545fa7b9b8cb
+
+	/// First calendar year in which total trade with the country reached the threshold
+	measure 'Partner First Year Above Threshold' =
+			MINX (
+			    FILTER (
+			        ALL ( 'Date'[Year] ),
+			        VAR Y = 'Date'[Year]
+			        RETURN CALCULATE ( [Total Trade], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = Y ) >= [Emerging Threshold]
+			    ),
+			    'Date'[Year]
+			)
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: 580aa286-3d02-5112-8354-99e0250e5e03
+
+	/// HS10 items with an export line in the window
+	measure 'Exports Items Traded' = CALCULATE ( DISTINCTCOUNT ( Exports[HS10] ), REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] >= [Window Start] && 'Date'[Date] <= [Window End] ) )
+		formatString: #,0
+		displayFolder: Concentration
+		lineageTag: ee8f87de-6d79-5b0b-ad25-343524973caa
+
+	/// HS10 items with an import line in the window
+	measure 'Imports Items Traded' = CALCULATE ( DISTINCTCOUNT ( Imports[HS10] ), REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] >= [Window Start] && 'Date'[Date] <= [Window End] ) )
+		formatString: #,0
+		displayFolder: Concentration
+		lineageTag: e7113fcf-e754-5c9c-93e8-f6b74e4fca24
+
+	/// Consecutive full years of growth up to the last full year
+	measure 'Exports Growth Streak' =
+			VAR LastY = [Last Full Year]
+			VAR T =
+			    ADDCOLUMNS (
+			        FILTER ( ALL ( 'Date'[Year] ), 'Date'[Year] > 2015 && 'Date'[Year] <= LastY ),
+			        "UpFlag",
+			            VAR Y = 'Date'[Year]
+			            RETURN
+			                IF (
+			                    CALCULATE ( [Total Exports FOB], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = Y )
+			                        > CALCULATE ( [Total Exports FOB], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = Y - 1 ),
+			                    1,
+			                    0
+			                )
+			    )
+			VAR LastDown = MAXX ( FILTER ( T, [UpFlag] = 0 ), 'Date'[Year] )
+			RETURN IF ( ISBLANK ( [Total Exports FOB] ), BLANK (), IF ( ISBLANK ( LastDown ), COUNTROWS ( T ), LastY - LastDown ) )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: 77970b30-5d42-5e45-b98f-86a5ba5d21e3
+
+	/// Chapter rank by value in the year shown
+	measure 'Exports Rank in Year' =
+			VAR V = [Total Exports FOB]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V ),
+			        RANKX ( FILTER ( ALLSELECTED ( HS[Chapter] ), NOT ISBLANK ( [Total Exports FOB] ) ), [Total Exports FOB], V, DESC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: 7b21fcac-5fbc-5fe2-bf32-fb09def390a3
+
+	measure 'Exports Top 10 Rank in Year' =
+			VAR R = [Exports Rank in Year]
+			RETURN IF ( NOT ISBLANK ( R ) && R <= 10, R )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: 7a55eca5-b543-5299-bf3a-634d469693b4
+
+	/// Consecutive full years of growth up to the last full year
+	measure 'Imports Growth Streak' =
+			VAR LastY = [Last Full Year]
+			VAR T =
+			    ADDCOLUMNS (
+			        FILTER ( ALL ( 'Date'[Year] ), 'Date'[Year] > 2015 && 'Date'[Year] <= LastY ),
+			        "UpFlag",
+			            VAR Y = 'Date'[Year]
+			            RETURN
+			                IF (
+			                    CALCULATE ( [Imports Value], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = Y )
+			                        > CALCULATE ( [Imports Value], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = Y - 1 ),
+			                    1,
+			                    0
+			                )
+			    )
+			VAR LastDown = MAXX ( FILTER ( T, [UpFlag] = 0 ), 'Date'[Year] )
+			RETURN IF ( ISBLANK ( [Imports Value] ), BLANK (), IF ( ISBLANK ( LastDown ), COUNTROWS ( T ), LastY - LastDown ) )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: e3970d84-8396-5014-bc21-2202342a3d3a
+
+	/// Chapter rank by value in the year shown
+	measure 'Imports Rank in Year' =
+			VAR V = [Imports Value]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V ),
+			        RANKX ( FILTER ( ALLSELECTED ( HS[Chapter] ), NOT ISBLANK ( [Imports Value] ) ), [Imports Value], V, DESC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: aae11948-beed-5093-b9eb-35dde60fda45
+
+	measure 'Imports Top 10 Rank in Year' =
+			VAR R = [Imports Rank in Year]
+			RETURN IF ( NOT ISBLANK ( R ) && R <= 10, R )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: 7b35ed54-719c-5ded-97e1-800d786a40d8
+
+	/// Share of exports going to or coming from the top 3 countries in the period shown
+	measure 'Exports Top 3 Share' =
+			VAR Tot = CALCULATE ( [Total Exports FOB], REMOVEFILTERS ( Country ) )
+			VAR Best = SUMX ( TOPN ( 3, ALL ( Country[Country] ), [Total Exports FOB] ), [Total Exports FOB] )
+			RETURN DIVIDE ( Best, Tot )
+		formatString: 0.0%
+		displayFolder: Concentration
+		lineageTag: 2905a6b8-3f33-5822-b0ad-fb8aae87a360
+
+	/// Share of exports going to or coming from the top 5 countries in the period shown
+	measure 'Exports Top 5 Share' =
+			VAR Tot = CALCULATE ( [Total Exports FOB], REMOVEFILTERS ( Country ) )
+			VAR Best = SUMX ( TOPN ( 5, ALL ( Country[Country] ), [Total Exports FOB] ), [Total Exports FOB] )
+			RETURN DIVIDE ( Best, Tot )
+		formatString: 0.0%
+		displayFolder: Concentration
+		lineageTag: 1d4f25c5-202b-509e-9963-cf2162462143
+
+	/// Herfindahl-Hirschman index of country shares, 0 to 10,000
+	measure 'Exports HHI' =
+			VAR Tot = CALCULATE ( [Total Exports FOB], REMOVEFILTERS ( Country ) )
+			RETURN SUMX ( ALL ( Country[Country] ), VAR S = DIVIDE ( [Total Exports FOB], Tot ) RETURN S * S ) * 10000
+		formatString: #,0
+		displayFolder: Concentration
+		lineageTag: 20f4135b-1469-5f78-b11b-719fb51b454b
+
+	measure 'Exports Window Share of Selection' = DIVIDE ( [Exports Window Value], CALCULATE ( [Exports Window Value], ALLSELECTED ( Country ) ) )
+		formatString: 0.0%
+		displayFolder: Concentration
+		lineageTag: 8a079619-ea6c-5d57-997b-b111ba3f8694
+
+	measure 'Exports Share Top 10 (country)' =
+			VAR R = [Exports Rank (country)]
+			RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Exports Window Share of Selection] )
+		formatString: 0.0%
+		displayFolder: Concentration
+		lineageTag: 0bd127d4-0723-55c6-a2fd-8047a05ab466
+
+	/// Countries with a trade line in the window
+	measure 'Exports Partner Count' = CALCULATE ( DISTINCTCOUNT ( Exports[Country] ), REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] >= [Window Start] && 'Date'[Date] <= [Window End] ) )
+		formatString: #,0
+		displayFolder: Concentration
+		lineageTag: 38abbd10-c050-5296-9ac9-11abc902c347
+
+	/// Country with the largest value in the window
+	measure 'Exports Top Partner' =
+			IF (
+			    [Exports Window Value] > 0,
+			    CONCATENATEX ( TOPN ( 1, VALUES ( Exports[Country] ), [Exports Window Value] ), Exports[Country], ", " )
+			)
+		displayFolder: Concentration
+		lineageTag: e2ff8289-38b9-5279-9f01-cf28494805d5
+
+	/// Share of the window value held by the largest country
+	measure 'Exports Top Partner Share' = DIVIDE ( MAXX ( VALUES ( Exports[Country] ), [Exports Window Value] ), [Exports Window Value] )
+		formatString: 0.0%
+		displayFolder: Concentration
+		lineageTag: 2e9bda69-a1a5-5055-b544-0a9e04d22408
+
+	/// Standard deviation of monthly value divided by its mean, over the window. Higher means more volatile.
+	measure 'Exports Monthly CV' =
+			VAR Months = CALCULATETABLE ( VALUES ( 'Date'[Year Month Key] ), REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] >= [Window Start] && 'Date'[Date] <= [Window End] ) )
+			RETURN DIVIDE ( STDEVX.P ( Months, [Total Exports FOB] ), AVERAGEX ( Months, [Total Exports FOB] ) )
+		formatString: 0.00
+		displayFolder: Concentration
+		lineageTag: f0e435f4-0bd2-593a-b043-c2d2102e1b4c
+
+	measure 'Exports Lowest Month vs Average' =
+			VAR Months = CALCULATETABLE ( VALUES ( 'Date'[Year Month Key] ), REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] >= [Window Start] && 'Date'[Date] <= [Window End] ) )
+			RETURN DIVIDE ( MINX ( Months, [Total Exports FOB] ), AVERAGEX ( Months, [Total Exports FOB] ) ) - 1
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Concentration
+		lineageTag: 50154559-16bb-51f1-a8bb-817f07db8934
+
+	/// Share of imports going to or coming from the top 3 countries in the period shown
+	measure 'Imports Top 3 Share' =
+			VAR Tot = CALCULATE ( [Imports Value], REMOVEFILTERS ( Country ) )
+			VAR Best = SUMX ( TOPN ( 3, ALL ( Country[Country] ), [Imports Value] ), [Imports Value] )
+			RETURN DIVIDE ( Best, Tot )
+		formatString: 0.0%
+		displayFolder: Concentration
+		lineageTag: dbfba509-bfd1-53eb-bd0e-c5e647244c37
+
+	/// Share of imports going to or coming from the top 5 countries in the period shown
+	measure 'Imports Top 5 Share' =
+			VAR Tot = CALCULATE ( [Imports Value], REMOVEFILTERS ( Country ) )
+			VAR Best = SUMX ( TOPN ( 5, ALL ( Country[Country] ), [Imports Value] ), [Imports Value] )
+			RETURN DIVIDE ( Best, Tot )
+		formatString: 0.0%
+		displayFolder: Concentration
+		lineageTag: 29b2b9b4-72ea-5b1f-aaf8-c31d12d67c69
+
+	/// Herfindahl-Hirschman index of country shares, 0 to 10,000
+	measure 'Imports HHI' =
+			VAR Tot = CALCULATE ( [Imports Value], REMOVEFILTERS ( Country ) )
+			RETURN SUMX ( ALL ( Country[Country] ), VAR S = DIVIDE ( [Imports Value], Tot ) RETURN S * S ) * 10000
+		formatString: #,0
+		displayFolder: Concentration
+		lineageTag: db4658c5-e7f8-5cd5-8e07-b25536baec89
+
+	measure 'Imports Window Share of Selection' = DIVIDE ( [Imports Window Value], CALCULATE ( [Imports Window Value], ALLSELECTED ( Country ) ) )
+		formatString: 0.0%
+		displayFolder: Concentration
+		lineageTag: e289c8a3-ca1a-51ce-8dd3-2121183205c5
+
+	measure 'Imports Share Top 10 (country)' =
+			VAR R = [Imports Rank (country)]
+			RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Imports Window Share of Selection] )
+		formatString: 0.0%
+		displayFolder: Concentration
+		lineageTag: c38de469-fd41-526e-a5de-8e11931eb1eb
+
+	/// Countries with a trade line in the window
+	measure 'Imports Partner Count' = CALCULATE ( DISTINCTCOUNT ( Imports[Country] ), REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] >= [Window Start] && 'Date'[Date] <= [Window End] ) )
+		formatString: #,0
+		displayFolder: Concentration
+		lineageTag: 713fc81b-9947-5cb4-b874-73065c834b3b
+
+	/// Country with the largest value in the window
+	measure 'Imports Top Partner' =
+			IF (
+			    [Imports Window Value] > 0,
+			    CONCATENATEX ( TOPN ( 1, VALUES ( Imports[Country] ), [Imports Window Value] ), Imports[Country], ", " )
+			)
+		displayFolder: Concentration
+		lineageTag: 8479d45b-92d2-5b6b-b42f-e8991daa806a
+
+	/// Share of the window value held by the largest country
+	measure 'Imports Top Partner Share' = DIVIDE ( MAXX ( VALUES ( Imports[Country] ), [Imports Window Value] ), [Imports Window Value] )
+		formatString: 0.0%
+		displayFolder: Concentration
+		lineageTag: 19fc2ee1-3d14-5682-b2c2-d8c93e8d8616
+
+	/// Standard deviation of monthly value divided by its mean, over the window. Higher means more volatile.
+	measure 'Imports Monthly CV' =
+			VAR Months = CALCULATETABLE ( VALUES ( 'Date'[Year Month Key] ), REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] >= [Window Start] && 'Date'[Date] <= [Window End] ) )
+			RETURN DIVIDE ( STDEVX.P ( Months, [Imports Value] ), AVERAGEX ( Months, [Imports Value] ) )
+		formatString: 0.00
+		displayFolder: Concentration
+		lineageTag: d85002e6-517d-5cfa-876d-c1d75097d9fa
+
+	measure 'Imports Lowest Month vs Average' =
+			VAR Months = CALCULATETABLE ( VALUES ( 'Date'[Year Month Key] ), REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] >= [Window Start] && 'Date'[Date] <= [Window End] ) )
+			RETURN DIVIDE ( MINX ( Months, [Imports Value] ), AVERAGEX ( Months, [Imports Value] ) ) - 1
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Concentration
+		lineageTag: 6f22bd4a-39be-55d8-a49f-87d161969d81
+
+	/// FOB value per unit. Only where one unit of measure is in context.
+	measure 'Export Unit Value' = DIVIDE ( [Total Exports FOB], [Export Quantity] )
+		formatString: \$#,0.00
+		displayFolder: Price and volume
+		lineageTag: c58910b6-17b3-5bea-9574-895d66147193
+
+	/// Import value per unit on the chosen basis. Only where one unit of measure is in context.
+	measure 'Import Unit Value' = DIVIDE ( [Imports Value], [Import Quantity] )
+		formatString: \$#,0.00
+		displayFolder: Price and volume
+		lineageTag: b61bb9ed-d7f2-5736-bbff-d989a1f66fd1
+
+	measure 'Export Unit Value Latest 12m' = DIVIDE ( CALCULATE ( [Total Exports FOB], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Window End], -12 ) && 'Date'[Date] <= [Window End] ) ), CALCULATE ( [Export Quantity], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Window End], -12 ) && 'Date'[Date] <= [Window End] ) ) )
+		formatString: \$#,0.00
+		displayFolder: Price and volume
+		lineageTag: 2a6672eb-6952-5c0f-9f5b-d1b314d79e98
+
+	measure 'Export Quantity Latest 12m' = CALCULATE ( [Export Quantity], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Window End], -12 ) && 'Date'[Date] <= [Window End] ) )
+		formatString: #,0
+		displayFolder: Price and volume
+		lineageTag: 13b6ebd4-e99c-56b2-986d-e321a2d0e903
+
+	measure 'Export Unit Value Compare 12m' = DIVIDE ( CALCULATE ( [Total Exports FOB], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Compare End], -12 ) && 'Date'[Date] <= [Compare End] ) ), CALCULATE ( [Export Quantity], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Compare End], -12 ) && 'Date'[Date] <= [Compare End] ) ) )
+		formatString: \$#,0.00
+		displayFolder: Price and volume
+		lineageTag: 5e289973-81f2-5bae-a2d4-25f9e06221c7
+
+	measure 'Export Quantity Compare 12m' = CALCULATE ( [Export Quantity], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Compare End], -12 ) && 'Date'[Date] <= [Compare End] ) )
+		formatString: #,0
+		displayFolder: Price and volume
+		lineageTag: 57d4699b-7d3d-53b7-958d-a7f67e8370a7
+
+	measure 'Export Unit Value Change %' = IF ( NOT ISBLANK ( [Export Unit Value Latest 12m] ) && NOT ISBLANK ( [Export Unit Value Compare 12m] ), DIVIDE ( [Export Unit Value Latest 12m], [Export Unit Value Compare 12m] ) - 1 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Price and volume
+		lineageTag: 1e0eb655-0fbc-5a5a-a1e1-372ff17c39a1
+
+	measure 'Export Quantity Change %' = IF ( NOT ISBLANK ( [Export Quantity Latest 12m] ) && NOT ISBLANK ( [Export Quantity Compare 12m] ), DIVIDE ( [Export Quantity Latest 12m], [Export Quantity Compare 12m] ) - 1 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Price and volume
+		lineageTag: f2b5f863-0cc0-535f-94d4-2918f3417ce6
+
+	/// Change explained by unit price, for lines (item, unit, country) traded in both periods. Lines whose unit price moved more than fivefold are left out as likely quantity errors
+	measure 'Exports Price Effect' =
+			SUMX (
+			    SUMMARIZE ( Exports, Exports[HS10], Exports[UOM], Exports[Country] ),
+			    VAR V1 = CALCULATE ( [Total Exports FOB], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Window End], -12 ) && 'Date'[Date] <= [Window End] ) )
+			    VAR Q1 = CALCULATE ( SUM ( Exports[TotalQty] ), REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Window End], -12 ) && 'Date'[Date] <= [Window End] ) )
+			    VAR V0 = CALCULATE ( [Total Exports FOB], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Compare End], -12 ) && 'Date'[Date] <= [Compare End] ) )
+			    VAR Q0 = CALCULATE ( SUM ( Exports[TotalQty] ), REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Compare End], -12 ) && 'Date'[Date] <= [Compare End] ) )
+			    VAR P1 = DIVIDE ( V1, Q1 )
+			    VAR P0 = DIVIDE ( V0, Q0 )
+			    RETURN IF ( Q1 > 0 && Q0 > 0 && P0 > 0 && P1 >= P0 / 5 && P1 <= P0 * 5, ( P1 - P0 ) * Q1 )
+			)
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Price and volume
+		lineageTag: cce5c271-ee55-507d-adce-0126e3277507
+
+	/// Change explained by quantity, for lines traded in both periods
+	measure 'Exports Volume Effect' =
+			SUMX (
+			    SUMMARIZE ( Exports, Exports[HS10], Exports[UOM], Exports[Country] ),
+			    VAR V1 = CALCULATE ( [Total Exports FOB], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Window End], -12 ) && 'Date'[Date] <= [Window End] ) )
+			    VAR Q1 = CALCULATE ( SUM ( Exports[TotalQty] ), REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Window End], -12 ) && 'Date'[Date] <= [Window End] ) )
+			    VAR V0 = CALCULATE ( [Total Exports FOB], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Compare End], -12 ) && 'Date'[Date] <= [Compare End] ) )
+			    VAR Q0 = CALCULATE ( SUM ( Exports[TotalQty] ), REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Compare End], -12 ) && 'Date'[Date] <= [Compare End] ) )
+			    VAR P1 = DIVIDE ( V1, Q1 )
+			    VAR P0 = DIVIDE ( V0, Q0 )
+			    RETURN IF ( Q1 > 0 && Q0 > 0 && P0 > 0 && P1 >= P0 / 5 && P1 <= P0 * 5, ( Q1 - Q0 ) * P0 )
+			)
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Price and volume
+		lineageTag: aa0efe2f-b301-59a7-b04c-03c7fd9ef4b3
+
+	/// Remainder: lines traded in only one period, or whose unit price moved more than fivefold (likely quantity errors in the source)
+	measure 'Exports New and Lost Lines' = [Exports Change] - [Exports Price Effect] - [Exports Volume Effect]
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Price and volume
+		lineageTag: ab43658f-2b3f-5f84-b804-9337c97d8dc0
+
+	measure 'Import Unit Value Latest 12m' = DIVIDE ( CALCULATE ( [Imports Value], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Window End], -12 ) && 'Date'[Date] <= [Window End] ) ), CALCULATE ( [Import Quantity], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Window End], -12 ) && 'Date'[Date] <= [Window End] ) ) )
+		formatString: \$#,0.00
+		displayFolder: Price and volume
+		lineageTag: 17c1570f-23e3-5837-95b3-92c7f1d6c4a8
+
+	measure 'Import Quantity Latest 12m' = CALCULATE ( [Import Quantity], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Window End], -12 ) && 'Date'[Date] <= [Window End] ) )
+		formatString: #,0
+		displayFolder: Price and volume
+		lineageTag: 966b723a-e0d6-55f6-adfc-1dca239b3bbf
+
+	measure 'Import Unit Value Compare 12m' = DIVIDE ( CALCULATE ( [Imports Value], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Compare End], -12 ) && 'Date'[Date] <= [Compare End] ) ), CALCULATE ( [Import Quantity], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Compare End], -12 ) && 'Date'[Date] <= [Compare End] ) ) )
+		formatString: \$#,0.00
+		displayFolder: Price and volume
+		lineageTag: 2c1350bb-efda-5e77-9dd0-a06a49b35e16
+
+	measure 'Import Quantity Compare 12m' = CALCULATE ( [Import Quantity], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Compare End], -12 ) && 'Date'[Date] <= [Compare End] ) )
+		formatString: #,0
+		displayFolder: Price and volume
+		lineageTag: 815220ac-9d67-5eea-848d-f43f46755a6b
+
+	measure 'Import Unit Value Change %' = IF ( NOT ISBLANK ( [Import Unit Value Latest 12m] ) && NOT ISBLANK ( [Import Unit Value Compare 12m] ), DIVIDE ( [Import Unit Value Latest 12m], [Import Unit Value Compare 12m] ) - 1 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Price and volume
+		lineageTag: e661cf33-7af7-5c6d-a3d3-a3c55ed54558
+
+	measure 'Import Quantity Change %' = IF ( NOT ISBLANK ( [Import Quantity Latest 12m] ) && NOT ISBLANK ( [Import Quantity Compare 12m] ), DIVIDE ( [Import Quantity Latest 12m], [Import Quantity Compare 12m] ) - 1 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Price and volume
+		lineageTag: b0df17fc-efdc-52ad-b7e6-19d8327f9d60
+
+	/// Change explained by unit price, for lines (item, unit, country) traded in both periods. Lines whose unit price moved more than fivefold are left out as likely quantity errors
+	measure 'Imports Price Effect' =
+			SUMX (
+			    SUMMARIZE ( Imports, Imports[HS10], Imports[UOM], Imports[Country] ),
+			    VAR V1 = CALCULATE ( [Imports Value], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Window End], -12 ) && 'Date'[Date] <= [Window End] ) )
+			    VAR Q1 = CALCULATE ( SUM ( Imports[Qty] ), REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Window End], -12 ) && 'Date'[Date] <= [Window End] ) )
+			    VAR V0 = CALCULATE ( [Imports Value], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Compare End], -12 ) && 'Date'[Date] <= [Compare End] ) )
+			    VAR Q0 = CALCULATE ( SUM ( Imports[Qty] ), REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Compare End], -12 ) && 'Date'[Date] <= [Compare End] ) )
+			    VAR P1 = DIVIDE ( V1, Q1 )
+			    VAR P0 = DIVIDE ( V0, Q0 )
+			    RETURN IF ( Q1 > 0 && Q0 > 0 && P0 > 0 && P1 >= P0 / 5 && P1 <= P0 * 5, ( P1 - P0 ) * Q1 )
+			)
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Price and volume
+		lineageTag: e6268618-fe9c-5b2a-96f6-17d0bdd25540
+
+	/// Change explained by quantity, for lines traded in both periods
+	measure 'Imports Volume Effect' =
+			SUMX (
+			    SUMMARIZE ( Imports, Imports[HS10], Imports[UOM], Imports[Country] ),
+			    VAR V1 = CALCULATE ( [Imports Value], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Window End], -12 ) && 'Date'[Date] <= [Window End] ) )
+			    VAR Q1 = CALCULATE ( SUM ( Imports[Qty] ), REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Window End], -12 ) && 'Date'[Date] <= [Window End] ) )
+			    VAR V0 = CALCULATE ( [Imports Value], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Compare End], -12 ) && 'Date'[Date] <= [Compare End] ) )
+			    VAR Q0 = CALCULATE ( SUM ( Imports[Qty] ), REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Compare End], -12 ) && 'Date'[Date] <= [Compare End] ) )
+			    VAR P1 = DIVIDE ( V1, Q1 )
+			    VAR P0 = DIVIDE ( V0, Q0 )
+			    RETURN IF ( Q1 > 0 && Q0 > 0 && P0 > 0 && P1 >= P0 / 5 && P1 <= P0 * 5, ( Q1 - Q0 ) * P0 )
+			)
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Price and volume
+		lineageTag: 5d1e645d-8c4e-5b6e-8d94-b76087cf2bf3
+
+	/// Remainder: lines traded in only one period, or whose unit price moved more than fivefold (likely quantity errors in the source)
+	measure 'Imports New and Lost Lines' = [Imports Change] - [Imports Price Effect] - [Imports Volume Effect]
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Price and volume
+		lineageTag: 471f118e-77e2-568d-81c1-d42d2e09d8fe
+
+	measure 'Big Five Share of Exports' =
+			DIVIDE (
+			    CALCULATE ( [Total Exports FOB], HS[Big Five] = "Big Five" ),
+			    CALCULATE ( [Total Exports FOB], REMOVEFILTERS ( HS ) )
+			)
+		formatString: 0.0%
+		displayFolder: Sectors
+		lineageTag: 1772324e-d07f-5c72-9bf8-eec4ba3f2512
+
+	/// Export change for chapters outside the Big Five
+	measure 'Exports Niche Change' = CALCULATE ( [Exports Change], HS[Big Five] = "Other" )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Sectors
+		lineageTag: ba9eb5dc-9734-5a63-92b0-f91a1c569b39
+
+	measure 'Exports Niche Change %' = CALCULATE ( [Exports Change %], HS[Big Five] = "Other" )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Sectors
+		lineageTag: 2ffe3593-4e76-5dd2-a52a-5f474789e39a
+
+	measure 'Exports Niche Growth Rank' =
+			VAR V = [Exports Niche Change %]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V ),
+			        RANKX ( FILTER ( ALLSELECTED ( HS[Chapter] ), NOT ISBLANK ( [Exports Niche Change %] ) ), [Exports Niche Change %], V, DESC, DENSE )
+			    )
+		formatString: 0
+		displayFolder: Sectors
+		lineageTag: 8b7a7907-2841-5726-8e59-3cb211db5cd4
+
+	measure 'Exports Niche Top 10 Growth %' =
+			VAR R = [Exports Niche Growth Rank]
+			RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Exports Niche Change %] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Sectors
+		lineageTag: adb3e05a-2fbb-5ba0-9460-e3d2ceffdfd3
+
+	measure 'Re-exports Share of Window' = DIVIDE ( [Re-exports Window Value], [Exports Window Value] )
+		formatString: 0.0%
+		displayFolder: Sectors
+		lineageTag: 22f57177-0fc7-5756-802b-9bc38577b949
+
+	/// Average balance in the month shown, across full years
+	measure 'Average Monthly Balance' =
+			VAR LFY = [Last Full Year]
+			RETURN
+			    CALCULATE (
+			        AVERAGEX ( VALUES ( 'Date'[Year Month Key] ), [Trade Balance] ),
+			        'Date'[Year] <= LFY
+			    )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: Seasonality
+		lineageTag: c792a33a-b804-5d5a-b8e0-081246d38542
+
+	/// The month's value as a share of its calendar year
+	measure 'Exports Month Share of Year' = DIVIDE ( [Total Exports FOB], CALCULATE ( [Total Exports FOB], REMOVEFILTERS ( 'Date'[Month], 'Date'[Month Number] ) ) )
+		formatString: 0.0%
+		displayFolder: Seasonality
+		lineageTag: 48c4ea2b-f7ff-585e-b5e8-3fd993b57acd
+
+	/// Average of month value divided by the year's monthly average, across full years. 1.00 is an average month.
+	measure 'Exports Seasonal Index' =
+			AVERAGEX (
+			    FILTER ( ALL ( 'Date'[Year] ), 'Date'[Year] <= [Last Full Year] ),
+			    VAR Y = 'Date'[Year]
+			    VAR MV = CALCULATE ( [Total Exports FOB], 'Date'[Year] = Y )
+			    VAR YT = CALCULATE ( [Total Exports FOB], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = Y )
+			    RETURN DIVIDE ( MV, YT / 12 )
+			)
+		formatString: 0.00
+		displayFolder: Seasonality
+		lineageTag: 10e17e2c-cda7-51cb-b0f3-007a838ad2ac
+
+	/// Month with the highest value in the year shown. With no single year, the month with the highest seasonal index across full years.
+	measure 'Exports Peak Month' =
+			IF (
+			    HASONEVALUE ( 'Date'[Year] ),
+			    CONCATENATEX ( TOPN ( 1, VALUES ( 'Date'[Month] ), [Total Exports FOB] ), 'Date'[Month], ", " ),
+			    CONCATENATEX ( TOPN ( 1, VALUES ( 'Date'[Month] ), [Exports Seasonal Index] ), 'Date'[Month], ", " )
+			)
+		displayFolder: Seasonality
+		lineageTag: 6431a8fa-d0c5-5bcc-b410-7f3ae8059574
+
+	/// The month's value as a share of its calendar year
+	measure 'Imports Month Share of Year' = DIVIDE ( [Imports Value], CALCULATE ( [Imports Value], REMOVEFILTERS ( 'Date'[Month], 'Date'[Month Number] ) ) )
+		formatString: 0.0%
+		displayFolder: Seasonality
+		lineageTag: 2cd1e7ba-ccba-5db4-b7f0-c8c2e0cbc915
+
+	/// Average of month value divided by the year's monthly average, across full years. 1.00 is an average month.
+	measure 'Imports Seasonal Index' =
+			AVERAGEX (
+			    FILTER ( ALL ( 'Date'[Year] ), 'Date'[Year] <= [Last Full Year] ),
+			    VAR Y = 'Date'[Year]
+			    VAR MV = CALCULATE ( [Imports Value], 'Date'[Year] = Y )
+			    VAR YT = CALCULATE ( [Imports Value], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = Y )
+			    RETURN DIVIDE ( MV, YT / 12 )
+			)
+		formatString: 0.00
+		displayFolder: Seasonality
+		lineageTag: f177f5f5-e85c-51a9-bdf1-e6f84042cb1f
+
+	/// Month with the highest value in the year shown. With no single year, the month with the highest seasonal index across full years.
+	measure 'Imports Peak Month' =
+			IF (
+			    HASONEVALUE ( 'Date'[Year] ),
+			    CONCATENATEX ( TOPN ( 1, VALUES ( 'Date'[Month] ), [Imports Value] ), 'Date'[Month], ", " ),
+			    CONCATENATEX ( TOPN ( 1, VALUES ( 'Date'[Month] ), [Imports Seasonal Index] ), 'Date'[Month], ", " )
+			)
+		displayFolder: Seasonality
+		lineageTag: 73b84e7e-b4d9-5afe-b96c-e1b9422ba1c2
+
+	/// Average monthly imports for October to December divided by the average for January to September, across full years
+	measure 'Imports Pre-Christmas Index' =
+			VAR LFY = [Last Full Year]
+			VAR Late =
+			    CALCULATE ( [Imports Value], 'Date'[Month Number] >= 10, 'Date'[Year] <= LFY ) / 3
+			VAR Early =
+			    CALCULATE ( [Imports Value], 'Date'[Month Number] <= 9, 'Date'[Year] <= LFY ) / 9
+			RETURN DIVIDE ( Late, Early )
+		formatString: 0.00
+		displayFolder: Seasonality
+		lineageTag: 020597e8-4137-5f4c-9ab2-fe4657243ecf
+
+	/// Share of imports in the window, within all categories shown
+	measure 'Imports Share of Window' = DIVIDE ( [Imports Window Value], CALCULATE ( [Imports Window Value], REMOVEFILTERS ( BEC ) ) )
+		formatString: 0.0%
+		displayFolder: Import use
+		lineageTag: 8d1a8616-b643-5f23-83f9-2af7777a3b9f
+
+	/// Capital goods as a share of imports in the window
+	measure 'Capital Goods Share of Imports' = DIVIDE ( CALCULATE ( [Imports Window Value], REMOVEFILTERS ( BEC ), BEC[Broad Category] = "Capital goods" ), CALCULATE ( [Imports Window Value], REMOVEFILTERS ( BEC ) ) )
+		formatString: 0.0%
+		displayFolder: Import use
+		lineageTag: d9b7fd0e-5df1-5733-8507-dc0d929fad8e
+
+	/// Intermediate goods as a share of imports in the window
+	measure 'Intermediate Goods Share of Imports' = DIVIDE ( CALCULATE ( [Imports Window Value], REMOVEFILTERS ( BEC ), BEC[Broad Category] = "Intermediate goods" ), CALCULATE ( [Imports Window Value], REMOVEFILTERS ( BEC ) ) )
+		formatString: 0.0%
+		displayFolder: Import use
+		lineageTag: 2ea3f4dc-1ef4-54ed-a942-a0f1d73f0705
+
+	/// Consumption goods as a share of imports in the window
+	measure 'Consumption Goods Share of Imports' = DIVIDE ( CALCULATE ( [Imports Window Value], REMOVEFILTERS ( BEC ), BEC[Broad Category] = "Consumption goods" ), CALCULATE ( [Imports Window Value], REMOVEFILTERS ( BEC ) ) )
+		formatString: 0.0%
+		displayFolder: Import use
+		lineageTag: 4f624720-f2c6-5d9b-9f45-1ad7d0879f08
+
+	/// Other and unclassified as a share of imports in the window
+	measure 'Unclassified Share of Imports' = DIVIDE ( CALCULATE ( [Imports Window Value], REMOVEFILTERS ( BEC ), BEC[Broad Category] = "Other and unclassified" ), CALCULATE ( [Imports Window Value], REMOVEFILTERS ( BEC ) ) )
+		formatString: 0.0%
+		displayFolder: Import use
+		lineageTag: 16c98a27-6bfb-5b4c-9e17-e69ceec6f727
+
+	measure 'Imports Share Latest 12m' = DIVIDE ( [Imports Latest 12m], CALCULATE ( [Imports Latest 12m], REMOVEFILTERS ( BEC ) ) )
+		formatString: 0.0%
+		displayFolder: Import use
+		lineageTag: 6d04ff89-c43f-531c-9d2e-622f4a05780f
+
+	measure 'Imports Share Compare 12m' = DIVIDE ( [Imports Compare 12m], CALCULATE ( [Imports Compare 12m], REMOVEFILTERS ( BEC ) ) )
+		formatString: 0.0%
+		displayFolder: Import use
+		lineageTag: cab62ab6-7c36-5082-93f0-f67c4fa809a8
+
+	/// Change in share of imports, in percentage points, over the selected years
+	measure 'Imports Share Change (pts)' = VAR L = [Imports Share Latest 12m] VAR C = [Imports Share Compare 12m] RETURN IF ( NOT ISBLANK ( L ) && NOT ISBLANK ( C ), ( L - C ) * 100 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Import use
+		lineageTag: 5e26ccd0-c2f7-582f-839b-45a4a1d9e514
+
+	/// Rank on the latest 12 months, shown only for the ten largest partners over the selected years
+	measure 'Partner Rank Latest 12m (Top 10)' =
+			VAR R = [Total Trade Rank (country)]
+			RETURN IF ( HASONEVALUE ( Country[Country] ) && NOT ISBLANK ( R ) && R <= 10, [Partner Rank Latest 12m] )
+		formatString: 0
+		displayFolder: Rank
+		lineageTag: 74dadce5-db1e-5265-a778-2c64ff7e0afa
+
+	column x
+		isHidden
+		lineageTag: a2516fa1-5ebc-5c82-9f1d-a5f7d00d63c4
+		isNameInferred
+		sourceColumn: [x]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "x", BLANK () )
+

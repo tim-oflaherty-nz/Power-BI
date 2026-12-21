@@ -1,0 +1,21 @@
+/// Slicer values for the smallest comparison value at which a percentage change is shown
+table 'Min Base'
+	lineageTag: 737fdab2-3b51-5f58-a457-003c59f11e39
+
+	column Label
+		dataType: string
+		lineageTag: 2e92533b-4cc7-5aff-8e3b-9dbccd796df1
+		summarizeBy: none
+		sourceColumn: [Label]
+		sortByColumn: Value
+
+	column Value
+		dataType: int64
+		lineageTag: 17339a3c-6b95-59fc-85a6-184d2766c273
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Min Base' = calculated
+		mode: import
+		source = DATATABLE ( "Label", STRING, "Value", INTEGER, { { "No minimum", 0 }, { "$100,000", 100000 }, { "$1 million", 1000000 }, { "$10 million", 10000000 }, { "$100 million", 100000000 } } )
+

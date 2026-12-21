@@ -1,0 +1,2 @@
+VAR Months = CALCULATETABLE ( VALUES ( 'Date'[Year Month Key] ), REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] >= [Window Start] && 'Date'[Date] <= [Window End] ) )
+RETURN DIVIDE ( STDEVX.P ( Months, [Total Exports FOB] ), AVERAGEX ( Months, [Total Exports FOB] ) )

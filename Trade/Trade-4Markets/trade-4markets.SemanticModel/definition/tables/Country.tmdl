@@ -1,0 +1,22 @@
+/// Country of origin (imports) or destination (exports)
+table Country
+	lineageTag: 9cd9139a-bae8-5870-aa4d-5d534624f4ad
+
+	column Country
+		dataType: string
+		isKey
+		lineageTag: 68bb6050-3bca-5f06-82c1-7a5c0cf2b016
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+	partition Country = m
+		mode: import
+		source =
+				let
+				    Combined = Table.Combine({Table.SelectColumns(Imports, {"Country"}), Table.SelectColumns(Exports, {"Country"})}),
+				    Source = Table.Distinct(Combined),
+				    Sorted = Table.Sort(Source, {{"Country", Order.Ascending}})
+				in
+				    Sorted
+

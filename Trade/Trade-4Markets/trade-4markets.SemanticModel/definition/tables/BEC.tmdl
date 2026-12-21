@@ -1,0 +1,42 @@
+/// WITS broad economic categories (BEC) grouped into capital, intermediate and consumption goods. Applies to imports only.
+table BEC
+	lineageTag: 75496951-aef7-5cbf-a771-e66d35c0cc65
+
+	column BEC
+		dataType: string
+		isKey
+		lineageTag: 5fdccb65-9720-5731-97ce-0dc8a96a50e6
+		summarizeBy: none
+		sourceColumn: [BEC]
+		sortByColumn: 'BEC Order'
+
+	column 'BEC Description'
+		dataType: string
+		lineageTag: 8fb4823b-74d5-5191-a96e-266e6ccfaa02
+		summarizeBy: none
+		sourceColumn: [BEC Description]
+		sortByColumn: 'BEC Order'
+
+	column 'Broad Category'
+		dataType: string
+		lineageTag: 7f2970d6-1218-5d1f-8d15-eb219f5450bf
+		summarizeBy: none
+		sourceColumn: [Broad Category]
+		sortByColumn: 'Broad Order'
+
+	column 'Broad Order'
+		dataType: int64
+		lineageTag: 4122d498-5672-54db-9d06-aed4fb25fc90
+		summarizeBy: none
+		sourceColumn: [Broad Order]
+
+	column 'BEC Order'
+		dataType: int64
+		lineageTag: eb81f166-82f3-512e-b63c-beaabf54da26
+		summarizeBy: none
+		sourceColumn: [BEC Order]
+
+	partition BEC = calculated
+		mode: import
+		source = DATATABLE ( "BEC", STRING, "BEC Description", STRING, "Broad Category", STRING, "Broad Order", INTEGER, "BEC Order", INTEGER, { { "41", "Capital goods, except transport equipment", "Capital goods", 1, 1 }, { "521", "Transport equipment, industrial", "Capital goods", 1, 2 }, { "111", "Food and beverages, primary, for industry", "Intermediate goods", 2, 3 }, { "121", "Food and beverages, processed, for industry", "Intermediate goods", 2, 4 }, { "21", "Industrial supplies, primary", "Intermediate goods", 2, 5 }, { "22", "Industrial supplies, processed", "Intermediate goods", 2, 6 }, { "31", "Fuels and lubricants, primary", "Intermediate goods", 2, 7 }, { "32", "Fuels and lubricants, processed", "Intermediate goods", 2, 8 }, { "322", "Fuels and lubricants, processed, other", "Intermediate goods", 2, 9 }, { "42", "Parts and accessories of capital goods", "Intermediate goods", 2, 10 }, { "53", "Parts and accessories of transport equipment", "Intermediate goods", 2, 11 }, { "112", "Food and beverages, primary, for households", "Consumption goods", 3, 12 }, { "122", "Food and beverages, processed, for households", "Consumption goods", 3, 13 }, { "51", "Passenger motor cars", "Consumption goods", 3, 14 }, { "522", "Transport equipment, non-industrial", "Consumption goods", 3, 15 }, { "61", "Consumer goods, durable", "Consumption goods", 3, 16 }, { "62", "Consumer goods, semi-durable", "Consumption goods", 3, 17 }, { "63", "Consumer goods, non-durable", "Consumption goods", 3, 18 }, { "7", "Goods not elsewhere specified", "Other and unclassified", 4, 19 }, { "11", "Food and beverages, primary, use not specified", "Other and unclassified", 4, 20 }, { "12", "Food and beverages, processed, use not specified", "Other and unclassified", 4, 21 }, { "U", "Not in the concordance", "Other and unclassified", 4, 22 } } )
+

@@ -1,0 +1,6 @@
+VAR V = [Total Trade Window Value]
+RETURN
+    IF (
+        NOT ISBLANK ( V ),
+        RANKX ( FILTER ( ALLSELECTED ( Country[Country] ), NOT ISBLANK ( [Total Trade Window Value] ) ), [Total Trade Window Value], V, DESC, DENSE )
+    )

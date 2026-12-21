@@ -1,0 +1,1 @@
+CALCULATE ( [Import Quantity], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Window End], -12 ) && 'Date'[Date] <= [Window End] ) )

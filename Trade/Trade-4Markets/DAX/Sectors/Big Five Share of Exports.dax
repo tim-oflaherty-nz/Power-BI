@@ -1,0 +1,4 @@
+DIVIDE (
+    CALCULATE ( [Total Exports FOB], HS[Big Five] = "Big Five" ),
+    CALCULATE ( [Total Exports FOB], REMOVEFILTERS ( HS ) )
+)

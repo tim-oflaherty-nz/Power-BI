@@ -1,0 +1,3 @@
+VAR R = [Re-exports Rank (chapter)]
+VAR RL = [Re-exports Rank Low (chapter)]
+RETURN IF ( ( NOT ISBLANK ( R ) && R <= 5 ) || ( NOT ISBLANK ( RL ) && RL <= 5 ), [Re-exports Window Value] )

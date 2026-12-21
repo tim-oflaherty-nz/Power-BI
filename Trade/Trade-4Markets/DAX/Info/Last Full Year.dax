@@ -1,0 +1,2 @@
+VAR L = [Latest Data Month]
+RETURN IF ( MONTH ( L ) = 12, YEAR ( L ), YEAR ( L ) - 1 )

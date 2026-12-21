@@ -1,0 +1,115 @@
+/// Monthly NZ merchandise exports by HS10 item and country of destination. Values NZD FOB.
+table Exports
+	lineageTag: be5994e5-02ff-5aac-ab53-226b008db679
+
+	column MonthDate
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: 7c40a0e7-5a8f-5111-8bd6-c7680177c37d
+		summarizeBy: none
+		sourceColumn: MonthDate
+
+	column HS10
+		dataType: string
+		isHidden
+		lineageTag: b287fe68-1b99-51a2-b262-2d23d3bd35b8
+		summarizeBy: none
+		sourceColumn: HS10
+
+	column Country
+		dataType: string
+		isHidden
+		lineageTag: cbac8cae-5b31-5442-a6aa-65288a927f8b
+		summarizeBy: none
+		sourceColumn: Country
+
+	/// Unit of measure for quantities (blank for value-only items)
+	column UOM
+		dataType: string
+		lineageTag: a67e43ea-f941-5de7-8f42-92e2112dbdda
+		summarizeBy: none
+		sourceColumn: UOM
+
+	/// Exports of New Zealand-produced goods, NZD FOB
+	column DomesticFOB
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 5ce53a7e-7313-50ee-a7d5-65ff53c258e3
+		summarizeBy: sum
+		sourceColumn: DomesticFOB
+
+	/// Re-exports of goods previously imported, NZD FOB
+	column ReexportFOB
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: fbeba6c7-79bf-5df4-906d-8d231124e06a
+		summarizeBy: sum
+		sourceColumn: ReexportFOB
+
+	/// Domestic exports plus re-exports, NZD FOB
+	column TotalFOB
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 59b20484-3921-52ab-95d5-2176722166ba
+		summarizeBy: sum
+		sourceColumn: TotalFOB
+
+	column DomesticQty
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: f1a8d726-ea40-5f0e-aa97-f163a5f4a8ab
+		summarizeBy: sum
+		sourceColumn: DomesticQty
+
+	column ReexportQty
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: f7a06405-75af-502a-927c-ebfdbe438034
+		summarizeBy: sum
+		sourceColumn: ReexportQty
+
+	column TotalQty
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 5ee03163-07b1-5eea-ae84-b574fae5607d
+		summarizeBy: sum
+		sourceColumn: TotalQty
+
+	column Status
+		dataType: string
+		lineageTag: 2e92588c-79fd-595b-a197-37e1d8ae8784
+		summarizeBy: none
+		sourceColumn: Status
+
+	partition Exports = m
+		mode: import
+		source =
+				let
+				    Source = ExportsRaw,
+				    ToNum = (t as nullable text) as nullable number =>
+				        let s = if t = null then "" else Text.Trim(Text.Remove(t, {",", " "})) in
+				        if s = "" then null else Number.FromText(s, "en-US"),
+				    Added = Table.AddColumn(Source, "MonthDate", each #date(Number.FromText(Text.Start([month], 4)), Number.FromText(Text.End([month], 2)), 1), type date),
+				    HS = Table.AddColumn(Added, "HS10", each Text.PadStart(Text.Trim([hs]), 10, "0"), type text),
+				    Ctry = Table.AddColumn(HS, "Country", each if [country] = "Naoero" then "Nauru" else [country], type text),
+				    UOM = Table.AddColumn(Ctry, "UOM", each if Text.Trim([uom]) = "" then null else Text.Trim([uom]), type text),
+				    DomFOB = Table.AddColumn(UOM, "DomesticFOB", each ToNum([dom_fob]), Int64.Type),
+				    ReFOB = Table.AddColumn(DomFOB, "ReexportFOB", each ToNum([re_fob]), Int64.Type),
+				    TotFOB = Table.AddColumn(ReFOB, "TotalFOB", each ToNum([tot_fob]), Int64.Type),
+				    DomQty = Table.AddColumn(TotFOB, "DomesticQty", each ToNum([dom_qty]), type number),
+				    ReQty = Table.AddColumn(DomQty, "ReexportQty", each ToNum([re_qty]), type number),
+				    TotQty = Table.AddColumn(ReQty, "TotalQty", each ToNum([tot_qty]), type number),
+				    Status = Table.AddColumn(TotQty, "Status", each [status], type text),
+				    Result = Table.SelectColumns(Status, {"MonthDate", "HS10", "Country", "UOM", "DomesticFOB", "ReexportFOB", "TotalFOB", "DomesticQty", "ReexportQty", "TotalQty", "Status"})
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

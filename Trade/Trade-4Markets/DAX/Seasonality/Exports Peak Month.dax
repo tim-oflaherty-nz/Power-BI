@@ -1,0 +1,5 @@
+IF (
+    HASONEVALUE ( 'Date'[Year] ),
+    CONCATENATEX ( TOPN ( 1, VALUES ( 'Date'[Month] ), [Total Exports FOB] ), 'Date'[Month], ", " ),
+    CONCATENATEX ( TOPN ( 1, VALUES ( 'Date'[Month] ), [Exports Seasonal Index] ), 'Date'[Month], ", " )
+)

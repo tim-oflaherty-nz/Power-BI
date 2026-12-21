@@ -1,0 +1,14 @@
+/// Slicer values for how windows end
+table 'Window Basis'
+	lineageTag: 62f26d78-f345-5bc3-8cbc-fb5459a9e123
+
+	column Basis
+		dataType: string
+		lineageTag: eb66ed2c-4404-5633-9d69-06128e817b56
+		summarizeBy: none
+		sourceColumn: [Basis]
+
+	partition 'Window Basis' = calculated
+		mode: import
+		source = DATATABLE ( "Basis", STRING, { { "Rolling 12 months" }, { "Calendar years" } } )
+

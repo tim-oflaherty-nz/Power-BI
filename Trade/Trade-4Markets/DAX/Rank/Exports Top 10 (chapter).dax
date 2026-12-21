@@ -1,0 +1,1 @@
+VAR R = [Exports Rank (chapter)] RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Exports Window Value] )

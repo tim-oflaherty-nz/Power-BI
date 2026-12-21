@@ -1,0 +1,1 @@
+IF ( HASONEVALUE ( Imports[UOM] ), SUM ( Imports[Qty] ) )

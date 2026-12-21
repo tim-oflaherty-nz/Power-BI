@@ -1,0 +1,2 @@
+VAR R = [Re-exports Mover Rank (chapter)]
+RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Re-exports Change] )

@@ -1,0 +1,2 @@
+VAR C = [Re-exports Compare 12m]
+RETURN IF ( ABS ( C ) >= [Min Base Value], DIVIDE ( [Re-exports Change], ABS ( C ) ) )

@@ -1,0 +1,2 @@
+VAR C = [Total Trade Compare 12m]
+RETURN IF ( ABS ( C ) >= [Min Base Value], DIVIDE ( [Total Trade Change], ABS ( C ) ) )

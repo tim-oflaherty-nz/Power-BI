@@ -1,0 +1,1 @@
+DIVIDE ( [Imports Value YTD] - [Imports Value PY YTD], ABS ( [Imports Value PY YTD] ) )

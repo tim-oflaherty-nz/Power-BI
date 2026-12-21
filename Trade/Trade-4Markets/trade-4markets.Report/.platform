@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "trade-4markets"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7bd789c2-492f-5565-83b7-d251c82fb4ab"
+  }
+}

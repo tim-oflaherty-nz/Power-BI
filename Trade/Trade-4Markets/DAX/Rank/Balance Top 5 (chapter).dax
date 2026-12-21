@@ -1,0 +1,1 @@
+VAR R = [Balance Rank (chapter)] RETURN IF ( NOT ISBLANK ( R ) && R <= 5, [Balance Window Value] )

@@ -1,0 +1,5 @@
+IF (
+    HASONEVALUE ( 'Date'[Year] ),
+    CONCATENATEX ( TOPN ( 1, VALUES ( 'Date'[Month] ), [Imports Value] ), 'Date'[Month], ", " ),
+    CONCATENATEX ( TOPN ( 1, VALUES ( 'Date'[Month] ), [Imports Seasonal Index] ), 'Date'[Month], ", " )
+)

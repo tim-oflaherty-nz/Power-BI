@@ -1,0 +1,1 @@
+VAR R = [Re-exports Rank Low (country)] RETURN IF ( NOT ISBLANK ( R ) && R <= 5, [Re-exports Window Value] )

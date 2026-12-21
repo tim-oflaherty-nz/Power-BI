@@ -1,0 +1,1 @@
+IF ( HASONEVALUE ( Exports[UOM] ), SUM ( Exports[TotalQty] ) )

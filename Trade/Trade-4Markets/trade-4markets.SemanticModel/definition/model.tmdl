@@ -1,0 +1,29 @@
+model Model
+	culture: en-NZ
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-NZ
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+annotation PBI_QueryOrder = ["Imports","Exports","HS","Country","DataRoot","ImportsDir","ExportsDir","HSC10Dir","fnReadImports","fnReadExports","ImportsRaw","ExportsRaw","HSC10Ref","BECRef"]
+
+ref table Imports
+ref table Exports
+ref table HS
+ref table Country
+ref table Date
+ref table Period
+ref table 'Window Basis'
+ref table 'Import Basis'
+ref table 'Min Base'
+ref table _Measures
+ref table BEC
+
+ref cultureInfo en-NZ
+

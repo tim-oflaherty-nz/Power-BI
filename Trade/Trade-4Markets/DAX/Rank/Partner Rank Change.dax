@@ -1,0 +1,3 @@
+VAR A = [Partner Rank Compare 12m]
+VAR B = [Partner Rank Latest 12m]
+RETURN IF ( NOT ISBLANK ( A ) && NOT ISBLANK ( B ), A - B )

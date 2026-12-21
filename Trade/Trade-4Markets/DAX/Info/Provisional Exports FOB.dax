@@ -1,0 +1,1 @@
+CALCULATE ( [Total Exports FOB], Exports[Status] = "Provisional" )

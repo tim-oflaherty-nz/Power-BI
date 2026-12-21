@@ -1,0 +1,240 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "v02Notes",
+  "position": {
+    "x": 960,
+    "y": 90,
+    "z": 4000,
+    "height": 970,
+    "width": 930,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Notes and caveats",
+                    "textStyle": {
+                      "fontSize": "16pt",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Scope - ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Scope: Singapore, Indonesia, Malaysia and Viet Nam only. Rankings of partners, concentration, the Big Five and hub pages are in the all-countries report.",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Windows - ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Period (1, 2, 5 or 10 years) and Window set the dates used on the Rankings, Partners, Concentration, Balance, Price and freight and Sectors pages. Rolling 12 months ends at the latest month with data. Calendar years ends at 31 December of the last full year.",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Part year - ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "In Calendar years mode the part year is left out of the windows, so the latest year with 12 months is the end point. The part year appears through the year-to-date measures on the Overview page, which compare it with the same months of the previous year.",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Change over years - ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Change compares the 12 months ending at the window end with the 12 months ending the selected number of years earlier. Rankings by value use the whole selected span.",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Provisional data - ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "The latest months are provisional and may be revised. Rolling windows include them. The data note at the top of each page names the first provisional month.",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Minimum base - ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Percentage changes from very small bases can mislead. The Min base slicer hides a percentage when the comparison value is below the chosen amount.",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Import end use grouping - ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "BEC codes 11 and 12 are food and beverage parent codes with no stated use, so they sit in Other and unclassified. BEC code 32 (processed fuels) sits in intermediate goods.",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Price and volume - ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Unit values and the price and volume split use lines defined by HS10 item, unit of measure and country, so only like units are compared. Lines whose unit price moved more than fivefold between the two periods are treated as likely quantity errors in the source and fall into New and lost lines. Unit values are blank where a selection mixes units of measure.",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Top and bottom five - ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Bottom five lists chapters with a value above zero, so empty chapters are not ranked.",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Classification - ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Chapters, headings and subheadings come from the HS10 code and the current HS classification. Codes retired by HS revisions keep the description from the trade files and are flagged as not in the current HS.",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Import end use - ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Imports only. The first six digits of each HS10 code are matched to the World Bank WITS concordance from HS to BEC (broad economic categories), using the HS version in force: HS 2012 for 2015 and 2016, HS 2017 for 2017 to 2021 and HS 2022 from 2022. BEC codes are grouped into capital goods (41, 521), intermediate goods (111, 121, 21, 22, 31, 32, 322, 42, 53) and consumption goods (112, 122, 51, 522, 61, 62, 63). Other and unclassified holds BEC 7, food and beverage codes 11 and 12 with no stated use, and codes not in the concordance, such as chapter 98 and coins.",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Source - ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Stats NZ overseas merchandise trade, licensed for re-use under Creative Commons Attribution 4.0 International.",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

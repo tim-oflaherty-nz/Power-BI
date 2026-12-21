@@ -1,0 +1,21 @@
+/// Slicer values for the number of years in a window
+table Period
+	lineageTag: 54fd998e-2c0d-5762-bac3-16d4daa9b790
+
+	column Label
+		dataType: string
+		lineageTag: 16d3100f-4e92-5064-b5d1-f5f64750714c
+		summarizeBy: none
+		sourceColumn: [Label]
+		sortByColumn: Years
+
+	column Years
+		dataType: int64
+		lineageTag: afab87f4-de0a-505b-b585-0d18abfc9773
+		summarizeBy: none
+		sourceColumn: [Years]
+
+	partition Period = calculated
+		mode: import
+		source = DATATABLE ( "Label", STRING, "Years", INTEGER, { { "1 year", 1 }, { "2 years", 2 }, { "5 years", 5 }, { "10 years", 10 } } )
+

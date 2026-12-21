@@ -1,0 +1,1 @@
+DIVIDE ( MAXX ( VALUES ( Imports[Country] ), [Imports Window Value] ), [Imports Window Value] )

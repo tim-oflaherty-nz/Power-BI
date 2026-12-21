@@ -1,0 +1,6 @@
+VAR V = [Imports Value]
+RETURN
+    IF (
+        NOT ISBLANK ( V ),
+        RANKX ( FILTER ( ALLSELECTED ( HS[Chapter] ), NOT ISBLANK ( [Imports Value] ) ), [Imports Value], V, DESC, DENSE )
+    )

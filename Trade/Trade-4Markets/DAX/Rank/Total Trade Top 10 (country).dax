@@ -1,0 +1,1 @@
+VAR R = [Total Trade Rank (country)] RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Total Trade Window Value] )

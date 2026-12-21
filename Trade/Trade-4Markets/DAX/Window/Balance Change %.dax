@@ -1,0 +1,2 @@
+VAR C = [Balance Compare 12m]
+RETURN IF ( ABS ( C ) >= [Min Base Value], DIVIDE ( [Balance Change], ABS ( C ) ) )

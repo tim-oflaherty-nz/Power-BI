@@ -1,0 +1,16 @@
+VAR LastY = [Last Full Year]
+VAR T =
+    ADDCOLUMNS (
+        FILTER ( ALL ( 'Date'[Year] ), 'Date'[Year] > 2015 && 'Date'[Year] <= LastY ),
+        "UpFlag",
+            VAR Y = 'Date'[Year]
+            RETURN
+                IF (
+                    CALCULATE ( [Total Exports FOB], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = Y )
+                        > CALCULATE ( [Total Exports FOB], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = Y - 1 ),
+                    1,
+                    0
+                )
+    )
+VAR LastDown = MAXX ( FILTER ( T, [UpFlag] = 0 ), 'Date'[Year] )
+RETURN IF ( ISBLANK ( [Total Exports FOB] ), BLANK (), IF ( ISBLANK ( LastDown ), COUNTROWS ( T ), LastY - LastDown ) )

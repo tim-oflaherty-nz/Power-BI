@@ -1,0 +1,1 @@
+IF ( NOT ISBLANK ( [Export Quantity Latest 12m] ) && NOT ISBLANK ( [Export Quantity Compare 12m] ), DIVIDE ( [Export Quantity Latest 12m], [Export Quantity Compare 12m] ) - 1 )

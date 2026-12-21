@@ -1,0 +1,6 @@
+VAR V = [Re-exports Window Value]
+RETURN
+    IF (
+        NOT ISBLANK ( V ),
+        RANKX ( FILTER ( ALLSELECTED ( Country[Country] ), NOT ISBLANK ( [Re-exports Window Value] ) ), [Re-exports Window Value], V, DESC, DENSE )
+    )

@@ -1,0 +1,6 @@
+VAR V = [Total Trade Latest 12m]
+RETURN
+    IF (
+        NOT ISBLANK ( V ),
+        RANKX ( FILTER ( ALLSELECTED ( Country[Country] ), NOT ISBLANK ( [Total Trade Latest 12m] ) ), [Total Trade Latest 12m], V, DESC, DENSE )
+    )

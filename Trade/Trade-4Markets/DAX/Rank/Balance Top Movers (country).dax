@@ -1,0 +1,2 @@
+VAR R = [Balance Mover Rank (country)]
+RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Balance Change] )

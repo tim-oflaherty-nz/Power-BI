@@ -1,0 +1,3 @@
+VAR Tot = CALCULATE ( [Imports Value], REMOVEFILTERS ( Country ) )
+VAR Best = SUMX ( TOPN ( 5, ALL ( Country[Country] ), [Imports Value] ), [Imports Value] )
+RETURN DIVIDE ( Best, Tot )

@@ -1,0 +1,1 @@
+VAR R = [Exports Rank (country)] RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Exports Window Value] )

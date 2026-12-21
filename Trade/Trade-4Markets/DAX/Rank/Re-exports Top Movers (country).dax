@@ -1,0 +1,2 @@
+VAR R = [Re-exports Mover Rank (country)]
+RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Re-exports Change] )

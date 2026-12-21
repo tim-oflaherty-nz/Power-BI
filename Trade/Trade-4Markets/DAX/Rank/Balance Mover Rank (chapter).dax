@@ -1,0 +1,6 @@
+VAR C = [Balance Change]
+RETURN
+    IF (
+        NOT ISBLANK ( C ),
+        RANKX ( FILTER ( ALLSELECTED ( HS[Chapter] ), NOT ISBLANK ( [Balance Change] ) ), ABS ( [Balance Change] ), ABS ( C ), DESC, DENSE )
+    )

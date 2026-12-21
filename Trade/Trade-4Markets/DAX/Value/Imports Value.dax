@@ -1,0 +1,1 @@
+IF ( [Sel Import Basis] = "VFD", [Imports VFD], [Imports CIF] )

@@ -1,0 +1,1 @@
+CALCULATE ( [Total Exports FOB], REMOVEFILTERS ( 'Date' ), FILTER ( ALL ( 'Date'[Date] ), 'Date'[Date] > EOMONTH ( [Compare End], -12 ) && 'Date'[Date] <= [Compare End] ) )

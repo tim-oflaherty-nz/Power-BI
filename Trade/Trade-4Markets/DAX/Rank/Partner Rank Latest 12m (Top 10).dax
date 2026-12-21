@@ -1,0 +1,2 @@
+VAR R = [Total Trade Rank (country)]
+RETURN IF ( HASONEVALUE ( Country[Country] ) && NOT ISBLANK ( R ) && R <= 10, [Partner Rank Latest 12m] )

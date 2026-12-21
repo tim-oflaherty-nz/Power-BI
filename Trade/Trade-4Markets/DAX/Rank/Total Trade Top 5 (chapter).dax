@@ -1,0 +1,1 @@
+VAR R = [Total Trade Rank (chapter)] RETURN IF ( NOT ISBLANK ( R ) && R <= 5, [Total Trade Window Value] )

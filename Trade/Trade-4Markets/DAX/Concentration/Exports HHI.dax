@@ -1,0 +1,2 @@
+VAR Tot = CALCULATE ( [Total Exports FOB], REMOVEFILTERS ( Country ) )
+RETURN SUMX ( ALL ( Country[Country] ), VAR S = DIVIDE ( [Total Exports FOB], Tot ) RETURN S * S ) * 10000

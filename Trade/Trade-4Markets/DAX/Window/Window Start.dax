@@ -1,0 +1,1 @@
+EOMONTH ( [Window End], -12 * [Sel Years] ) + 1

@@ -1,0 +1,7 @@
+AVERAGEX (
+    FILTER ( ALL ( 'Date'[Year] ), 'Date'[Year] <= [Last Full Year] ),
+    VAR Y = 'Date'[Year]
+    VAR MV = CALCULATE ( [Imports Value], 'Date'[Year] = Y )
+    VAR YT = CALCULATE ( [Imports Value], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = Y )
+    RETURN DIVIDE ( MV, YT / 12 )
+)

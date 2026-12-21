@@ -1,0 +1,95 @@
+/// The Trade folder, ending with a backslash. Every data file is read from beneath it.
+expression DataRoot = "C:\Users\Tim\source\repos\Power-BI\Trade\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d805cf8d-ad84-51c5-9ce7-c9bffc9ff476
+
+	annotation PBI_ResultType = Text
+
+/// Folder holding the yearly 'YYYY Imports.csv' files
+expression ImportsDir = DataRoot & "Imports\SampleData\"
+	lineageTag: 88e001ee-24ca-59d3-9fa6-20b8d8bdecd9
+
+	annotation PBI_ResultType = Text
+
+/// Folder holding the yearly 'YYYY Exports.csv' files
+expression ExportsDir = DataRoot & "Exports\SampleData\"
+	lineageTag: 79346886-ac39-5d2a-852f-55c5b7cdcec2
+
+	annotation PBI_ResultType = Text
+
+/// Folder holding HSC10.csv, the current HS10 classification
+expression HSC10Dir = DataRoot & "Imports\SampleData\"
+	lineageTag: 7a72f377-ff3f-5dd2-ba25-28ef27c7c18a
+
+	annotation PBI_ResultType = Text
+
+/// Reads one yearly imports file. Columns are named by position because header names have changed between files.
+expression fnReadImports =
+		(content as binary) as table =>
+		let
+		    Csv = Csv.Document(content, [Delimiter = ",", Columns = 9, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    NoHeader = Table.Skip(Csv, 1),
+		    Named = Table.RenameColumns(NoHeader, List.Zip({{"Column1", "Column2", "Column3", "Column4", "Column5", "Column6", "Column7", "Column8", "Column9"}, {"month", "hs", "hs_desc", "uom", "country", "vfd", "cif", "qty", "status"}}))
+		in
+		    Named
+	lineageTag: df3e4431-84ac-55e0-a51c-faa0eca3dee5
+
+/// Reads one yearly exports file. Columns are named by position because header names have changed between files.
+expression fnReadExports =
+		(content as binary) as table =>
+		let
+		    Csv = Csv.Document(content, [Delimiter = ",", Columns = 12, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    NoHeader = Table.Skip(Csv, 1),
+		    Named = Table.RenameColumns(NoHeader, List.Zip({{"Column1", "Column2", "Column3", "Column4", "Column5", "Column6", "Column7", "Column8", "Column9", "Column10", "Column11", "Column12"}, {"month", "hs", "hs_desc", "uom", "country", "dom_fob", "dom_qty", "re_fob", "re_qty", "tot_fob", "tot_qty", "status"}}))
+		in
+		    Named
+	lineageTag: 62dcd2f5-9362-5f8c-8701-0472fc666949
+
+expression ImportsRaw =
+		let
+		    Source = Folder.Files(DataRoot),
+		    Files = Table.SelectRows(Source, each Text.EndsWith([Name], " Imports.csv") and Text.Lower([Folder Path]) = Text.Lower(ImportsDir)),
+		    Read = Table.AddColumn(Files, "Data", each fnReadImports([Content])),
+		    Combined = Table.Combine(Read[Data])
+		in
+		    Combined
+	lineageTag: f63b8b70-e16b-5104-b3f7-b4e4f80fba28
+
+expression ExportsRaw =
+		let
+		    Source = Folder.Files(DataRoot),
+		    Files = Table.SelectRows(Source, each Text.EndsWith([Name], " Exports.csv") and Text.Lower([Folder Path]) = Text.Lower(ExportsDir)),
+		    Read = Table.AddColumn(Files, "Data", each fnReadExports([Content])),
+		    Combined = Table.Combine(Read[Data])
+		in
+		    Combined
+	lineageTag: f9d12579-d65f-5fc9-aa4b-62bf6b31f2f3
+
+/// HSC10.csv, the current HS10 classification, read through the same folder source as the data
+expression HSC10Ref =
+		let
+		    Files = Folder.Files(DataRoot),
+		    RefFile = Table.SelectRows(Files, each [Name] = "HSC10.csv" and Text.Lower([Folder Path]) = Text.Lower(HSC10Dir)){0}[Content],
+		    Source = Csv.Document(RefFile, [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+		    Padded = Table.AddColumn(Promoted, "CodeP", each
+		        let c = Text.Trim([Code]), n = Text.Length(c),
+		            w = if n <= 2 then 2 else if n <= 4 then 4 else if n <= 6 then 6 else 10
+		        in Text.PadStart(c, w, "0"), type text),
+		    Result = Table.SelectColumns(Padded, {"CodeP", "Descriptor"})
+		in
+		    Result
+	lineageTag: da138194-c16d-5d59-ab0f-f316ea0b9d18
+
+/// WITS concordance from HS6 to BEC (HS 2012, 2017 and 2022 versions), read through the same folder source as the data
+expression BECRef =
+		let
+		    Files = Folder.Files(DataRoot),
+		    RefFile = Table.SelectRows(Files, each [Name] = "BEC_Concordance.csv" and Text.Lower([Folder Path]) = Text.Lower(HSC10Dir)){0}[Content],
+		    Source = Csv.Document(RefFile, [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+		    Keyed = Table.AddColumn(Promoted, "Key", each Text.Trim([HSVersion]) & "|" & Text.PadStart(Text.Trim([HS6]), 6, "0"), type text),
+		    Result = Table.SelectColumns(Keyed, {"Key", "BEC"})
+		in
+		    Result
+	lineageTag: b653ae74-4e0e-5156-a45c-477f914ac31f
+

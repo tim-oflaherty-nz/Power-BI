@@ -1,0 +1,64 @@
+table Date
+	lineageTag: e46dc8a1-9c1e-52a1-9ccb-e256ffe7bae2
+	dataCategory: Time
+
+	column Date
+		isUnique
+		lineageTag: ecb7e89d-78a3-5e64-8c41-db5fa1645375
+		isNameInferred
+		sourceColumn: [Date]
+
+	column Year
+		formatString: 0
+		lineageTag: f0cdb20c-ae9a-5cb2-8b0b-a830e662c28d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+	column Quarter
+		lineageTag: 07f55758-d3ad-5ad7-85a7-a4e153d6eac7
+		isNameInferred
+		sourceColumn: [Quarter]
+
+	column 'Month Number'
+		isHidden
+		lineageTag: ee00bc36-b064-5084-9210-681e3b1566a6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Number]
+
+	column Month
+		lineageTag: 2c5928be-06b1-5560-8114-2806032e4251
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: 'Month Number'
+
+	column 'Year Month'
+		lineageTag: 1d50d2f3-1cfd-57cd-a82f-4ea3b63aee99
+		isNameInferred
+		sourceColumn: [Year Month]
+		sortByColumn: 'Year Month Key'
+
+	column 'Year Month Key'
+		isHidden
+		lineageTag: 7635aa60-6e68-566e-a16b-d4312c9837a8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month Key]
+
+	partition Date = calculated
+		mode: import
+		source =
+				VAR LastMonth = EOMONTH ( MAX ( CALCULATE ( MAX ( Imports[MonthDate] ) ), CALCULATE ( MAX ( Exports[MonthDate] ) ) ), 0 )
+				VAR LastM = IF ( ISBLANK ( LastMonth ), DATE ( 2026, 12, 31 ), LastMonth )
+				RETURN
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( 2015, 1, 1 ), LastM ),
+				    "Year", YEAR ( [Date] ),
+				    "Quarter", "Q" & QUARTER ( [Date] ),
+				    "Month Number", MONTH ( [Date] ),
+				    "Month", FORMAT ( [Date], "mmm" ),
+				    "Year Month", FORMAT ( [Date], "mmm yyyy" ),
+				    "Year Month Key", YEAR ( [Date] ) * 100 + MONTH ( [Date] )
+				)
+

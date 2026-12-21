@@ -1,0 +1,3 @@
+VAR R = [Balance Rank (chapter)]
+VAR RL = [Balance Rank Low (chapter)]
+RETURN IF ( ( NOT ISBLANK ( R ) && R <= 5 ) || ( NOT ISBLANK ( RL ) && RL <= 5 ), [Balance Window Value] )

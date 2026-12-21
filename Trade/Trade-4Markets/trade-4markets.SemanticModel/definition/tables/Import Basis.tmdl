@@ -1,0 +1,14 @@
+/// Slicer values for the import valuation used by balance and totals
+table 'Import Basis'
+	lineageTag: 410b7c57-341f-5125-9b91-7e02464cd87e
+
+	column Basis
+		dataType: string
+		lineageTag: 795c3e43-2899-5cf5-a04a-9cb66c67e6fe
+		summarizeBy: none
+		sourceColumn: [Basis]
+
+	partition 'Import Basis' = calculated
+		mode: import
+		source = DATATABLE ( "Basis", STRING, { { "CIF" }, { "VFD" } } )
+

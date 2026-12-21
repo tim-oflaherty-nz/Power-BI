@@ -1,0 +1,6 @@
+VAR V = [Exports Niche Change %]
+RETURN
+    IF (
+        NOT ISBLANK ( V ),
+        RANKX ( FILTER ( ALLSELECTED ( HS[Chapter] ), NOT ISBLANK ( [Exports Niche Change %] ) ), [Exports Niche Change %], V, DESC, DENSE )
+    )

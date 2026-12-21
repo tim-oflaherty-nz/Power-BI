@@ -1,0 +1,10 @@
+VAR Latest = [Latest Data Month]
+VAR Prov =
+    COALESCE (
+        CALCULATE ( MIN ( Imports[MonthDate] ), Imports[Status] = "Provisional", REMOVEFILTERS () ),
+        CALCULATE ( MIN ( Exports[MonthDate] ), Exports[Status] = "Provisional", REMOVEFILTERS () )
+    )
+RETURN
+    "Data to " & FORMAT ( Latest, "mmmm yyyy" )
+        & IF ( NOT ISBLANK ( Prov ), ". " & FORMAT ( Prov, "mmmm yyyy" ) & " onward is provisional.", "." )
+        & " Values NZD. Exports FOB, imports " & [Sel Import Basis] & ". Scope: Singapore, Indonesia, Malaysia and Viet Nam only."

@@ -1,0 +1,4 @@
+MAX (
+    CALCULATE ( MAX ( Imports[MonthDate] ), REMOVEFILTERS () ),
+    CALCULATE ( MAX ( Exports[MonthDate] ), REMOVEFILTERS () )
+)

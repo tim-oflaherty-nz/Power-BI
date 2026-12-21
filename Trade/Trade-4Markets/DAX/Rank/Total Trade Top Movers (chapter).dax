@@ -1,0 +1,2 @@
+VAR R = [Total Trade Mover Rank (chapter)]
+RETURN IF ( NOT ISBLANK ( R ) && R <= 10, [Total Trade Change] )

@@ -1,0 +1,4 @@
+IF (
+    [Exports Window Value] > 0,
+    CONCATENATEX ( TOPN ( 1, VALUES ( Exports[Country] ), [Exports Window Value] ), Exports[Country], ", " )
+)

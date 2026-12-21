@@ -1,0 +1,6 @@
+VAR C = [Imports Change]
+RETURN
+    IF (
+        NOT ISBLANK ( C ),
+        RANKX ( FILTER ( ALLSELECTED ( Country[Country] ), NOT ISBLANK ( [Imports Change] ) ), ABS ( [Imports Change] ), ABS ( C ), DESC, DENSE )
+    )
