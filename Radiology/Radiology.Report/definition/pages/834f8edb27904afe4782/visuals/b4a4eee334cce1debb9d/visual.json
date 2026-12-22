@@ -28,7 +28,7 @@
               },
               "queryRef": "Dim_Date.Financial Year",
               "nativeQueryRef": "Financial Year",
-              "active": true,
+              "active": false,
               "displayName": "Financial Year"
             },
             {
@@ -60,7 +60,7 @@
               },
               "queryRef": "Dim_Date.Month Year",
               "nativeQueryRef": "Month Year",
-              "active": false,
+              "active": true,
               "displayName": "Month Year"
             }
           ],

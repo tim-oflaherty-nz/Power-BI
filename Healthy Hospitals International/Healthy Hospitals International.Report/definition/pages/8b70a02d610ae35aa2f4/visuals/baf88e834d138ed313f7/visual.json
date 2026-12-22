@@ -37,20 +37,6 @@
                       "Entity": "Measures Used"
                     }
                   },
-                  "Property": "Did Not Admit Disposition"
-                }
-              },
-              "queryRef": "Measures Used.Did Not Admit Disposition",
-              "nativeQueryRef": "Did Not Admit Disposition"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measures Used"
-                    }
-                  },
                   "Property": "Did Not Wait Disposition"
                 }
               },

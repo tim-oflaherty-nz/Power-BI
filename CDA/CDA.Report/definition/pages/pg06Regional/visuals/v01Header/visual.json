@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Amounts paid in 2023/24, excluding GST. Districts and wards are coded; Funder keeps the real names.",
+                    "value": "Amounts paid in 2023/24, excluding GST. Districts, wards and funders are coded.",
                     "textStyle": {
                       "fontFamily": "Calibri",
                       "fontSize": "10pt",

@@ -4,5 +4,17 @@
   "displayName": "Demand & Volumes",
   "displayOption": "FitToPage",
   "height": 720,
-  "width": 1280
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "bdeef01878cf5fa0ae42",
+      "target": "6cbe7f803bd11c057368",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bdeef01878cf5fa0ae42",
+      "target": "c299578a55704f38d965",
+      "type": "NoFilter"
+    }
+  ]
 }
