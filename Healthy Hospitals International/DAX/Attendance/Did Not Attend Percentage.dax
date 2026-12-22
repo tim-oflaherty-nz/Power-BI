@@ -1,2 +1,7 @@
-Did Not Attend Percentage = 
-DIVIDE([Did Not Wait], [Total Attendance])
+Did Not Attend Percentage =
+VAR Att =
+    CALCULATE ( [Attended], TREATAS ( { 1 }, 'Acuity Selector'[Acuity Level] ) )
+VAR DNW =
+    CALCULATE ( [Did Not Wait], TREATAS ( { 0 }, 'Acuity Selector'[Acuity Level] ) )
+RETURN
+    DIVIDE ( DNW, Att + DNW )

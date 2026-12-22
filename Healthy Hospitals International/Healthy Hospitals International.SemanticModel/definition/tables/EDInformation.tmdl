@@ -92,7 +92,7 @@ table EDInformation
 
 	column Volume
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: 781f06b0-e8ba-4232-abbf-73a354eb4c95
 		summarizeBy: sum
 		sourceColumn: Volume
@@ -101,7 +101,7 @@ table EDInformation
 
 	column 'Event Counts'
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: 7f13f0be-faa2-47a2-971c-1759909efdb8
 		summarizeBy: sum
 		sourceColumn: Event Counts
@@ -164,7 +164,7 @@ table EDInformation
 	/// Presentation to departure, in minutes, from the source Length of Stay field.
 	column 'Length of Stay (Minutes)'
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: 5dc66889-aa30-4e3e-a3dd-48eff076e281
 		summarizeBy: sum
 		sourceColumn: Length of Stay (Minutes)

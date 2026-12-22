@@ -1,2 +1,7 @@
-Attended Percentage = 
-DIVIDE([Attended], [Total Attendance])
+Attended Percentage =
+VAR Att =
+    CALCULATE ( [Attended], TREATAS ( { 1 }, 'Acuity Selector'[Acuity Level] ) )
+VAR DNW =
+    CALCULATE ( [Did Not Wait], TREATAS ( { 0 }, 'Acuity Selector'[Acuity Level] ) )
+RETURN
+    DIVIDE ( Att, Att + DNW )

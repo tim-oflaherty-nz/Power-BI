@@ -131,15 +131,63 @@ table 'Feedback Log'
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Clinical Service Delivery Rating Label'
+		dataType: string
+		lineageTag: 5a5395be-0c9f-4197-b5fe-ec8265354c13
+		summarizeBy: none
+		sourceColumn: Clinical Service Delivery Rating Label
+		sortByColumn: 'Clinical Service Delivery Rating'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'System & Processes Rating Label'
+		dataType: string
+		lineageTag: 0fc73cc8-aeb9-4d20-868b-b8375da3531d
+		summarizeBy: none
+		sourceColumn: System & Processes Rating Label
+		sortByColumn: 'System & Processes Rating'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Overall Communication Rating Label'
+		dataType: string
+		lineageTag: ebeb5f44-6e15-4a26-9063-f2a154a60c90
+		summarizeBy: none
+		sourceColumn: Overall Communication Rating Label
+		sortByColumn: 'Overall Communication Rating'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Clinical Safety Rating Label'
+		dataType: string
+		lineageTag: 9a090583-1410-46ed-b23a-ca5cb78dd96d
+		summarizeBy: none
+		sourceColumn: Clinical Safety Rating Label
+		sortByColumn: 'Clinical Safety Rating'
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'Feedback Log' = m
 		mode: import
 		source =
 				let
 				    Source = Excel.Workbook(File.Contents(DataFolder & "Activity_Log_Sample.xlsx"), null, true),
 				    FeedbackLog_Table = Source{[Item="FeedbackLog",Kind="Table"]}[Data],
-				    #"Changed Type" = Table.TransformColumnTypes(FeedbackLog_Table,{{"ID", Int64.Type}, {"Start time", type datetime}, {"Completion time", type datetime}, {"Email", type text}, {"Name", type text}, {"Date", type date}, {"Facility Code", type text}, {"Clinical Service Delivery Rating", Int64.Type}, {"Clinical Service Delivery Comment", type any}, {"System & Processes Rating", Int64.Type}, {"System & Processes Comment", type any}, {"Overall Communication Rating", Int64.Type}, {"Overall Communication Comment", type any}, {"Clinical Safety Rating", Int64.Type}, {"Clinical Safety Comment", type any}})
+				    #"Changed Type" = Table.TransformColumnTypes(FeedbackLog_Table,{{"ID", Int64.Type}, {"Start time", type datetime}, {"Completion time", type datetime}, {"Email", type text}, {"Name", type text}, {"Date", type date}, {"Facility Code", type text}, {"Clinical Service Delivery Rating", Int64.Type}, {"Clinical Service Delivery Comment", type any}, {"System & Processes Rating", Int64.Type}, {"System & Processes Comment", type any}, {"Overall Communication Rating", Int64.Type}, {"Overall Communication Comment", type any}, {"Clinical Safety Rating", Int64.Type}, {"Clinical Safety Comment", type any}}),
+				    // Rating labels that this report uses
+				    RatingLabel = (r as nullable number) as nullable text =>
+				        if r = 5 then "5 - Excellent"
+				        else if r = 4 then "4 - Good"
+				        else if r = 3 then "3 - OK"
+				        else if r = 2 then "2 - Needs improvement"
+				        else if r = 1 then "1 - Poor"
+				        else null,
+				    Label1 = Table.AddColumn(#"Changed Type", "Clinical Service Delivery Rating Label", each RatingLabel([#"Clinical Service Delivery Rating"]), type text),
+				    Label2 = Table.AddColumn(Label1, "System & Processes Rating Label", each RatingLabel([#"System & Processes Rating"]), type text),
+				    Label3 = Table.AddColumn(Label2, "Overall Communication Rating Label", each RatingLabel([#"Overall Communication Rating"]), type text),
+				    Label4 = Table.AddColumn(Label3, "Clinical Safety Rating Label", each RatingLabel([#"Clinical Safety Rating"]), type text)
 				in
-				    #"Changed Type"
+				    Label4
 
 	annotation PBI_ResultType = Table
 

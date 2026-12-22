@@ -70,7 +70,8 @@
                 }
               },
               "queryRef": "Min(CallLog.Type of Intervention)",
-              "nativeQueryRef": "Count of Type of Intervention"
+              "nativeQueryRef": "Count of Type of Intervention",
+              "format": "#,0"
             }
           ]
         }

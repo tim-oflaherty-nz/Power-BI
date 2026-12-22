@@ -45,13 +45,12 @@ table Dim_Pricing
 
 	column 'Max Pricing'
 		dataType: double
+		formatString: $#,##0.00
 		lineageTag: fd566a85-f769-490a-8833-d470a10bc57c
 		summarizeBy: none
 		sourceColumn: Max Pricing
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column 'Anatomical Body Site' =
 			SWITCH (

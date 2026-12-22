@@ -12,9 +12,9 @@ All data in this repository is synthetic. Staff, calls and feedback are invented
 |---|---|
 | About | Background to the pilot |
 | Call Log Summary | Calls by facility, mode, reason and planned or unplanned |
-| Provider Details | Activity by nurse and facility |
+| Provider Details | What each call led to: progress notes, issues resolved, facility RN, family, GP or ambulance contacted, transfers to hospital, type of intervention, planned and unplanned calls |
 | Monthly Stats | Month by month counts for a chosen facility |
-| Interventions | What each call led to: progress notes, issues resolved, family, GP or ambulance contacted, transfers to hospital |
+| Interventions | Type of intervention by call mode and reason for the call |
 | Shift Feedback - Overview | Facility ratings of clinical service, systems, communication and safety |
 
 ## The model

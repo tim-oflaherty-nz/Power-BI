@@ -1,2 +1,2 @@
-Total Patient Count =
+Procedures with NHI =
 COUNT ( Fact_Procedures[NHI] )

@@ -1514,7 +1514,7 @@ table 'Measures Used'
 			
 			
 			```
-		formatString: 0
+		formatString: #,0
 		displayFolder: Global
 		lineageTag: 1d21db05-92e8-41cd-a478-30031f0baf44
 

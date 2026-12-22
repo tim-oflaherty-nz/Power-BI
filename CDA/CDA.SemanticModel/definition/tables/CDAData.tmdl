@@ -70,7 +70,7 @@ table CDAData
 
 	column Volume
 		dataType: int64
-		formatString: 0
+		formatString: #,##0
 		lineageTag: c25f0a04-142b-4620-9a1a-4201e1b17313
 		summarizeBy: sum
 		sourceColumn: Volume
@@ -79,13 +79,12 @@ table CDAData
 
 	column 'GST Exc.'
 		dataType: double
+		formatString: \$#,##0.00
 		lineageTag: 32336a67-380b-4d11-9d0f-d71caaefb399
 		summarizeBy: sum
 		sourceColumn: GST Exc.
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column Funder
 		dataType: string

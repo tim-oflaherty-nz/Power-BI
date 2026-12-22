@@ -1,6 +1,6 @@
-Attended = 
+Attended =
 VAR SelectedAcuityLevel =
-    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 RETURN
     CALCULATE (
         COUNTROWS ( EDInformation ),
@@ -20,3 +20,4 @@ RETURN
                 )
         )
     )
+

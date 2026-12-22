@@ -1,6 +1,6 @@
-Self discharge from ED with indemnity signed = 
+Self discharge from ED with indemnity signed =
 VAR SelectedAcuityLevel =
-    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 VAR SelectedMetric =
     SELECTEDVALUE ( 'Measure Selector'[Measure] )
 RETURN
@@ -46,3 +46,4 @@ RETURN
             ),
         BLANK ()
     )
+

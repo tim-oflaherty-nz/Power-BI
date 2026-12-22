@@ -99,14 +99,13 @@ table Fact_Procedures
 
 	column 'Total Ex GST'
 		dataType: double
+		formatString: $#,##0.00
 		isHidden
 		lineageTag: 5df13760-d23c-4603-a427-9fe46e70f5f7
 		summarizeBy: sum
 		sourceColumn: Total Ex GST
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column 'RANZCR X-Ray Code'
 		dataType: string

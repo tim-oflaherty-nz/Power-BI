@@ -1,0 +1,5 @@
+Challenging Behaviour Count = 
+CALCULATE (
+    COUNTROWS ( 'Call Log' ),
+    'Call Log'[Type of Intervention] = "Challenging Behaviour"
+)

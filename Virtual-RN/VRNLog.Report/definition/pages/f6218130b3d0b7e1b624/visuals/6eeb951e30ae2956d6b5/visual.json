@@ -23,11 +23,11 @@
                       "Entity": "Feedback Log"
                     }
                   },
-                  "Property": "Overall Communication Comment"
+                  "Property": "Overall Communication Rating Label"
                 }
               },
-              "queryRef": "FeedbackLog.Overall Communication Comment",
-              "nativeQueryRef": "Overall Communication Comment",
+              "queryRef": "Feedback Log.Overall Communication Rating Label",
+              "nativeQueryRef": "Overall Communication Rating Label",
               "active": true
             }
           ]
@@ -36,22 +36,17 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Feedback Log"
-                        }
-                      },
-                      "Property": "Overall Communication Comment"
+                    "SourceRef": {
+                      "Entity": "_Measures Table"
                     }
                   },
-                  "Function": 5
+                  "Property": "Feedback Forms Count"
                 }
               },
-              "queryRef": "CountNonNull(FeedbackLog.Overall Communication Comment)",
-              "nativeQueryRef": "Count of Overall Communication Comment"
+              "queryRef": "_Measures Table.Feedback Forms Count",
+              "nativeQueryRef": "Feedback Forms Count"
             }
           ]
         }
@@ -60,24 +55,18 @@
         "sort": [
           {
             "field": {
-              "Aggregation": {
+              "Column": {
                 "Expression": {
-                  "Column": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "Feedback Log"
-                      }
-                    },
-                    "Property": "Overall Communication Comment"
+                  "SourceRef": {
+                    "Entity": "Feedback Log"
                   }
                 },
-                "Function": 5
+                "Property": "Overall Communication Rating Label"
               }
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": true
+        ]
       }
     },
     "objects": {

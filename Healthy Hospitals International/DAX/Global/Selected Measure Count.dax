@@ -1,0 +1,6 @@
+Selected Measure Count =
+SWITCH (
+    SELECTEDVALUE ( 'Measure Selector'[Measure] ),
+    "Volume", [Triage Volume Counts],
+    "Event Counts", [Triage Event Counts]
+)

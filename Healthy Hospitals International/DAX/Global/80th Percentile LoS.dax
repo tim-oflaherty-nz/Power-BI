@@ -1,6 +1,6 @@
-80th Percentile LoS = 
+80th Percentile LoS =
 VAR SelectedAcuityLevel =
-    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 RETURN
     PERCENTILEX.INC (
         FILTER (

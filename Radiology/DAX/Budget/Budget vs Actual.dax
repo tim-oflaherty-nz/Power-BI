@@ -1,2 +1,2 @@
 Budget vs Actual =
-[Monthly Budget Amount] - [Actual Expenditure]
+IF ( NOT ISFILTERED ( Dim_Pricing ), [Monthly Budget Amount] - [Actual Expenditure] )

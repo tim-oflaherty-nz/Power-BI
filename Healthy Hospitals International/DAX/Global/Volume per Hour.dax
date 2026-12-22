@@ -1,2 +1,2 @@
-Volume per Hour = 
-DIVIDE ([Total Record Count], ( 365 * 24 ))
+Volume per Hour =
+DIVIDE ( [Triage Volume Counts], 365 * 24 )

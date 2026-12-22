@@ -1,0 +1,2 @@
+Disposition Chart Title =
+"Clinical disposition by " & LOWER ( SELECTEDVALUE ( 'Measure Selector'[Measure], "selected measure" ) )

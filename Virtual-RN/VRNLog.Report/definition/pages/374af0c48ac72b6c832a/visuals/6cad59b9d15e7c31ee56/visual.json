@@ -145,6 +145,34 @@
               },
               "queryRef": "_Measures Table.Wound Count",
               "nativeQueryRef": "Wound Count"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures Table"
+                    }
+                  },
+                  "Property": "Challenging Behaviour Count"
+                }
+              },
+              "queryRef": "_Measures Table.Challenging Behaviour Count",
+              "nativeQueryRef": "Challenging Behaviour Count"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures Table"
+                    }
+                  },
+                  "Property": "Unsettled Resident Count"
+                }
+              },
+              "queryRef": "_Measures Table.Unsettled Resident Count",
+              "nativeQueryRef": "Unsettled Resident Count"
             }
           ]
         }
@@ -153,19 +181,18 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_Measures Table"
+                    "Entity": "Date Table"
                   }
                 },
-                "Property": "Assessment Count"
+                "Property": "Month-Year"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": true
+        ]
       }
     },
     "objects": {
@@ -235,7 +262,7 @@
             "position": {
               "expr": {
                 "Literal": {
-                  "Value": "'BottomCenter'"
+                  "Value": "'RightCenter'"
                 }
               }
             }

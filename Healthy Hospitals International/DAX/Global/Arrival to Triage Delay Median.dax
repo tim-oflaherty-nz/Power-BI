@@ -1,6 +1,6 @@
-Arrival to Triage Delay Median = 
+Arrival to Triage Delay Median =
 VAR SelectedAcuityLevel =
-    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 RETURN
     MEDIANX (
         FILTER (
@@ -17,9 +17,9 @@ RETURN
                     FALSE ()
                 )
         ),
-        DATEDIFF (
-            EDInformation[Hour of Presentation],
-            EDInformation[Hour of Triage],
-            MINUTE
-        ) / 60
+        VAR Mins =
+            DATEDIFF ( EDInformation[Hour of Presentation], EDInformation[Hour of Triage], MINUTE )
+        RETURN
+            IF ( Mins < 0, Mins + 1440, Mins )
     )
+

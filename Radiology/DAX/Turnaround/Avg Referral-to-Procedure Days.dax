@@ -1,5 +1,14 @@
 Avg Referral-to-Procedure Days =
 AVERAGEX (
-    FILTER ( Fact_Procedures, NOT ISBLANK ( Fact_Procedures[Referred On] ) && NOT ISBLANK ( Fact_Procedures[Procedure Date] ) ),
-    DATEDIFF ( Fact_Procedures[Referred On], Fact_Procedures[Procedure Date], DAY )
+    FILTER (
+        Fact_Procedures,
+        NOT ISBLANK ( Fact_Procedures[Referred On] )
+            && NOT ISBLANK ( Fact_Procedures[Procedure Date] )
+            && Fact_Procedures[Procedure Date] >= Fact_Procedures[Referred On]
+    ),
+    DATEDIFF (
+        Fact_Procedures[Referred On],
+        Fact_Procedures[Procedure Date],
+        DAY
+    )
 )

@@ -69,7 +69,8 @@
                 }
               },
               "queryRef": "CountNonNull(CallLog.Reason for call)",
-              "nativeQueryRef": "Count of Reason for call"
+              "nativeQueryRef": "Count of Reason for call",
+              "format": "#,0"
             }
           ]
         }

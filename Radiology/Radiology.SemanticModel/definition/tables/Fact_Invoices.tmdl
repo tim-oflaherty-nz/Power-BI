@@ -61,14 +61,13 @@ table Fact_Invoices
 
 	column 'Invoice GST Excl Total'
 		dataType: double
+		formatString: $#,##0.00
 		isHidden
 		lineageTag: 3c6a9dc6-9f26-4c45-b363-7b47d305f1e7
 		summarizeBy: sum
 		sourceColumn: Invoice GST Excl Total
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column 'Provider Code'
 		dataType: string

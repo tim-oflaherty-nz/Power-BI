@@ -69,7 +69,8 @@
                 }
               },
               "queryRef": "CountNonNull(EDInformation.PUC)",
-              "nativeQueryRef": "Count of PUC1"
+              "nativeQueryRef": "Count of PUC1",
+              "format": "#,0"
             }
           ]
         }

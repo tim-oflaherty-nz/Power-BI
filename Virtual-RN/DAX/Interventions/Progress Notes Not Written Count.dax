@@ -1,2 +1,2 @@
-Progress Notes Written Count = 
-CALCULATE ( COUNTROWS ( 'Call Log' ), 'Call Log'[Progress Note] = "Yes" )
+Progress Notes Not Written Count =
+CALCULATE ( COUNTROWS ( 'Call Log' ), 'Call Log'[Progress Note] = "No" )

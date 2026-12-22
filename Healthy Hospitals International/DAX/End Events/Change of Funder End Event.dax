@@ -1,6 +1,6 @@
-Change of Funder End Event = 
+Change of Funder End Event =
 VAR SelectedAcuityLevel =
-    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 VAR SelectedMetric =
     SELECTEDVALUE ( 'Measure Selector'[Measure] )
 RETURN

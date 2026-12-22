@@ -23,11 +23,11 @@
                       "Entity": "Feedback Log"
                     }
                   },
-                  "Property": "Clinical Safety Comment"
+                  "Property": "Clinical Safety Rating Label"
                 }
               },
-              "queryRef": "FeedbackLog.Clinical Safety Comment",
-              "nativeQueryRef": "Clinical Safety Comment",
+              "queryRef": "Feedback Log.Clinical Safety Rating Label",
+              "nativeQueryRef": "Clinical Safety Rating Label",
               "active": true
             }
           ]
@@ -36,22 +36,17 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Feedback Log"
-                        }
-                      },
-                      "Property": "Clinical Safety Comment"
+                    "SourceRef": {
+                      "Entity": "_Measures Table"
                     }
                   },
-                  "Function": 5
+                  "Property": "Feedback Forms Count"
                 }
               },
-              "queryRef": "CountNonNull(FeedbackLog.Clinical Safety Comment)",
-              "nativeQueryRef": "Count of Clinical Safety Comment"
+              "queryRef": "_Measures Table.Feedback Forms Count",
+              "nativeQueryRef": "Feedback Forms Count"
             }
           ]
         }
@@ -60,24 +55,18 @@
         "sort": [
           {
             "field": {
-              "Aggregation": {
+              "Column": {
                 "Expression": {
-                  "Column": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "Feedback Log"
-                      }
-                    },
-                    "Property": "Clinical Safety Comment"
+                  "SourceRef": {
+                    "Entity": "Feedback Log"
                   }
                 },
-                "Function": 5
+                "Property": "Clinical Safety Rating Label"
               }
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": true
+        ]
       }
     },
     "objects": {

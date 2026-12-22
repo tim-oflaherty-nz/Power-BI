@@ -1,0 +1,5 @@
+Total RVU =
+SUMX (
+    Fact_Procedures,
+    RELATED ( Dim_Pricing[RVU] )
+)

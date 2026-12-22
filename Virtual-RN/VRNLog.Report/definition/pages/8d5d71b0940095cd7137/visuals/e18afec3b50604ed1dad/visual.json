@@ -70,7 +70,8 @@
                 }
               },
               "queryRef": "Min(CallLog.Call Mode)",
-              "nativeQueryRef": "Count of Call Mode"
+              "nativeQueryRef": "Count of Call Mode",
+              "format": "#,0"
             }
           ]
         }

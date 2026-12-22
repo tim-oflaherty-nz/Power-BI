@@ -51,7 +51,8 @@
                 }
               },
               "queryRef": "CountNonNull(CallLog.Duration of call (rounded to the nearest 5 minutes))",
-              "nativeQueryRef": "Count of Duration of call (rounded to the nearest 5 minutes)1"
+              "nativeQueryRef": "Count of Duration of call (rounded to the nearest 5 minutes)1",
+              "format": "#,0"
             }
           ]
         }

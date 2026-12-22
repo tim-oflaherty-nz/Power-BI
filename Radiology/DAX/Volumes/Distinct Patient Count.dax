@@ -1,2 +1,2 @@
 Distinct Patient Count =
-DISTINCTCOUNT ( Fact_Procedures[NHI] )
+DISTINCTCOUNTNOBLANK ( Fact_Procedures[NHI] )

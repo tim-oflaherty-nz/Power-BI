@@ -1,12 +1,12 @@
-Combined Triage Level Counts = 
+Combined Triage Level Counts =
 VAR SelectedAcuityLevel =
-    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 RETURN
     CALCULATE (
         COUNTROWS ( EDInformation ),
         FILTER (
             EDInformation,
             [Shift Filter] = 1 &&
-            EDInformation[Triage Level] >= SelectedAcuityLevel
+            IF ( SelectedAcuityLevel = 0, EDInformation[Triage Level] = 0, EDInformation[Triage Level] >= SelectedAcuityLevel )
         )
     )

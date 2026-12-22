@@ -23,11 +23,11 @@
                       "Entity": "Feedback Log"
                     }
                   },
-                  "Property": "System & Processes Comment"
+                  "Property": "System & Processes Rating Label"
                 }
               },
-              "queryRef": "FeedbackLog.System & Processes Comment",
-              "nativeQueryRef": "System & Processes Comment",
+              "queryRef": "Feedback Log.System & Processes Rating Label",
+              "nativeQueryRef": "System & Processes Rating Label",
               "active": true
             }
           ]
@@ -36,22 +36,17 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Feedback Log"
-                        }
-                      },
-                      "Property": "System & Processes Comment"
+                    "SourceRef": {
+                      "Entity": "_Measures Table"
                     }
                   },
-                  "Function": 5
+                  "Property": "Feedback Forms Count"
                 }
               },
-              "queryRef": "CountNonNull(FeedbackLog.System & Processes Comment)",
-              "nativeQueryRef": "Count of System & Processes Comment"
+              "queryRef": "_Measures Table.Feedback Forms Count",
+              "nativeQueryRef": "Feedback Forms Count"
             }
           ]
         }
@@ -60,24 +55,18 @@
         "sort": [
           {
             "field": {
-              "Aggregation": {
+              "Column": {
                 "Expression": {
-                  "Column": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "Feedback Log"
-                      }
-                    },
-                    "Property": "System & Processes Comment"
+                  "SourceRef": {
+                    "Entity": "Feedback Log"
                   }
                 },
-                "Function": 5
+                "Property": "System & Processes Rating Label"
               }
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": true
+        ]
       }
     },
     "objects": {

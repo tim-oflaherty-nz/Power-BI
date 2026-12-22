@@ -1,6 +1,6 @@
-Total Record Count = 
+Total Record Count =
 VAR SelectedTriageLevel =
-    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level] )
+    SELECTEDVALUE ( 'Acuity Selector'[Acuity Level], 1 )
 RETURN
     CALCULATE (
         COUNTROWS ( EDInformation ),

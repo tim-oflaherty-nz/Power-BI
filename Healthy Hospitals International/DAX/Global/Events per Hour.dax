@@ -1,2 +1,2 @@
-Events per Hour = 
-DIVIDE ([Total Record Count], ( 365 * 24 ))
+Events per Hour =
+DIVIDE ( [Triage Event Counts], 365 * 24 )

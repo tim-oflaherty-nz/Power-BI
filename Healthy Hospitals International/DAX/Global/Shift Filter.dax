@@ -1,10 +1,10 @@
-Shift Filter = 
+Shift Filter =
 VAR SelectedShift =
-    SELECTEDVALUE ( ShiftSelector[ShiftSelected] )
+    SELECTEDVALUE ( ShiftSelector[ShiftSelected], "All" )
 VAR ShiftStart =
-    SELECTEDVALUE ( StartTimeTable[StartTime_Converted] )
+    SELECTEDVALUE ( StartTimeTable[StartTime_Converted], TIME ( 22, 0, 0 ) )
 VAR ShiftEnd =
-    SELECTEDVALUE ( EndTimeTable[EndTime_Converted] )
+    SELECTEDVALUE ( EndTimeTable[EndTime_Converted], TIME ( 7, 0, 0 ) )
 VAR EventTime =
     IF (
         HASONEVALUE ( EDInformation[Hour of Presentation] ),

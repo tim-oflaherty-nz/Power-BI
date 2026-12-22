@@ -42,13 +42,12 @@ table Dim_Contract
 
 	column 'Total Agreement Budget'
 		dataType: double
+		formatString: $#,##0.00
 		lineageTag: 43c3cbe3-5d0c-4cd9-9a5c-bffdbb8f6ae7
 		summarizeBy: sum
 		sourceColumn: Total Agreement Budget
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column 'Contract Months' =
 			DATEDIFF (
