@@ -1,0 +1,33 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "32acdf9ce24ae30bc467",
+  "position": {
+    "x": 40,
+    "y": 1016,
+    "z": 4000,
+    "height": 40,
+    "width": 1840,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Source: World Bank, World Development Indicators. Blank means no data was reported. Rank 1 is the highest value, which isn't always the best result."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

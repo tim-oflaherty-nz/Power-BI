@@ -1,0 +1,5 @@
+-- Table title made from the selected country or region.
+-- Asks the reader to select one if none, or more than one, is selected.
+-- Format: Text
+Profile Title =
+SELECTEDVALUE(DimCountry[CountryName], "Select one country or region") & " at a glance"

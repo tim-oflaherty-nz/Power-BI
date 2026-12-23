@@ -1,0 +1,17 @@
+﻿Theme,Indicator,WDI code,Unit,Working definition,Analytical note
+Economic,GDP per capita PPP,NY.GDP.PCAP.PP.KD,constant 2021 international dollars,PPP-adjusted GDP divided by population,Level; cross-country comparison
+Economic,GDP growth,NY.GDP.MKTP.KD.ZG,annual %,Annual change in real GDP,Already a growth rate; do not calculate another percentage change
+Economic,Inflation CPI,FP.CPI.TOTL.ZG,annual %,Annual consumer price inflation,Rate; compare percentage-point differences
+Economic,Unemployment,SL.UEM.TOTL.ZS,% of labour force,ILO-modelled unemployment rate,Rate; percentage-point differences
+Human development,Life expectancy,SP.DYN.LE00.IN,years,Expected years of life at birth,Compare year differences
+Human development,Under-five mortality,SH.DYN.MORT,"deaths per 1,000 live births","Probability of death before age five expressed per 1,000",Lower is better
+Human development,Tertiary enrolment,SE.TER.ENRR,% gross,Gross tertiary enrolment ratio,Can exceed 100%
+Human development,Gini index,SI.POV.GINI,index 0-100,Measure of income/consumption inequality,Coverage may be irregular
+Demographics,Population,SP.POP.TOTL,people,Total population,Additive across countries if no aggregates
+Demographics,Population growth,SP.POP.GROW,annual %,Annual population growth,Rate; percentage-point differences
+Demographics,Urban population share,SP.URB.TOTL.IN.ZS,% population,Population living in urban areas,National definitions differ
+Trade,Trade share GDP,NE.TRD.GNFS.ZS,% GDP,Exports plus imports of goods and services as share of GDP,May exceed 100%
+Trade,FDI net inflows,BX.KLT.DINV.WD.GD.ZS,% GDP,Foreign direct investment net inflows as share of GDP,Can be negative
+Sustainability,CO2 emissions per capita,EN.GHG.CO2.PC.CE.AR5,t CO₂e/capita,Carbon dioxide emissions per person,Check coverage and methodology
+Sustainability,Renewable energy share,EG.FEC.RNEW.ZS,% final energy,Renewable energy in total final energy consumption,Not electricity-only
+Sustainability,Electricity access,EG.ELC.ACCS.ZS,% population,Share of population with access to electricity,Estimates possible

@@ -1,0 +1,18 @@
+-- Share of the variation in life expectancy between economies that is linked to income (R squared).
+-- Uses the same line as Expected Life Expectancy and always covers all economies. Needs one year. This shows an association, not a cause.
+-- Format: 0%;-0%;0%
+Variation Explained =
+VAR Points =
+    FILTER(
+        ADDCOLUMNS(
+            FILTER(ALL(DimCountry), NOT DimCountry[IsAggregate]),
+            "@X", [GDP per Capita],
+            "@Y", [Life Expectancy]
+        ),
+        [@X] > 0 && NOT ISBLANK([@Y])
+    )
+RETURN
+IF(
+    HASONEVALUE(DimYear[Year]) && COUNTROWS(Points) > 2,
+    MAXX(LINESTX(Points, [@Y], LN([@X])), [CoefficientOfDetermination])
+)

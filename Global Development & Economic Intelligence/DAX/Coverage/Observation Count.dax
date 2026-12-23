@@ -1,0 +1,5 @@
+-- Number of rows in the data for the current selection, with or without a value.
+-- One row is one economy or group, one indicator and one year. World Bank groups are counted unless they are filtered out.
+-- Format: #,0
+Observation Count =
+COUNTROWS(FactIndicators)

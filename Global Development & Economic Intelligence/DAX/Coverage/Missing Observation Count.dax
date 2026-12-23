@@ -1,0 +1,5 @@
+-- Number of rows with no value.
+-- All rows minus the rows with a value.
+-- Format: #,0
+Missing Observation Count =
+[Observation Count] - [Nonmissing Observation Count]

@@ -1,0 +1,5 @@
+-- Share of rows that have a value.
+-- Rows with a value divided by all rows. DIVIDE returns blank instead of an error when there are no rows.
+-- Format: 0.0%;-0.0%;0.0%
+Data Coverage % =
+DIVIDE([Nonmissing Observation Count], [Observation Count])

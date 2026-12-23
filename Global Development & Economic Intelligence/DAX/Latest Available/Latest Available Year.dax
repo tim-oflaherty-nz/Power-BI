@@ -1,0 +1,15 @@
+-- Most recent year with a value, up to the latest year selected.
+-- Needs one country or group and one indicator. With no year selected, it searches the whole period.
+-- Format: 0
+Latest Available Year =
+VAR MaxYear = MAX(DimYear[Year])
+RETURN
+IF(
+    HASONEVALUE(DimIndicator[IndicatorCode]) && HASONEVALUE(DimCountry[CountryCode]),
+    CALCULATE(
+        MAX(FactIndicators[Year]),
+        REMOVEFILTERS(DimYear),
+        DimYear[Year] <= MaxYear,
+        NOT ISBLANK(FactIndicators[Value])
+    )
+)

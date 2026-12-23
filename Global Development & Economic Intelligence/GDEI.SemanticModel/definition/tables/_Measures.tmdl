@@ -1,0 +1,417 @@
+table _Measures
+	lineageTag: 3dc221a9-cdce-4aa2-9756-c8588725c877
+
+	/// Number of rows in the data for the current selection, with or without a value. One row is one economy or group, one indicator and one year. World Bank groups are counted unless they are filtered out.
+	measure 'Observation Count' =
+			
+			COUNTROWS(FactIndicators)
+		formatString: #,0
+		displayFolder: Coverage
+		lineageTag: 2410a90c-c62e-4707-9d16-5fab112d02cd
+
+	/// Number of rows that have a value. A value of zero counts as data. World Bank groups are counted unless they are filtered out.
+	measure 'Nonmissing Observation Count' =
+			
+			COUNT(FactIndicators[Value])
+		formatString: #,0
+		displayFolder: Coverage
+		lineageTag: 1725e234-1f9a-41cf-936d-850c35b16396
+
+	/// Number of rows with no value. All rows minus the rows with a value.
+	measure 'Missing Observation Count' =
+			
+			[Observation Count] - [Nonmissing Observation Count]
+		formatString: #,0
+		displayFolder: Coverage
+		lineageTag: 2454bb26-e28f-4e65-81f1-01ee6b457e10
+
+	/// Share of rows that have a value. Rows with a value divided by all rows. DIVIDE returns blank instead of an error when there are no rows.
+	measure 'Data Coverage %' =
+			
+			DIVIDE([Nonmissing Observation Count], [Observation Count])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Coverage
+		lineageTag: a59be0c9-e19d-4901-9ceb-eb053855fbdf
+
+	/// The value of one indicator for one country or group in one year. Blank unless exactly one of each is in context, so different indicators, countries or years are never added together. Most other measures build on this one.
+	measure 'Indicator Value' = ```
+			
+			
+			IF
+			(
+			    HASONEVALUE(DimIndicator[IndicatorCode])
+			        && HASONEVALUE(DimCountry[CountryCode])
+			        && HASONEVALUE(DimYear[Year]),
+			    sum(FactIndicators[Value])
+			)
+			
+			```
+		displayFolder: Base
+		lineageTag: 40efeb80-e3d7-4eb3-9f54-d19da4c161a1
+
+		formatStringDefinition =
+				IF(
+				    SELECTEDVALUE(DimIndicator[IndicatorCode]) IN { "SP.POP.TOTL", "NY.GDP.PCAP.PP.KD" },
+				    "#,0",
+				    "#,0.00"
+				)
+
+	/// The indicator value one calendar year before the selected year. Blank if more than one year is selected or the earlier year has no value.
+	measure 'Previous Year Value' = ```
+			
+			VAR Y =
+			    SELECTEDVALUE ( DimYear[Year] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Y ),
+			        CALCULATE (
+			            [Indicator Value],
+			            REMOVEFILTERS ( DimYear ),
+			            DimYear[Year] = Y - 1
+			        )
+			    )
+			
+			```
+		formatString: #,0.00
+		displayFolder: Change
+		lineageTag: ae24ae21-0af0-4fde-9bb9-4b26e41eeda3
+
+	/// Change from the previous year, in the indicator's own unit. For indicators that are already percentages, read the result as percentage points. Blank if either year is missing.
+	measure 'YoY Absolute Change' =
+			
+			VAR CurrentValue = [Indicator Value]
+			VAR PreviousValue = [Previous Year Value]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( CurrentValue ) && NOT ISBLANK ( PreviousValue ),
+			        CurrentValue - PreviousValue
+			    )
+		displayFolder: Change
+		lineageTag: 93bdff61-0bc0-497d-a4cf-fbaf5831447d
+
+		formatStringDefinition =
+				IF(
+				    SELECTEDVALUE(DimIndicator[IndicatorCode]) IN { "SP.POP.TOTL", "NY.GDP.PCAP.PP.KD" },
+				    "#,0",
+				    "#,0.00"
+				)
+
+	/// Percentage change from the previous year. Calculated only for GDP per capita, population, under-five mortality and CO2 per capita. Blank for the other indicators, and when the previous value is missing or zero.
+	measure 'YoY Percent Change' =
+			
+			VAR PreviousValue = [Previous Year Value]
+			VAR IsLevel =
+			    SELECTEDVALUE ( DimIndicator[IndicatorCode] )
+			        IN { "NY.GDP.PCAP.PP.KD", "SP.POP.TOTL", "SH.DYN.MORT", "EN.GHG.CO2.PC.CE.AR5" }
+			RETURN
+			    IF (
+			        IsLevel && NOT ISBLANK ( PreviousValue ) && PreviousValue <> 0,
+			        DIVIDE ( [YoY Absolute Change], ABS ( PreviousValue ) )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Change
+		lineageTag: 1e034220-a53d-4a7c-af65-64f451b83fc9
+
+	/// Most recent year with a value, up to the latest year selected. Needs one country or group and one indicator. With no year selected, it searches the whole period.
+	measure 'Latest Available Year' =
+			
+			VAR MaxYear = MAX(DimYear[Year])
+			RETURN
+			IF(
+			    HASONEVALUE(DimIndicator[IndicatorCode]) && HASONEVALUE(DimCountry[CountryCode]),
+			    CALCULATE(
+			        MAX(FactIndicators[Year]),
+			        REMOVEFILTERS(DimYear),
+			        DimYear[Year] <= MaxYear,
+			        NOT ISBLANK(FactIndicators[Value])
+			    )
+			)
+		formatString: 0
+		displayFolder: Latest Available
+		lineageTag: ceec75ab-1bf3-4b2d-9b98-b504d9df0239
+
+	/// Indicator value for the latest available year. Years can differ between indicators and countries, so show Latest Available Year beside it.
+	measure 'Latest Available Value' =
+			
+			VAR LatestYear = [Latest Available Year]
+			RETURN
+			IF(
+			    NOT ISBLANK(LatestYear),
+			    CALCULATE(
+			        [Indicator Value],
+			        REMOVEFILTERS(DimYear),
+			        DimYear[Year] = LatestYear
+			    )
+			)
+		displayFolder: Latest Available
+		lineageTag: 25245130-8be5-4241-b9a3-014687adaad3
+
+		formatStringDefinition =
+				IF(
+				    SELECTEDVALUE(DimIndicator[IndicatorCode]) IN { "SP.POP.TOTL", "NY.GDP.PCAP.PP.KD" },
+				    "#,0",
+				    "#,0.00"
+				)
+
+	/// The World Bank's own figure for the world, whatever country is selected. Reads the World entry (WLD) and does not add or average countries. Blank where the World Bank publishes no world figure, such as the Gini index.
+	measure 'World Value' =
+			
+			CALCULATE
+			    (
+			        [Indicator Value],
+			        REMOVEFILTERS(DimCountry),
+			        DimCountry[CountryCode] = "WLD"
+			    )
+		displayFolder: Base
+		lineageTag: ea9db42b-7550-4d36-b9fd-6cf693f6417c
+
+		formatStringDefinition =
+				SWITCH (
+				    SELECTEDVALUE ( DimIndicator[IndicatorCode] ),
+				    "SP.POP.TOTL", "#,0,,,.00"" bn""",
+				    "NY.GDP.PCAP.PP.KD", "#,0",
+				    "NY.GDP.MKTP.KD.ZG", "0.0""%""",
+				    "0.0"
+				)
+
+	/// Middle value across the countries in the current selection, for one indicator and one year. Every country counts equally, whatever its population. Filter out World Bank groups on the page, or they are included.
+	measure 'Median Value' =
+			
+			IF (
+			    HASONEVALUE ( DimIndicator[IndicatorCode] ) && HASONEVALUE ( DimYear[Year] ),
+			    MEDIANX ( VALUES ( DimCountry[CountryCode] ), [Indicator Value] )
+			)
+		displayFolder: Base
+		lineageTag: b38ad044-9a39-4e0d-b619-5eaf6101c7c8
+
+		formatStringDefinition =
+				IF(
+				    SELECTEDVALUE(DimIndicator[IndicatorCode]) IN { "SP.POP.TOTL", "NY.GDP.PCAP.PP.KD" },
+				    "#,0",
+				    "#,0.00"
+				)
+
+	/// Number of economies with a value, for one indicator and one year. Shows how many economies sit behind a median. Filter out World Bank groups on the page, or they are counted.
+	measure 'Economies With Data' =
+			
+			IF (
+			    HASONEVALUE ( DimIndicator[IndicatorCode] ) && HASONEVALUE ( DimYear[Year] ),
+			    [Nonmissing Observation Count]
+			)
+		formatString: 0
+		displayFolder: Coverage
+		lineageTag: c7b0d971-403f-4fff-b075-43dbc3b975bb
+
+	/// Chart title made from the selected indicator's name and unit. Asks the reader to select one indicator if none, or more than one, is selected.
+	measure 'Indicator Title' =
+			
+			VAR IndicatorName = SELECTEDVALUE(DimIndicator[ShortName])
+			RETURN
+			IF(
+			    ISBLANK(IndicatorName),
+			    "Select one indicator",
+			    IndicatorName & " (" & SELECTEDVALUE(DimIndicator[Unit]) & ")"
+			)
+		displayFolder: Comparison
+		lineageTag: f5c5b463-92af-44dd-91df-64d8c82fdf52
+
+	/// Definition and analytical note for the selected indicator. Blank unless exactly one indicator is selected. The text comes from the DimIndicator table.
+	measure 'Indicator Note' =
+			
+			IF(
+			    HASONEVALUE(DimIndicator[IndicatorCode]),
+			    SELECTEDVALUE(DimIndicator[Definition]) & ". " & SELECTEDVALUE(DimIndicator[AnalyticalNote]) & "."
+			)
+		displayFolder: Comparison
+		lineageTag: c39bd008-9bdb-46db-af7f-00252dd6e127
+
+	/// Position among all economies with a value, where 1 is the highest value. Highest is not always best: for under-five mortality, rank 1 is the highest death rate. Region and country slicers do not change the rank. Ties share a rank and the next rank is skipped.
+	measure 'Global Rank' =
+			
+			VAR CurrentValue = [Indicator Value]
+			VAR Economies =
+			    FILTER(
+			        ALL(DimCountry),
+			        NOT DimCountry[IsAggregate] && NOT ISBLANK([Indicator Value])
+			    )
+			RETURN
+			IF(
+			    NOT ISBLANK(CurrentValue),
+			    RANKX(Economies, [Indicator Value], CurrentValue, DESC, Skip)
+			)
+		formatString: 0
+		displayFolder: Comparison
+		lineageTag: 207a4ab8-0c15-4de3-84f9-0898a9d54a81
+
+	/// GDP per person, adjusted for price differences between countries (PPP, constant 2021 international dollars). Fixed to one indicator, so it works without an indicator slicer. Needs one country and one year.
+	measure 'GDP per capita' =
+			
+			CALCULATE([Indicator Value], DimIndicator[IndicatorCode] = "NY.GDP.PCAP.PP.KD")
+		formatString: #,0
+		displayFolder: Wellbeing
+		lineageTag: bc70b3ad-3c52-4e92-bbdb-7ab63f8e2dc7
+
+	/// Life expectancy at birth, in years. Fixed to one indicator, so it works without an indicator slicer. The data ends in 2024.
+	measure 'Life Expectancy' =
+			
+			CALCULATE
+			    (
+			        [Indicator Value], DimIndicator[IndicatorCode] = "SP.DYN.LE00.IN")
+		formatString: 0.0
+		displayFolder: Wellbeing
+		lineageTag: d5cb3b53-89b9-421c-9ef9-e24ca2e59129
+
+	/// Total population. Fixed to one indicator, so it works without an indicator slicer. Sets the bubble size on the scatter chart.
+	measure Population = ```
+			
+			CALCULATE
+			    (
+			        [Indicator Value], DimIndicator[IndicatorCode] = 
+			        "SP.POP.TOTL"
+			    )
+			```
+		formatString: #,0
+		displayFolder: Wellbeing
+		lineageTag: ca884fba-85e1-4749-bb3e-7725518a78e9
+
+	/// Life expectancy that would be typical for a country's income in the selected year. Fits a straight line between life expectancy and the natural log of GDP per capita across all economies with both values, then reads off the country's point. Slicers for region, income group and country do not change the line. This shows an association, not a cause.
+	measure 'Expected Life Expectancy' =
+			
+			VAR CountryGDP = [GDP per Capita]
+			VAR Points =
+			    FILTER(
+			        ADDCOLUMNS(
+			            FILTER(ALL(DimCountry), NOT DimCountry[IsAggregate]),
+			            "@X", [GDP per Capita],
+			            "@Y", [Life Expectancy]
+			        ),
+			        [@X] > 0 && NOT ISBLANK([@Y])
+			    )
+			VAR Fit = LINESTX(Points, [@Y], LN([@X]))
+			RETURN
+			IF(
+			    CountryGDP > 0 && COUNTROWS(Points) > 2,
+			    MAXX(Fit, [Intercept] + [Slope1] * LN(CountryGDP))
+			)
+		formatString: 0.0
+		displayFolder: Wellbeing
+		lineageTag: 1398f331-2128-4f27-87db-86ca3d7eb6f3
+
+	/// Actual life expectancy minus the life expectancy expected at that income. Positive means people live longer than income alone would suggest; negative means shorter. Blank if either figure is missing.
+	measure 'Years vs Expected' =
+			
+			VAR Actual = [Life Expectancy]
+			VAR Expected = [Expected Life Expectancy]
+			RETURN
+			IF(NOT ISBLANK(Actual) && NOT ISBLANK(Expected), Actual - Expected)
+		formatString: 0.0
+		displayFolder: Wellbeing
+		lineageTag: 06c4b3da-8c9d-4ba3-8f4b-c10b8171aaeb
+
+	/// Share of the variation in life expectancy between economies that is linked to income (R squared). Uses the same line as Expected Life Expectancy and always covers all economies. Needs one year. This shows an association, not a cause.
+	measure 'Variation Explained' =
+			
+			VAR Points =
+			    FILTER(
+			        ADDCOLUMNS(
+			            FILTER(ALL(DimCountry), NOT DimCountry[IsAggregate]),
+			            "@X", [GDP per Capita],
+			            "@Y", [Life Expectancy]
+			        ),
+			        [@X] > 0 && NOT ISBLANK([@Y])
+			    )
+			RETURN
+			IF(
+			    HASONEVALUE(DimYear[Year]) && COUNTROWS(Points) > 2,
+			    MAXX(LINESTX(Points, [@Y], LN([@X])), [CoefficientOfDetermination])
+			)
+		formatString: 0%;-0%;0%
+		displayFolder: Wellbeing
+		lineageTag: 14d614df-1b8e-469e-9ad2-1c42c22fde07
+
+	/// The World Bank figure for the selected country's region, for the same year as the country's latest value. Uses the closest earlier year if the region has no value for that year. Blank when a region is selected, and for the Gini index, which has no regional figures.
+	measure 'Region Latest' =
+			
+			VAR SelectedRegion = SELECTEDVALUE(DimCountry[Region])
+			VAR LatestYear = [Latest Available Year]
+			RETURN
+			IF(
+			    NOT ISBLANK(LatestYear),
+			    CALCULATE(
+			        [Latest Available Value],
+			        REMOVEFILTERS(DimCountry),
+			        DimCountry[CountryName] = SelectedRegion,
+			        REMOVEFILTERS(DimYear),
+			        DimYear[Year] = LatestYear
+			    )
+			)
+		displayFolder: Profile
+		lineageTag: 69064795-2f5a-47d5-8ce6-5185c37b17b4
+
+		formatStringDefinition =
+				IF(
+				    SELECTEDVALUE(DimIndicator[IndicatorCode]) IN { "SP.POP.TOTL", "NY.GDP.PCAP.PP.KD" },
+				    "#,0",
+				    "#,0.00"
+				)
+
+	/// The World Bank figure for the world, for the same year as the selected country's or region's latest value. Uses the closest earlier year if there is no world value for that year. Blank for the Gini index.
+	measure 'World Latest' =
+			
+			VAR LatestYear = [Latest Available Year]
+			RETURN
+			IF(
+			    NOT ISBLANK(LatestYear),
+			    CALCULATE(
+			        [Latest Available Value],
+			        REMOVEFILTERS(DimCountry),
+			        DimCountry[CountryCode] = "WLD",
+			        REMOVEFILTERS(DimYear),
+			        DimYear[Year] = LatestYear
+			    )
+			)
+		displayFolder: Profile
+		lineageTag: e84dfc40-d8eb-4fe8-ac6e-b885bc4bbac2
+
+		formatStringDefinition =
+				IF(
+				    SELECTEDVALUE(DimIndicator[IndicatorCode]) IN { "SP.POP.TOTL", "NY.GDP.PCAP.PP.KD" },
+				    "#,0",
+				    "#,0.00"
+				)
+
+	/// The World Bank figure for the selected country's region, year by year. Blank when a region is selected, because a region does not belong to another region.
+	measure 'Region Trend' =
+			
+			VAR SelectedRegion = SELECTEDVALUE(DimCountry[Region])
+			RETURN
+			CALCULATE(
+			    [Indicator Value],
+			    REMOVEFILTERS(DimCountry),
+			    DimCountry[CountryName] = SelectedRegion)
+		displayFolder: Profile
+		lineageTag: 2d8f1d90-e0a2-4b70-9f7e-43866dfb9a2a
+
+		formatStringDefinition =
+				IF(
+				    SELECTEDVALUE(DimIndicator[IndicatorCode]) IN { "SP.POP.TOTL", "NY.GDP.PCAP.PP.KD" },
+				    "#,0",
+				    "#,0.00"
+				)
+
+	/// Table title made from the selected country or region. Asks the reader to select one if none, or more than one, is selected.
+	measure 'Profile Title' =
+			
+			SELECTEDVALUE(DimCountry[CountryName], "Select one country or region") & " at a glance"
+		displayFolder: Profile
+		lineageTag: af431241-0b47-4fcc-ab3f-df743a7559f0
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				  #"Removed Columns"
+

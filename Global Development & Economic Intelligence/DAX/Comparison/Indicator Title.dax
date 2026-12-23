@@ -1,0 +1,11 @@
+-- Chart title made from the selected indicator's name and unit.
+-- Asks the reader to select one indicator if none, or more than one, is selected.
+-- Format: Text
+Indicator Title =
+VAR IndicatorName = SELECTEDVALUE(DimIndicator[ShortName])
+RETURN
+IF(
+    ISBLANK(IndicatorName),
+    "Select one indicator",
+    IndicatorName & " (" & SELECTEDVALUE(DimIndicator[Unit]) & ")"
+)

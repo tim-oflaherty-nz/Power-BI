@@ -1,0 +1,78 @@
+table DimIndicator
+	lineageTag: 7462ae5e-0c1d-42c9-9f55-7459329fae25
+
+	column IndicatorName
+		dataType: string
+		lineageTag: 05983906-c343-4422-9b90-91ebcb4bf417
+		summarizeBy: none
+		sourceColumn: IndicatorName
+
+		annotation SummarizationSetBy = Automatic
+
+	column IndicatorCode
+		dataType: string
+		lineageTag: 79784a96-353d-45f3-80d9-c3fa19a73247
+		summarizeBy: none
+		sourceColumn: IndicatorCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Theme
+		dataType: string
+		lineageTag: da02689a-d287-42c9-9e10-a9cc781303b5
+		summarizeBy: none
+		sourceColumn: Theme
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit
+		dataType: string
+		lineageTag: 0277019b-9423-4bbe-a75f-23125f05c12f
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShortName
+		dataType: string
+		lineageTag: 918308d5-a314-4748-9778-bb1d7243ede9
+		summarizeBy: none
+		sourceColumn: ShortName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Definition
+		dataType: string
+		lineageTag: 2ca85adc-2793-4a5a-b605-ff6afb0ef3b7
+		summarizeBy: none
+		sourceColumn: Definition
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnalyticalNote
+		dataType: string
+		lineageTag: 8815ef84-16df-4e9a-9bc8-9f5a7098e9b4
+		summarizeBy: none
+		sourceColumn: AnalyticalNote
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimIndicator = m
+		mode: import
+		source =
+				let
+				  Source = #"Global Development & Economic Intelligence - Data",
+				  #"Removed other columns" = Table.SelectColumns(Source, {"Series Name", "Series Code"}),
+				  #"Removed duplicates" = Table.Distinct(#"Removed other columns", {"Series Name", "Series Code"}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Removed duplicates", {{"Series Name", type text}, {"Series Code", type text}}, "en-US"),
+				  #"Renamed columns" = Table.RenameColumns(#"Changed column type", {{"Series Code", "IndicatorCode"}, {"Series Name", "IndicatorName"}}),
+				  #"Filtered rows" = Table.SelectRows(#"Renamed columns", each ([IndicatorCode] <> "")),
+				  #"Merged queries" = Table.NestedJoin(#"Filtered rows", {"IndicatorCode"}, IndicatorDictionary, {"WDI code"}, "IndicatorDictionary", JoinKind.LeftOuter),
+				  #"Expanded IndicatorDictionary" = Table.ExpandTableColumn(#"Merged queries", "IndicatorDictionary", {"Theme", "Indicator", "WDI code", "Unit", "Working definition", "Analytical note"}, {"IndicatorDictionary.Theme", "IndicatorDictionary.Indicator", "IndicatorDictionary.WDI code", "IndicatorDictionary.Unit", "IndicatorDictionary.Working definition", "IndicatorDictionary.Analytical note"}),
+				  #"Removed other columns 1" = Table.SelectColumns(#"Expanded IndicatorDictionary", {"IndicatorCode", "IndicatorName", "IndicatorDictionary.Theme", "IndicatorDictionary.Unit", "IndicatorDictionary.Indicator", "IndicatorDictionary.Working definition", "IndicatorDictionary.Analytical note"}),
+				  #"Renamed columns 1" = Table.RenameColumns(#"Removed other columns 1", {{"IndicatorDictionary.Theme", "Theme"}, {"IndicatorDictionary.Unit", "Unit"}, {"IndicatorDictionary.Indicator", "ShortName"}, {"IndicatorDictionary.Working definition", "Definition"}, {"IndicatorDictionary.Analytical note", "AnalyticalNote"}})
+				in
+				  #"Renamed columns 1"
+
+	annotation PBI_ResultType = Table
+

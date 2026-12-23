@@ -1,0 +1,7 @@
+-- Life expectancy at birth, in years.
+-- Fixed to one indicator, so it works without an indicator slicer. The data ends in 2024.
+-- Format: 0.0
+Life Expectancy =
+CALCULATE
+    (
+        [Indicator Value], DimIndicator[IndicatorCode] = "SP.DYN.LE00.IN")

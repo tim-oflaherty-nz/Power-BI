@@ -1,0 +1,17 @@
+-- The World Bank figure for the selected country's region, for the same year as the country's latest value.
+-- Uses the closest earlier year if the region has no value for that year. Blank when a region is selected, and for the Gini index, which has no regional figures.
+-- Format: Standard dynamic format
+Region Latest =
+VAR SelectedRegion = SELECTEDVALUE(DimCountry[Region])
+VAR LatestYear = [Latest Available Year]
+RETURN
+IF(
+    NOT ISBLANK(LatestYear),
+    CALCULATE(
+        [Latest Available Value],
+        REMOVEFILTERS(DimCountry),
+        DimCountry[CountryName] = SelectedRegion,
+        REMOVEFILTERS(DimYear),
+        DimYear[Year] = LatestYear
+    )
+)

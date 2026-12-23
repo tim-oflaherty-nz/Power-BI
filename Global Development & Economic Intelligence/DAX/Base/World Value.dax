@@ -1,0 +1,10 @@
+-- The World Bank's own figure for the world, whatever country is selected.
+-- Reads the World entry (WLD) and does not add or average countries. Blank where the World Bank publishes no world figure, such as the Gini index.
+-- Format: Dynamic. Population in billions, GDP per capita as a whole number, GDP growth with a % sign, everything else to one decimal place
+World Value =
+CALCULATE
+    (
+        [Indicator Value],
+        REMOVEFILTERS(DimCountry),
+        DimCountry[CountryCode] = "WLD"
+    )

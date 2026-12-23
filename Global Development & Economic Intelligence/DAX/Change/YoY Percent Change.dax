@@ -1,0 +1,13 @@
+-- Percentage change from the previous year.
+-- Calculated only for GDP per capita, population, under-five mortality and CO2 per capita. Blank for the other indicators, and when the previous value is missing or zero.
+-- Format: 0.00%;-0.00%;0.00%
+YoY Percent Change =
+VAR PreviousValue = [Previous Year Value]
+VAR IsLevel =
+    SELECTEDVALUE ( DimIndicator[IndicatorCode] )
+        IN { "NY.GDP.PCAP.PP.KD", "SP.POP.TOTL", "SH.DYN.MORT", "EN.GHG.CO2.PC.CE.AR5" }
+RETURN
+    IF (
+        IsLevel && NOT ISBLANK ( PreviousValue ) && PreviousValue <> 0,
+        DIVIDE ( [YoY Absolute Change], ABS ( PreviousValue ) )
+    )

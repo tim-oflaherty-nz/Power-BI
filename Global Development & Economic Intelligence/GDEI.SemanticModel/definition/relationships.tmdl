@@ -1,0 +1,12 @@
+relationship AutoDetected_efd37f8f-3752-410c-bb4f-c435f9f0eb55
+	fromColumn: FactIndicators.CountryCode
+	toColumn: DimCountry.CountryCode
+
+relationship AutoDetected_924a7cf9-1ac7-428e-bc83-8670cabeb36e
+	fromColumn: FactIndicators.Year
+	toColumn: DimYear.Year
+
+relationship AutoDetected_940885a6-4264-44b7-93b8-83d62a30689c
+	fromColumn: FactIndicators.IndicatorCode
+	toColumn: DimIndicator.IndicatorCode
+

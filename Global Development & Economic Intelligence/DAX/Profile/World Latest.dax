@@ -1,0 +1,16 @@
+-- The World Bank figure for the world, for the same year as the selected country's or region's latest value.
+-- Uses the closest earlier year if there is no world value for that year. Blank for the Gini index.
+-- Format: Standard dynamic format
+World Latest =
+VAR LatestYear = [Latest Available Year]
+RETURN
+IF(
+    NOT ISBLANK(LatestYear),
+    CALCULATE(
+        [Latest Available Value],
+        REMOVEFILTERS(DimCountry),
+        DimCountry[CountryCode] = "WLD",
+        REMOVEFILTERS(DimYear),
+        DimYear[Year] = LatestYear
+    )
+)

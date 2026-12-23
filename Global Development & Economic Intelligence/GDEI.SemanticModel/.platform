@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "GDEI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3e7fdbec-5262-4f49-9c09-8d43963c6c3f"
+  }
+}

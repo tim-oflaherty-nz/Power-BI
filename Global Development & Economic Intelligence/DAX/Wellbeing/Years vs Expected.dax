@@ -1,0 +1,8 @@
+-- Actual life expectancy minus the life expectancy expected at that income.
+-- Positive means people live longer than income alone would suggest; negative means shorter. Blank if either figure is missing.
+-- Format: 0.0
+Years vs Expected =
+VAR Actual = [Life Expectancy]
+VAR Expected = [Expected Life Expectancy]
+RETURN
+IF(NOT ISBLANK(Actual) && NOT ISBLANK(Expected), Actual - Expected)

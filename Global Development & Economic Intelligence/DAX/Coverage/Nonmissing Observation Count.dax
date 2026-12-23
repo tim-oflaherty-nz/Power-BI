@@ -1,0 +1,5 @@
+-- Number of rows that have a value.
+-- A value of zero counts as data. World Bank groups are counted unless they are filtered out.
+-- Format: #,0
+Nonmissing Observation Count =
+COUNT(FactIndicators[Value])

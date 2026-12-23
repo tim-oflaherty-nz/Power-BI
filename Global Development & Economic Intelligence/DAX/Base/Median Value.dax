@@ -1,0 +1,8 @@
+-- Middle value across the countries in the current selection, for one indicator and one year.
+-- Every country counts equally, whatever its population. Filter out World Bank groups on the page, or they are included.
+-- Format: Standard dynamic format
+Median Value =
+IF (
+    HASONEVALUE ( DimIndicator[IndicatorCode] ) && HASONEVALUE ( DimYear[Year] ),
+    MEDIANX ( VALUES ( DimCountry[CountryCode] ), [Indicator Value] )
+)

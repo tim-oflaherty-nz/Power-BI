@@ -1,0 +1,11 @@
+-- The value of one indicator for one country or group in one year.
+-- Blank unless exactly one of each is in context, so different indicators, countries or years are never added together. Most other measures build on this one.
+-- Format: Standard dynamic format
+Indicator Value =
+IF
+(
+    HASONEVALUE(DimIndicator[IndicatorCode])
+        && HASONEVALUE(DimCountry[CountryCode])
+        && HASONEVALUE(DimYear[Year]),
+    sum(FactIndicators[Value])
+)

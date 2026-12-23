@@ -1,0 +1,101 @@
+table DimCountry
+	lineageTag: 9cedb0ce-b7b6-45fa-96b0-2efedef508de
+
+	column CountryName
+		dataType: string
+		lineageTag: 943b716d-beca-4ee8-93a9-38ea28be627c
+		summarizeBy: none
+		sourceColumn: CountryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryCode
+		dataType: string
+		lineageTag: 971725d8-bf82-4325-9501-3ced55c5005f
+		summarizeBy: none
+		sourceColumn: CountryCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 15d27b1a-d5c1-433c-8750-7f858fba1a2a
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column IncomeGroup
+		dataType: string
+		lineageTag: 1c2bc7ef-7843-4a07-90c4-0615a70fb941
+		summarizeBy: none
+		sourceColumn: IncomeGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsAggregate
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e3eb75c3-c838-4249-8544-cca06d9e6bd5
+		summarizeBy: none
+		sourceColumn: IsAggregate
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Profile Type' =
+			
+			SWITCH(
+			    TRUE(),
+			    NOT DimCountry[IsAggregate], "Country",
+			    DimCountry[CountryCode] IN { "EAS", "ECS", "LCN", "MEA", "NAC", "SAS", "SSF" }, "Region",
+			    "Other group"
+			)
+		lineageTag: 331a43ee-9e43-4d76-99cb-b945fff13b59
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCountry = m
+		mode: import
+		source =
+				let
+				    Source = #"Global Development & Economic Intelligence - Data",
+				
+				    KeepColumns = Table.SelectColumns(
+				        Source,
+				        {"Country Name", "Country Code"}
+				    ),
+				
+				    CleanCodes = Table.TransformColumns(
+				        KeepColumns,
+				        {
+				            {"Country Code",
+				                each if _ = null then null else Text.Trim(Text.From(_)),
+				                type text}
+				        }
+				    ),
+				
+				    FilterRows = Table.SelectRows(
+				        CleanCodes,
+				        each [Country Code] <> null
+				            and Text.Length([Country Code]) = 3
+				    ),
+				
+				    RemoveDuplicates = Table.Distinct(
+				        FilterRows,
+				        {"Country Code"}
+				    ),
+				
+				    RenameColumns = Table.RenameColumns(
+				        RemoveDuplicates,
+				        {
+				            {"Country Name", "CountryName"},
+				            {"Country Code", "CountryCode"}
+				        }
+				    ),
+				  #"Merged queries" = Table.NestedJoin(RenameColumns, {"CountryCode"}, CountryMetadata, {"CountryCode"}, "CountryMetadata", JoinKind.LeftOuter),
+				  #"Expanded CountryMetadata" = Table.ExpandTableColumn(#"Merged queries", "CountryMetadata", {"CountryCode", "Region", "IncomeGroup", "IsAggregate"}, {"CountryCode.1", "Region", "IncomeGroup", "IsAggregate"}),
+				  #"Removed columns" = Table.RemoveColumns(#"Expanded CountryMetadata", {"CountryCode.1"})
+				in
+				    #"Removed columns"
+

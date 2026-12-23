@@ -1,0 +1,9 @@
+-- Total population.
+-- Fixed to one indicator, so it works without an indicator slicer. Sets the bubble size on the scatter chart.
+-- Format: #,0
+Population =
+CALCULATE
+    (
+        [Indicator Value], DimIndicator[IndicatorCode] =
+        "SP.POP.TOTL"
+    )

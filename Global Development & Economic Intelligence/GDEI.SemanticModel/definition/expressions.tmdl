@@ -1,0 +1,183 @@
+expression 'Global Development & Economic Intelligence - Data' =
+		let
+		  Source = Csv.Document(File.Contents(DataFolder & "Global Development & Economic Intelligence - Data.csv"), [Delimiter = ",", Columns = 40, QuoteStyle = QuoteStyle.None]),
+		  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+		  #"Unpivoted other columns" = Table.UnpivotOtherColumns(#"Promoted headers", {"Country Name", "Country Code", "Series Name", "Series Code"}, "Attribute", "Value"),
+		  #"Renamed columns" = Table.RenameColumns(#"Unpivoted other columns", {{"Attribute", "Year"}}),
+		  #"Extracted text before delimiter" = Table.TransformColumns(#"Renamed columns", {{"Year", each Text.BeforeDelimiter(_, " ", 0), type text}}),
+		  #"Changed column type" = Table.TransformColumnTypes(#"Extracted text before delimiter", {{"Year", Int64.Type}}),
+		  #"Replaced value" = Table.ReplaceValue(#"Changed column type", "..", null, Replacer.ReplaceValue, {"Value"}),
+		  #"Changed column type 1" = Table.TransformColumnTypes(#"Replaced value", {{"Value", type number}}),
+		  #"Filtered rows" = Table.SelectRows(#"Changed column type 1", each ([Series Code] <> "SE.TER.ENRR.FE" and [Series Code] <> "SE.TER.ENRR.MA" and [Series Code] <> "SH.DYN.MORT.FE" and [Series Code] <> "SH.DYN.MORT.MA" and [Series Code] <> "SP.POP.TOTL.FE.IN" and [Series Code] <> "SP.POP.TOTL.FE.ZS" and [Series Code] <> "SP.POP.TOTL.MA.IN" and [Series Code] <> "SP.POP.TOTL.MA.ZS"))
+		in
+		  #"Filtered rows"
+	lineageTag: 71b16251-94b0-4d2d-a5d9-904452ea2a94
+
+	annotation PBI_ResultType = Table
+
+expression IndicatorDictionary =
+		let
+		  Source = Csv.Document(File.Contents(DataFolder & "16-indicator data dictionary.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+		  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true])
+		in
+		  #"Promoted headers"
+	lineageTag: f344ecb5-3ff3-4cf1-ae4b-1aab6ce095bb
+
+	annotation PBI_ResultType = Table
+
+expression CountryMetadata =
+		let
+		    Source = Json.Document(
+		        Web.Contents(
+		            "https://api.worldbank.org/v2/country",
+		            [Query = [format = "json", per_page = "400"]]
+		        )
+		    ),
+		
+		    Countries = Source{1},
+		
+		    ToTable = Table.FromRecords(Countries),
+		
+		    KeepColumns = Table.SelectColumns(
+		        ToTable,
+		        {"id", "region", "incomeLevel"}
+		    ),
+		
+		    RegionId = Table.AddColumn(
+		        KeepColumns,
+		        "RegionCode",
+		        each [region][id],
+		        type text
+		    ),
+		
+		    RegionName = Table.TransformColumns(
+		        RegionId,
+		        {{"region", each [value], type text}}
+		    ),
+		
+		    IncomeName = Table.TransformColumns(
+		        RegionName,
+		        {{"incomeLevel", each [value], type text}}
+		    ),
+		
+		    AddAggregate = Table.AddColumn(
+		        IncomeName,
+		        "IsAggregate",
+		        each [RegionCode] = "NA",
+		        type logical
+		    ),
+		
+		    RenameColumns = Table.RenameColumns(
+		        AddAggregate,
+		        {
+		            {"id", "CountryCode"},
+		            {"region", "Region"},
+		            {"incomeLevel", "IncomeGroup"}
+		        }
+		    ),
+		
+		    Result = Table.RemoveColumns(
+		        RenameColumns,
+		        {"RegionCode"}
+		    )
+		in
+		    Result
+	lineageTag: e4857c82-2ce6-4f38-a79c-47a493f47ac0
+
+	annotation PBI_ResultType = Table
+
+expression Check_FactDuplicates =
+		let
+		  Source = FactIndicators,
+		  #"Grouped rows" = Table.Group(Source, {"CountryCode", "IndicatorCode", "Year"}, {{"RowCount", each Table.RowCount(_), Int64.Type}}),
+		  #"Filtered rows" = Table.SelectRows(#"Grouped rows", each [RowCount] > 1)
+		in
+		  #"Filtered rows"
+	lineageTag: 5a49f33a-c3be-4af4-ae8d-e907e46eb89f
+
+expression Check_UnmatchedCountries =
+		let
+		  Source = FactIndicators,
+		  #"Merged queries" = Table.NestedJoin(Source, {"CountryCode"}, DimCountry, {"CountryCode"}, "DimCountry", JoinKind.LeftAnti),
+		  #"Expanded DimCountry" = Table.ExpandTableColumn(#"Merged queries", "DimCountry", {"CountryName", "CountryCode", "Region", "IncomeGroup", "IsAggregate"}, {"CountryName", "CountryCode.1", "Region", "IncomeGroup", "IsAggregate"})
+		in
+		  #"Expanded DimCountry"
+	lineageTag: 5e041844-503e-4199-a61a-ccb97e86e5f3
+
+expression Check_UnmatchedIndicators =
+		let
+		    Source = FactIndicators,
+		    Unmatched = Table.NestedJoin(
+		        Source,
+		        {"IndicatorCode"},
+		        DimIndicator,
+		        {"IndicatorCode"},
+		        "Match",
+		        JoinKind.LeftAnti
+		    ),
+		    Result = Table.RemoveColumns(Unmatched, {"Match"})
+		in
+		    Result
+	lineageTag: f70b7de3-2a99-46ec-bf38-91e86e13e84d
+
+expression Check_UnmatchedYears =
+		let
+		    Source = FactIndicators,
+		    Unmatched = Table.NestedJoin(
+		        Source,
+		        {"Year"},
+		        DimYear,
+		        {"Year"},
+		        "Match",
+		        JoinKind.LeftAnti
+		    ),
+		    Result = Table.RemoveColumns(Unmatched, {"Match"})
+		in
+		    Result
+	lineageTag: 0fbb0545-b07a-4552-8181-d410f45a5113
+
+expression Check_CountryMetadata =
+		let
+		    Source = DimCountry,
+		    MissingMetadata = Table.SelectRows(
+		        Source,
+		        each
+		            [Region] = null or Text.Trim([Region]) = "" or
+		            [IncomeGroup] = null or Text.Trim([IncomeGroup]) = "" or
+		            [IsAggregate] = null
+		    )
+		in
+		    MissingMetadata
+	lineageTag: 5a785015-9797-45a4-a91b-546e4002bb78
+
+expression Check_MissingValues =
+		let
+		    Source = FactIndicators,
+		
+		    TotalRows = Table.RowCount(Source),
+		
+		    MissingValues = Table.RowCount(
+		        Table.SelectRows(Source, each [Value] = null)
+		    ),
+		
+		    ZeroValues = Table.RowCount(
+		        Table.SelectRows(Source, each [Value] <> null and [Value] = 0)
+		    ),
+		
+		    Result = #table(
+		        {"Metric", "Count"},
+		        {
+		            {"Total fact rows", TotalRows},
+		            {"Missing (null) values", MissingValues},
+		            {"Actual zero values", ZeroValues}
+		        }
+		    )
+		in
+		    Result
+	lineageTag: eb3e66c4-b584-45dd-80ac-1982fb6ab11d
+
+expression DataFolder = "C:\Users\Tim\source\repos\Power-BI\Global Development & Economic Intelligence\SampleData\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 6f0c2c1e-8a57-4d0b-9a3e-2b7d5e41c9f8
+
+	annotation PBI_ResultType = Text
+

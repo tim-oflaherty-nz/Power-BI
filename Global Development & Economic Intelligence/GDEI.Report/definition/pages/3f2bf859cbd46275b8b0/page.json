@@ -1,0 +1,117 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "3f2bf859cbd46275b8b0",
+  "displayName": "Country Profile",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "348c59d123a38800845d",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimCountry"
+              }
+            },
+            "Property": "Profile Type"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DimCountry",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "Profile Type"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Country'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Region'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "182L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "c57b91cc447a6e087003",
+      "target": "dc6066c8e7a8920d1406",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c57b91cc447a6e087003",
+      "target": "1211be4354081367e300",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c57b91cc447a6e087003",
+      "target": "a96c0b5e9d62ce061741",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c57b91cc447a6e087003",
+      "target": "a06a06b05de6a77082e8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c57b91cc447a6e087003",
+      "target": "77c1f133c6c291bb5bc9",
+      "type": "NoFilter"
+    }
+  ]
+}

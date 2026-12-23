@@ -1,0 +1,8 @@
+-- Number of economies with a value, for one indicator and one year.
+-- Shows how many economies sit behind a median. Filter out World Bank groups on the page, or they are counted.
+-- Format: 0
+Economies With Data =
+IF (
+    HASONEVALUE ( DimIndicator[IndicatorCode] ) && HASONEVALUE ( DimYear[Year] ),
+    [Nonmissing Observation Count]
+)

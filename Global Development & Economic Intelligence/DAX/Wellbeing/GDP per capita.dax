@@ -1,0 +1,5 @@
+-- GDP per person, adjusted for price differences between countries (PPP, constant 2021 international dollars).
+-- Fixed to one indicator, so it works without an indicator slicer. Needs one country and one year.
+-- Format: #,0
+GDP per capita =
+CALCULATE([Indicator Value], DimIndicator[IndicatorCode] = "NY.GDP.PCAP.PP.KD")

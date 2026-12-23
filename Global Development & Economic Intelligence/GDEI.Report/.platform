@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "GDEI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b8ddb753-d5db-4bae-9c98-a0775793c0da"
+  }
+}

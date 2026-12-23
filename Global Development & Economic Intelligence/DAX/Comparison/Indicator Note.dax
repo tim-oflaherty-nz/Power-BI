@@ -1,0 +1,8 @@
+-- Definition and analytical note for the selected indicator.
+-- Blank unless exactly one indicator is selected. The text comes from the DimIndicator table.
+-- Format: Text
+Indicator Note =
+IF(
+    HASONEVALUE(DimIndicator[IndicatorCode]),
+    SELECTEDVALUE(DimIndicator[Definition]) & ". " & SELECTEDVALUE(DimIndicator[AnalyticalNote]) & "."
+)

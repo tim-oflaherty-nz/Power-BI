@@ -1,0 +1,15 @@
+-- Position among all economies with a value, where 1 is the highest value.
+-- Highest is not always best: for under-five mortality, rank 1 is the highest death rate. Region and country slicers do not change the rank. Ties share a rank and the next rank is skipped.
+-- Format: 0
+Global Rank =
+VAR CurrentValue = [Indicator Value]
+VAR Economies =
+    FILTER(
+        ALL(DimCountry),
+        NOT DimCountry[IsAggregate] && NOT ISBLANK([Indicator Value])
+    )
+RETURN
+IF(
+    NOT ISBLANK(CurrentValue),
+    RANKX(Economies, [Indicator Value], CurrentValue, DESC, Skip)
+)

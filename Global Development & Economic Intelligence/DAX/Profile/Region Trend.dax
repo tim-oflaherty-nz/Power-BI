@@ -1,0 +1,10 @@
+-- The World Bank figure for the selected country's region, year by year.
+-- Blank when a region is selected, because a region does not belong to another region.
+-- Format: Standard dynamic format
+Region Trend =
+VAR SelectedRegion = SELECTEDVALUE(DimCountry[Region])
+RETURN
+CALCULATE(
+    [Indicator Value],
+    REMOVEFILTERS(DimCountry),
+    DimCountry[CountryName] = SelectedRegion)

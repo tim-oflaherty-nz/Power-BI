@@ -1,0 +1,20 @@
+-- Life expectancy that would be typical for a country's income in the selected year.
+-- Fits a straight line between life expectancy and the natural log of GDP per capita across all economies with both values, then reads off the country's point. Slicers for region, income group and country do not change the line. This shows an association, not a cause.
+-- Format: 0.0
+Expected Life Expectancy =
+VAR CountryGDP = [GDP per Capita]
+VAR Points =
+    FILTER(
+        ADDCOLUMNS(
+            FILTER(ALL(DimCountry), NOT DimCountry[IsAggregate]),
+            "@X", [GDP per Capita],
+            "@Y", [Life Expectancy]
+        ),
+        [@X] > 0 && NOT ISBLANK([@Y])
+    )
+VAR Fit = LINESTX(Points, [@Y], LN([@X]))
+RETURN
+IF(
+    CountryGDP > 0 && COUNTROWS(Points) > 2,
+    MAXX(Fit, [Intercept] + [Slope1] * LN(CountryGDP))
+)

@@ -1,0 +1,11 @@
+-- Change from the previous year, in the indicator's own unit.
+-- For indicators that are already percentages, read the result as percentage points. Blank if either year is missing.
+-- Format: Standard dynamic format
+YoY Absolute Change =
+VAR CurrentValue = [Indicator Value]
+VAR PreviousValue = [Previous Year Value]
+RETURN
+    IF (
+        NOT ISBLANK ( CurrentValue ) && NOT ISBLANK ( PreviousValue ),
+        CurrentValue - PreviousValue
+    )

@@ -1,0 +1,15 @@
+-- The indicator value one calendar year before the selected year.
+-- Blank if more than one year is selected or the earlier year has no value.
+-- Format: #,0.00
+Previous Year Value =
+VAR Y =
+    SELECTEDVALUE ( DimYear[Year] )
+RETURN
+    IF (
+        NOT ISBLANK ( Y ),
+        CALCULATE (
+            [Indicator Value],
+            REMOVEFILTERS ( DimYear ),
+            DimYear[Year] = Y - 1
+        )
+    )

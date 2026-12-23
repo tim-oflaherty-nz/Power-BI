@@ -1,0 +1,14 @@
+-- Indicator value for the latest available year.
+-- Years can differ between indicators and countries, so show Latest Available Year beside it.
+-- Format: Standard dynamic format
+Latest Available Value =
+VAR LatestYear = [Latest Available Year]
+RETURN
+IF(
+    NOT ISBLANK(LatestYear),
+    CALCULATE(
+        [Indicator Value],
+        REMOVEFILTERS(DimYear),
+        DimYear[Year] = LatestYear
+    )
+)

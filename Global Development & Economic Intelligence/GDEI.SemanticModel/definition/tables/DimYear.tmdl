@@ -1,0 +1,43 @@
+table DimYear
+	lineageTag: 894a4005-7451-400f-bc86-e3fc440d891e
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: ee858520-5a80-4cdd-882a-32db9447d05e
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Decade
+		dataType: string
+		lineageTag: ed22ad52-8aa0-4330-8055-cbadb4e77f59
+		summarizeBy: none
+		sourceColumn: Decade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimYear = m
+		mode: import
+		source =
+				let
+				    Years = {1990..2025},
+				    ToTable = Table.FromList(
+				        Years,
+				        Splitter.SplitByNothing(),
+				        {"Year"}
+				    ),
+				    ChangedType = Table.TransformColumnTypes(
+				        ToTable,
+				        {{"Year", Int64.Type}}
+				    ),
+				    AddedDecade = Table.AddColumn(
+				        ChangedType,
+				        "Decade",
+				        each Text.From(Number.IntegerDivide([Year], 10) * 10) & "s",
+				        type text
+				    )
+				in
+				    AddedDecade
+

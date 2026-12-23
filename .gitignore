@@ -16,3 +16,8 @@ Trade/Imports/reference/
 Trade/Artifacts/
 Trade/*/build/
 Trade/Reference/
+# Global Development: working notes and the unused metadata export stay local.
+Global Development & Economic Intelligence/GDEI Claude Handover.md
+Global Development & Economic Intelligence/Dashboard development plan.md
+Global Development & Economic Intelligence/YoY Absolute Change.dax
+Global Development & Economic Intelligence/Global Development & Economic Intelligence - Metadata.csv
