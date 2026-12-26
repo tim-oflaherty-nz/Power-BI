@@ -25,6 +25,8 @@ Each folder has its own README with the pages, the model and the techniques used
 
 There is also a Word document for each project, with the design decisions, a model diagram, procedures, known limits and the full DAX: [CDA](<CDA/CDA - Documentation.docx>), [Radiology](<Radiology/Radiology - Documentation.docx>), [Healthy Hospitals International](<Healthy Hospitals International/Healthy Hospitals International - Documentation.docx>), [Virtual RN](<Virtual-RN/Virtual RN - Documentation.docx>) and [Trade](<Trade/Trade - Documentation.docx>).
 
+The global development data also has a written report: [Catching up, falling behind: Indonesia, its peers and the world, 1990 to 2025](<Global Development & Economic Intelligence/Report/Catching up, falling behind - Indonesia, its peers and the world, 1990 to 2025.pdf>) (PDF).
+
 The trade report replaces two older ones, Imports and Exports, which are kept in [Trade/Archive](Trade/Archive).
 
 ## Open a report

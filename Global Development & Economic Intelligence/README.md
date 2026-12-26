@@ -4,6 +4,10 @@ A report on how countries compare on income, health, trade and energy, and how t
 
 The data is real and public. It has gaps: about 15% of the country, indicator and year combinations have no value. The report leaves those blank and never treats them as zero.
 
+## Written report
+
+[Catching up, falling behind: Indonesia, its peers and the world, 1990 to 2025](<Report/Catching up, falling behind - Indonesia, its peers and the world, 1990 to 2025.pdf>) (PDF, 52 pages) uses this data to compare Indonesia with five other Asian countries, its region and the world. The [workings workbook](<Report/Catching up, falling behind - workings.xlsx>) shows how the averages the World Bank doesn't publish were calculated.
+
 ## Pages
 
 | Page | What it shows |
